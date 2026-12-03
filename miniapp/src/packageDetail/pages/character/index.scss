@@ -1,0 +1,67 @@
+.char-hero {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.char-hero__img {
+  width: 200px;
+  height: 268px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  background: #ffe8f0;
+  border: 1px solid rgba(255, 190, 210, 0.55);
+}
+
+.char-hero__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.char-hero__name {
+  display: block;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.char-hero__jp {
+  display: block;
+  margin-top: 6px;
+  font-size: 22px;
+  color: rgba(42, 26, 40, 0.48);
+}
+
+.char-hero__band,
+.char-hero__cv,
+.char-hero__count {
+  display: block;
+  margin-top: 10px;
+  font-size: 24px;
+  color: rgba(42, 26, 40, 0.55);
+}
+
+.char-hero__costume-link {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--brand);
+  background: rgba(255, 90, 122, 0.1);
+  border: 1px solid rgba(255, 190, 210, 0.55);
+}
+
+.search-bar--compact {
+  margin-bottom: 14px;
+  padding: 8px 18px;
+}
+
+.search-bar--compact .search-bar__input {
+  height: 44px;
+  font-size: 26px;
+}

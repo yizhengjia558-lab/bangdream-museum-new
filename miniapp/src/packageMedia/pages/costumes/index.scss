@@ -1,0 +1,53 @@
+.card-tile__img--portrait {
+  background: radial-gradient(circle at 50% 20%, rgba(255, 143, 171, 0.18), transparent 55%),
+    var(--tile-img-bg);
+}
+
+.costume-toolbar {
+  align-items: center;
+}
+
+.picker-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  min-width: 160px;
+}
+
+.picker-chip__label {
+  font-size: 18px;
+  color: var(--text-3);
+}
+
+.picker-chip__value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.costume-tile {
+  position: relative;
+}
+
+.costume-tile__l2d {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(42, 26, 40, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.load-more {
+  width: 100%;
+  margin: 16px 0 24px !important;
+}

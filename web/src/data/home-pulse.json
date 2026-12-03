@@ -1,86 +1,41 @@
 {
-  "generated_at": "2026-11-13T13:54:21.821Z",
+  "generated_at": "2026-12-03T14:25:43.913Z",
   "activeEvents": [
     {
-      "id": 329,
-      "server": "cn",
-      "name": {
-        "zh": "Beyond my Imagination",
-        "ja": "Beyond my Imagination",
-        "en": "Beyond my Imagination"
-      },
-      "startAt": "2026-11-13T05:00:00.000Z",
-      "endAt": "2026-11-22T14:59:59.000Z",
-      "banner": "/data/events/329/banner.png",
-      "bannerRemote": "jp/homebanner_rip/banner_event329.png",
-      "eventType": "challenge"
-    },
-    {
-      "id": 348,
+      "id": 350,
       "server": "jp",
       "name": {
-        "zh": "Rock!Lock!Rock!",
-        "ja": "Rock!Lock!Rock!",
-        "en": "Rock!Lock!Rock!"
+        "zh": "君が為にベルは鳴る",
+        "ja": "君が為にベルは鳴る",
+        "en": "君が為にベルは鳴る"
       },
-      "startAt": "2026-11-10T06:00:00.000Z",
-      "endAt": "2026-11-17T11:59:59.000Z",
-      "banner": "/data/events/348/banner.png",
-      "bannerRemote": "jp/homebanner_rip/banner_event348.png",
-      "eventType": "mission_live"
+      "startAt": "2026-11-29T06:00:00.000Z",
+      "endAt": "2026-12-08T11:59:59.000Z",
+      "banner": "/data/events/350/banner.png",
+      "bannerRemote": "jp/homebanner_rip/banner_event350.png",
+      "eventType": "versus"
     }
   ],
   "activeByServer": {
     "jp": [
       {
-        "id": 348,
+        "id": 350,
         "server": "jp",
         "name": {
-          "zh": "Rock!Lock!Rock!",
-          "ja": "Rock!Lock!Rock!",
-          "en": "Rock!Lock!Rock!"
+          "zh": "君が為にベルは鳴る",
+          "ja": "君が為にベルは鳴る",
+          "en": "君が為にベルは鳴る"
         },
-        "startAt": "2026-11-10T06:00:00.000Z",
-        "endAt": "2026-11-17T11:59:59.000Z",
-        "banner": "/data/events/348/banner.png",
-        "bannerRemote": "jp/homebanner_rip/banner_event348.png",
-        "eventType": "mission_live"
+        "startAt": "2026-11-29T06:00:00.000Z",
+        "endAt": "2026-12-08T11:59:59.000Z",
+        "banner": "/data/events/350/banner.png",
+        "bannerRemote": "jp/homebanner_rip/banner_event350.png",
+        "eventType": "versus"
       }
     ],
-    "cn": [
-      {
-        "id": 329,
-        "server": "cn",
-        "name": {
-          "zh": "Beyond my Imagination",
-          "ja": "Beyond my Imagination",
-          "en": "Beyond my Imagination"
-        },
-        "startAt": "2026-11-13T05:00:00.000Z",
-        "endAt": "2026-11-22T14:59:59.000Z",
-        "banner": "/data/events/329/banner.png",
-        "bannerRemote": "jp/homebanner_rip/banner_event329.png",
-        "eventType": "challenge"
-      }
-    ]
+    "cn": []
   },
   "upcomingBirthdays": [
-    {
-      "id": 30,
-      "zh": "八潮 瑠唯",
-      "ja": "八潮 瑠唯",
-      "en": "Rui Yashio",
-      "birthday": "11-19",
-      "bandId": 21
-    },
-    {
-      "id": 36,
-      "zh": "高松 灯",
-      "ja": "高松 燈",
-      "en": "Tomori Takamatsu",
-      "birthday": "11-22",
-      "bandId": 45
-    },
     {
       "id": 2,
       "zh": "花园 多惠",
@@ -128,188 +83,113 @@
       "en": "Rei Wakana",
       "birthday": "01-13",
       "bandId": 18
+    },
+    {
+      "id": 26,
+      "zh": "仓田 真白",
+      "ja": "倉田 ましろ",
+      "en": "Mashiro Kurata",
+      "birthday": "02-19",
+      "bandId": 21
+    },
+    {
+      "id": 38,
+      "zh": "要 乐奈",
+      "ja": "要 楽奈",
+      "en": "Rana Kaname",
+      "birthday": "02-22",
+      "bandId": 45
     }
   ],
   "recentByServer": {
     "jp": [
       {
-        "id": 2558,
-        "date": "2026-11-10",
+        "id": 2570,
+        "date": "2026-11-29",
         "name": {
-          "zh": "Go my Dino！",
-          "ja": "Go my Dino！",
-          "en": "Go my Dino！",
+          "zh": "街を染める光彩",
+          "ja": "街を染める光彩",
+          "en": "街を染める光彩",
           "releasedAt": {
-            "jp": "2026-11-10T06:00:00.000Z",
+            "jp": "2026-11-29T06:00:00.000Z",
             "cn": null
           }
         }
       },
       {
-        "id": 2557,
-        "date": "2026-11-10",
+        "id": 2569,
+        "date": "2026-11-29",
         "name": {
-          "zh": "Black Riot",
-          "ja": "Black Riot",
-          "en": "Black Riot",
+          "zh": "これは私たちの序章",
+          "ja": "これは私たちの序章",
+          "en": "これは私たちの序章",
           "releasedAt": {
-            "jp": "2026-11-10T06:00:00.000Z",
+            "jp": "2026-11-29T06:00:00.000Z",
             "cn": null
           }
         }
       },
       {
-        "id": 2556,
-        "date": "2026-11-10",
+        "id": 2568,
+        "date": "2026-11-29",
         "name": {
-          "zh": "感動のクライマックス",
-          "ja": "感動のクライマックス",
-          "en": "感動のクライマックス",
+          "zh": "無垢な願い",
+          "ja": "無垢な願い",
+          "en": "無垢な願い",
           "releasedAt": {
-            "jp": "2026-11-10T06:00:00.000Z",
+            "jp": "2026-11-29T06:00:00.000Z",
             "cn": null
           }
         }
       },
       {
-        "id": 2555,
-        "date": "2026-11-10",
+        "id": 2567,
+        "date": "2026-11-29",
         "name": {
-          "zh": "一番星の名は",
-          "ja": "一番星の名は",
-          "en": "一番星の名は",
+          "zh": "ピュア・スノー",
+          "ja": "ピュア・スノー",
+          "en": "ピュア・スノー",
           "releasedAt": {
-            "jp": "2026-11-10T06:00:00.000Z",
+            "jp": "2026-11-29T06:00:00.000Z",
             "cn": null
           }
         }
       },
       {
-        "id": 2554,
-        "date": "2026-11-10",
+        "id": 2566,
+        "date": "2026-11-29",
         "name": {
-          "zh": "きらめく星々の詩",
-          "ja": "きらめく星々の詩",
-          "en": "きらめく星々の詩",
+          "zh": "輝け、薫ツリー",
+          "ja": "輝け、薫ツリー",
+          "en": "輝け、薫ツリー",
           "releasedAt": {
-            "jp": "2026-11-10T06:00:00.000Z",
+            "jp": "2026-11-29T06:00:00.000Z",
             "cn": null
           }
         }
       },
       {
-        "id": 2526,
-        "date": "2026-11-06",
+        "id": 2565,
+        "date": "2026-11-29",
         "name": {
-          "zh": "糾弾する正義",
-          "ja": "糾弾する正義",
-          "en": "糾弾する正義",
+          "zh": "温かな星灯り",
+          "ja": "温かな星灯り",
+          "en": "温かな星灯り",
           "releasedAt": {
-            "jp": "2026-11-06T06:00:00.000Z",
+            "jp": "2026-11-29T06:00:00.000Z",
             "cn": null
           }
         }
       },
       {
-        "id": 2525,
-        "date": "2026-11-06",
+        "id": 2564,
+        "date": "2026-11-29",
         "name": {
-          "zh": "惑う現身",
-          "ja": "惑う現身",
-          "en": "惑う現身",
+          "zh": "聖なる夜に包まれて",
+          "ja": "聖なる夜に包まれて",
+          "en": "聖なる夜に包まれて",
           "releasedAt": {
-            "jp": "2026-11-06T06:00:00.000Z",
-            "cn": null
-          }
-        }
-      },
-      {
-        "id": 2553,
-        "date": "2026-10-31",
-        "name": {
-          "zh": "未知へと踏み出して",
-          "ja": "未知へと踏み出して",
-          "en": "未知へと踏み出して",
-          "releasedAt": {
-            "jp": "2026-10-31T06:00:00.000Z",
-            "cn": null
-          }
-        }
-      },
-      {
-        "id": 2552,
-        "date": "2026-10-31",
-        "name": {
-          "zh": "極上、楽園気分",
-          "ja": "極上、楽園気分",
-          "en": "極上、楽園気分",
-          "releasedAt": {
-            "jp": "2026-10-31T06:00:00.000Z",
-            "cn": null
-          }
-        }
-      },
-      {
-        "id": 2551,
-        "date": "2026-10-31",
-        "name": {
-          "zh": "気分は大冒険！",
-          "ja": "気分は大冒険！",
-          "en": "気分は大冒険！",
-          "releasedAt": {
-            "jp": "2026-10-31T06:00:00.000Z",
-            "cn": null
-          }
-        }
-      },
-      {
-        "id": 2550,
-        "date": "2026-10-31",
-        "name": {
-          "zh": "アイスと君と",
-          "ja": "アイスと君と",
-          "en": "アイスと君と",
-          "releasedAt": {
-            "jp": "2026-10-31T06:00:00.000Z",
-            "cn": null
-          }
-        }
-      },
-      {
-        "id": 2549,
-        "date": "2026-10-31",
-        "name": {
-          "zh": "シーサーだぞ！",
-          "ja": "シーサーだぞ！",
-          "en": "シーサーだぞ！",
-          "releasedAt": {
-            "jp": "2026-10-31T06:00:00.000Z",
-            "cn": null
-          }
-        }
-      },
-      {
-        "id": 2548,
-        "date": "2026-10-31",
-        "name": {
-          "zh": "あたたかさを感じて",
-          "ja": "あたたかさを感じて",
-          "en": "あたたかさを感じて",
-          "releasedAt": {
-            "jp": "2026-10-31T06:00:00.000Z",
-            "cn": null
-          }
-        }
-      },
-      {
-        "id": 2547,
-        "date": "2026-10-31",
-        "name": {
-          "zh": "レッツカチャーシー！",
-          "ja": "レッツカチャーシー！",
-          "en": "レッツカチャーシー！",
-          "releasedAt": {
-            "jp": "2026-10-31T06:00:00.000Z",
+            "jp": "2026-11-29T06:00:00.000Z",
             "cn": null
           }
         }
@@ -317,158 +197,67 @@
     ],
     "cn": [
       {
-        "id": 2446,
-        "date": "2026-11-13",
+        "id": 2451,
+        "date": "2026-11-24",
         "name": {
-          "zh": "炸裂扣杀！",
-          "ja": "スマッシュ炸裂！",
-          "en": "Explosive Smash!",
+          "zh": "亲自品尝！当地美味",
+          "ja": "実食！ローカルグルメ",
+          "en": "Taste Test! Local Gourmet",
           "releasedAt": {
-            "jp": "2026-04-29T06:00:00.000Z",
-            "cn": "2026-11-13T05:00:00.000Z"
+            "jp": "2026-05-10T06:00:00.000Z",
+            "cn": "2026-11-24T05:00:00.000Z"
           }
         }
       },
       {
-        "id": 2445,
-        "date": "2026-11-13",
+        "id": 2450,
+        "date": "2026-11-24",
         "name": {
-          "zh": "街角时尚达人",
-          "ja": "街角ファッショニスタ",
-          "en": "Intersection Fashionista",
+          "zh": "旅行之路",
+          "ja": "トラベリング・ウェイ",
+          "en": "Travelling Way",
           "releasedAt": {
-            "jp": "2026-04-29T06:00:00.000Z",
-            "cn": "2026-11-13T05:00:00.000Z"
+            "jp": "2026-05-10T06:00:00.000Z",
+            "cn": "2026-11-24T05:00:00.000Z"
           }
         }
       },
       {
-        "id": 2444,
-        "date": "2026-11-13",
+        "id": 2449,
+        "date": "2026-11-24",
         "name": {
-          "zh": "请让我们也加入吧～",
-          "ja": "混ぜてくださ～いっ",
-          "en": "Let's Mix it Up~",
+          "zh": "悬崖峭壁上的告白",
+          "ja": "断崖絶壁の告白",
+          "en": " The Culprit's Cliffside Confession",
           "releasedAt": {
-            "jp": "2026-04-29T06:00:00.000Z",
-            "cn": "2026-11-13T05:00:00.000Z"
+            "jp": "2026-05-10T06:00:00.000Z",
+            "cn": "2026-11-24T05:00:00.000Z"
           }
         }
       },
       {
-        "id": 2443,
-        "date": "2026-11-13",
+        "id": 2448,
+        "date": "2026-11-24",
         "name": {
-          "zh": "高雅管弦乐",
-          "ja": "ノーブルオーケストラ",
-          "en": "Noble Orchestra",
+          "zh": "句句暖心的话语",
+          "ja": "嬉しい言葉の数々",
+          "en": "Countless Blissful Words",
           "releasedAt": {
-            "jp": "2026-04-29T06:00:00.000Z",
-            "cn": "2026-11-13T05:00:00.000Z"
+            "jp": "2026-05-10T06:00:00.000Z",
+            "cn": "2026-11-24T05:00:00.000Z"
           }
         }
       },
       {
-        "id": 2442,
-        "date": "2026-11-13",
+        "id": 2447,
+        "date": "2026-11-24",
         "name": {
-          "zh": "有你在我身边",
-          "ja": "きみがいてくれて",
-          "en": "I'm Glad You're Here with Us",
+          "zh": "带上话题标签",
+          "ja": "ハッシュタグをつけて",
+          "en": "Adding A Hashtag",
           "releasedAt": {
-            "jp": "2026-04-29T06:00:00.000Z",
-            "cn": "2026-11-13T05:00:00.000Z"
-          }
-        }
-      },
-      {
-        "id": 2441,
-        "date": "2026-11-13",
-        "name": {
-          "zh": "这条路",
-          "ja": "こっちの道",
-          "en": "This Path",
-          "releasedAt": {
-            "jp": "2026-04-29T06:00:00.000Z",
-            "cn": "2026-11-13T05:00:00.000Z"
-          }
-        }
-      },
-      {
-        "id": 2440,
-        "date": "2026-11-13",
-        "name": {
-          "zh": "坦率的『喜欢』",
-          "ja": "まっすぐな『好き』",
-          "en": "Her Earnest \"Love\"",
-          "releasedAt": {
-            "jp": "2026-04-29T06:00:00.000Z",
-            "cn": "2026-11-13T05:00:00.000Z"
-          }
-        }
-      },
-      {
-        "id": 2439,
-        "date": "2026-11-05",
-        "name": {
-          "zh": "认真的指正？",
-          "ja": "真剣なダメ出し？",
-          "en": "A Legitimate Critique?",
-          "releasedAt": {
-            "jp": "2026-04-20T06:00:00.000Z",
-            "cn": "2026-11-05T05:00:00.000Z"
-          }
-        }
-      },
-      {
-        "id": 2438,
-        "date": "2026-11-05",
-        "name": {
-          "zh": "清爽水手风",
-          "ja": "爽風マリンスタイル",
-          "en": "Refreshing Marine Style",
-          "releasedAt": {
-            "jp": "2026-04-20T06:00:00.000Z",
-            "cn": "2026-11-05T05:00:00.000Z"
-          }
-        }
-      },
-      {
-        "id": 2437,
-        "date": "2026-11-05",
-        "name": {
-          "zh": "利落的手法",
-          "ja": "鮮やかな手さばき",
-          "en": "The Skills of an Experienced Master",
-          "releasedAt": {
-            "jp": "2026-04-20T06:00:00.000Z",
-            "cn": "2026-11-05T05:00:00.000Z"
-          }
-        }
-      },
-      {
-        "id": 2436,
-        "date": "2026-11-05",
-        "name": {
-          "zh": "傍晚时的约定",
-          "ja": "夕暮れ時の約束",
-          "en": "Our Promise, At Sunset",
-          "releasedAt": {
-            "jp": "2026-04-20T06:00:00.000Z",
-            "cn": "2026-11-05T05:00:00.000Z"
-          }
-        }
-      },
-      {
-        "id": 2435,
-        "date": "2026-11-05",
-        "name": {
-          "zh": "勾指起誓",
-          "ja": "小指を交わして",
-          "en": "Our Pinkies, Intertwined",
-          "releasedAt": {
-            "jp": "2026-04-20T06:00:00.000Z",
-            "cn": "2026-11-05T05:00:00.000Z"
+            "jp": "2026-05-10T06:00:00.000Z",
+            "cn": "2026-11-24T05:00:00.000Z"
           }
         }
       }

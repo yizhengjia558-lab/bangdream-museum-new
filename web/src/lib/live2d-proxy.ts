@@ -3,7 +3,7 @@ import type { BestdoriRegion } from "@/lib/bestdori-assets";
 function resolveProxyOrigin() {
   if (typeof window === "undefined") return "";
   const { hostname, port, protocol } = window.location;
-  if (hostname === "localhost" || hostname === "127.0.0.1") {
+  if (hostname === "localhost" || hostname === "127.0.0.1" || port === "3000") {
     return `${protocol}//${hostname}:3002`;
   }
   return "";

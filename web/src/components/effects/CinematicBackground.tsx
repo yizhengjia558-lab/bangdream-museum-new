@@ -22,7 +22,6 @@ export function CinematicBackground({
   overlay = 0.35,
   className,
   kenBurns = false,
-  parallax: _parallax = false,
   remote = false,
 }: CinematicBackgroundProps) {
   const mobile = useMobilePerf();

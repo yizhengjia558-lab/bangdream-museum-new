@@ -878,7 +878,7 @@ async function handleMonthlyChampionship(request, env) {
   );
 }
 
-export default {
+const worker = {
   /** @param {Request} request @param {Env} env */
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -993,3 +993,5 @@ export default {
     }
   },
 };
+
+export default worker;

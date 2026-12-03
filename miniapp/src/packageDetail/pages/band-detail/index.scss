@@ -1,0 +1,48 @@
+.band-hero {
+  border-width: 2px;
+  border-style: solid;
+}
+
+.band-hero__bar {
+  width: 88px;
+  height: 10px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.band-hero__logo {
+  width: 280px;
+  height: 96px;
+  margin-bottom: 12px;
+}
+
+.band-hero__tagline {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+  color: rgba(42, 26, 40, 0.62);
+  margin-bottom: 12px;
+}
+
+.band-hero__desc {
+  display: block;
+  font-size: 24px;
+  color: rgba(42, 26, 40, 0.55);
+  line-height: 1.6;
+}
+
+.band-hero__links {
+  display: flex;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.band-hero__link {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--brand);
+  background: rgba(255, 90, 122, 0.1);
+  border: 1px solid rgba(255, 190, 210, 0.55);
+}

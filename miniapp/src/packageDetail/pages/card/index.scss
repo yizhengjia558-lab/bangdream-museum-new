@@ -1,0 +1,128 @@
+.card-page__frame {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.card-page__art {
+  width: 100%;
+  display: block;
+  background: var(--tile-img-bg);
+}
+
+.card-page__hint {
+  display: block;
+  text-align: center;
+  font-size: 20px;
+  color: var(--text-3);
+  padding: 10px 12px 14px;
+}
+
+.variant-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text-2);
+  font-size: 22px;
+}
+
+.variant-chip--active {
+  border-color: var(--brand);
+  color: var(--brand);
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(255, 90, 122, 0.18);
+}
+
+.variant-chip__thumb {
+  width: 56px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--tile-img-bg);
+}
+
+.card-info__row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.card-info__avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: var(--tile-img-bg);
+  border: 2px solid var(--glass-border);
+}
+
+.card-info__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-info__name {
+  display: block;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.card-info__meta {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  color: var(--text-2);
+}
+
+.card-info__event {
+  display: block;
+  margin-top: 8px;
+  font-size: 22px;
+  color: var(--text-3);
+}
+
+.chip--star {
+  background: linear-gradient(135deg, #f6d365, #fda085);
+  border-color: transparent;
+  color: #5a2a10;
+  font-weight: 800;
+}
+
+.card-page__actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.card-page__actions .btn {
+  flex: 1;
+}
+
+.side-panel {
+  text-align: center;
+}
+
+.side-panel__sd {
+  width: 100%;
+  height: 420px;
+  background: radial-gradient(circle at 50% 30%, rgba(255, 143, 171, 0.2), transparent 60%),
+    var(--tile-img-bg);
+  border-radius: 20px;
+}
+
+.side-panel__tip {
+  display: block;
+  font-size: 22px;
+  color: var(--text-2);
+  line-height: 1.5;
+  margin-bottom: 8px;
+  text-align: left;
+}

@@ -135,11 +135,14 @@ export function Live2DViewer({
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
   const still = motionProfile === "still";
 
-  zoomRef.current = zoom;
-  onErrorRef.current = onError;
-  onStillFrameRef.current = onStillFrame;
+  useEffect(() => {
+    zoomRef.current = zoom;
+    onErrorRef.current = onError;
+    onStillFrameRef.current = onStillFrame;
+  }, [zoom, onError, onStillFrame]);
 
   useEffect(() => {
+    const host = hostRef.current;
     let cancelled = false;
     let app: import("pixi.js").Application | null = null;
     let model: import("pixi-live2d-display/cubism2").Live2DModel | null = null;
@@ -305,7 +308,7 @@ export function Live2DViewer({
       model?.destroy();
       app?.destroy(true, { children: true, texture: true, baseTexture: true });
       revokeModelJson?.();
-      if (hostRef.current) hostRef.current.replaceChildren();
+      if (host) host.replaceChildren();
     };
   }, [assetBundleName, motionProfile, still]);
 

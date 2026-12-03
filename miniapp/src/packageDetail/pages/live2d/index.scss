@@ -1,0 +1,21 @@
+.live2d-page {
+  padding-bottom: 0;
+  min-height: 100vh;
+}
+
+.live2d-page__toolbar {
+  padding: 16px 24px 12px;
+}
+
+.live2d-page__tip {
+  display: block;
+  font-size: 22px;
+  color: var(--text-2);
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+
+.live2d-page__web {
+  width: 100%;
+  height: calc(100vh - 280px);
+}

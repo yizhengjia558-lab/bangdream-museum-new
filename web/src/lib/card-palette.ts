@@ -91,11 +91,20 @@ export function paletteFromRgb(colors: Rgb[], fallback: Rgb): CardPalette {
   };
 }
 
+function parseHexRgb(hex: string): Rgb | null {
+  const clean = hex.trim().replace(/^#/, "");
+  const full = clean.length === 3 ? clean.replace(/(.)/g, "$1$1") : clean;
+  if (!/^[0-9a-fA-F]{6}$/.test(full)) return null;
+  const num = Number.parseInt(full, 16);
+  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+}
+
 export function fallbackPalette(accent: string): CardPalette {
+  const accentRgb = parseHexRgb(accent) ?? [233, 67, 94];
   return paletteFromRgb(
     [
       [26, 16, 32],
-      [233, 67, 94],
+      accentRgb,
       [13, 16, 32],
     ],
     [26, 16, 32]

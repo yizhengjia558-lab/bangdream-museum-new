@@ -1,0 +1,8 @@
+{
+  "description": "本地私有配置（勿提交）。复制为 project.private.config.json 后填入正式 AppID。",
+  "projectname": "bangdream-museum-miniapp",
+  "appid": "wxXXXXXXXXXXXXXXXX",
+  "setting": {
+    "urlCheck": false
+  }
+}

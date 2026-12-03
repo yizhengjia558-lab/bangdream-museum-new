@@ -141,7 +141,7 @@ export function GlobalSearchBar({ className }: { className?: string }) {
             </li>
           ) : (
             navHits.map((hit) => (
-              <li key={`${hit.type}-${hit.href}`} role="option">
+              <li key={`${hit.type}-${hit.href}`} role="option" aria-selected={false}>
                 <Link
                   href={hit.href}
                   className="global-search-result"

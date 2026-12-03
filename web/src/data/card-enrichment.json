@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-03T14:29:04.840654+00:00",
-  "matched": 2399,
-  "total": 2399,
+  "generated_at": "2026-12-03T14:25:35.646581+00:00",
+  "matched": 2384,
+  "total": 2384,
   "cards": {
     "1|奋不顾身向前冲！": {
       "character_id": 1,
@@ -978,7 +978,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
-    "1|相信夥伴！": {
+    "1|仲間を信じて！": {
       "character_id": 1,
       "bestdori_card_id": 2474,
       "stars": 5,
@@ -1042,19 +1042,6 @@
       "live2d_asset_bundle_name": "001_live_event_347_sr",
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
-    },
-    "1|これは私たちの序章": {
-      "character_id": 1,
-      "bestdori_card_id": 2569,
-      "stars": 5,
-      "attribute": "happy",
-      "card_kind": "limited",
-      "release_year": 2026,
-      "costume_id": 2488,
-      "sd_resource_name": "sd001103",
-      "live2d_asset_bundle_name": "001_dream_festival_5_ur",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "dreamfes"
     },
     "1|gbp盃": {
       "character_id": 1,
@@ -5684,7 +5671,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "6|今天，謝謝你": {
+    "6|今日は、ありがと": {
       "character_id": 6,
       "bestdori_card_id": 2483,
       "stars": 3,
@@ -6633,7 +6620,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "7|沐浴在初次感受的熱度": {
+    "7|初めての熱を浴びて": {
       "character_id": 7,
       "bestdori_card_id": 2482,
       "stars": 5,
@@ -7582,7 +7569,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "8|無法遺忘的夕陽": {
+    "8|忘れえぬ夕焼け": {
       "character_id": 8,
       "bestdori_card_id": 2484,
       "stars": 2,
@@ -8466,7 +8453,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "dreamfes"
     },
-    "9|將這夕陽映於胸中": {
+    "9|この夕映えを胸に": {
       "character_id": 9,
       "bestdori_card_id": 2481,
       "stars": 5,
@@ -9441,7 +9428,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "dreamfes"
     },
-    "10|最初的一步是": {
+    "10|最初の一歩は": {
       "character_id": 10,
       "bestdori_card_id": 2485,
       "stars": 4,
@@ -10429,7 +10416,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
-    "11|這也是『最棒的夏天』": {
+    "11|これも『最高の夏』": {
       "character_id": 11,
       "bestdori_card_id": 2475,
       "stars": 5,
@@ -11507,19 +11494,6 @@
       "live2d_asset_bundle_name": "012_live_event_327_ur",
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
-    },
-    "12|輝け、薫ツリー": {
-      "character_id": 12,
-      "bestdori_card_id": 2566,
-      "stars": 3,
-      "attribute": "cool",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2485,
-      "sd_resource_name": "sd012092",
-      "live2d_asset_bundle_name": "012_live_event_350_sr",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "event"
     },
     "12|楚楚可憐": {
       "character_id": 12,
@@ -15421,6 +15395,19 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
+    "16|實吃！在地美食": {
+      "character_id": 16,
+      "bestdori_card_id": 2451,
+      "stars": 4,
+      "attribute": "pure",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2370,
+      "sd_resource_name": "sd016099",
+      "live2d_asset_bundle_name": "016_live_event_330_ssr",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "permanent"
+    },
     "16|因为知道来时的路": {
       "character_id": 16,
       "bestdori_card_id": 2311,
@@ -15498,45 +15485,6 @@
       "live2d_asset_bundle_name": "016_dream_festival_5_ur",
       "animation_asset_bundle_name": null,
       "bestdori_type": "dreamfes"
-    },
-    "16|秘密の夜回り": {
-      "character_id": 16,
-      "bestdori_card_id": 2562,
-      "stars": 2,
-      "attribute": "cool",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2481,
-      "sd_resource_name": "sd016102",
-      "live2d_asset_bundle_name": "016_live_event_349_r",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "event"
-    },
-    "16|亲自品尝！当地美味": {
-      "character_id": 16,
-      "bestdori_card_id": 2451,
-      "stars": 4,
-      "attribute": "pure",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2370,
-      "sd_resource_name": "sd016099",
-      "live2d_asset_bundle_name": "016_live_event_330_ssr",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "permanent"
-    },
-    "16|聖なる夜に包まれて": {
-      "character_id": 16,
-      "bestdori_card_id": 2564,
-      "stars": 5,
-      "attribute": "power",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2483,
-      "sd_resource_name": "sd016103",
-      "live2d_asset_bundle_name": "016_live_event_350_ur",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "special"
     },
     "16|gbp盃": {
       "character_id": 16,
@@ -16422,6 +16370,19 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "limited"
     },
+    "17|travelingway": {
+      "character_id": 17,
+      "bestdori_card_id": 2450,
+      "stars": 2,
+      "attribute": "happy",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2369,
+      "sd_resource_name": "sd017086",
+      "live2d_asset_bundle_name": "017_live_event_330_r",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "event"
+    },
     "17|说出口，听进心": {
       "character_id": 17,
       "bestdori_card_id": 2310,
@@ -16497,32 +16458,6 @@
       "costume_id": 2451,
       "sd_resource_name": "sd017089",
       "live2d_asset_bundle_name": "017_live_event_344_sr",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "event"
-    },
-    "17|気分は鬼コーチ": {
-      "character_id": 17,
-      "bestdori_card_id": 2560,
-      "stars": 5,
-      "attribute": "pure",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2479,
-      "sd_resource_name": "sd017090",
-      "live2d_asset_bundle_name": "017_live_event_349_ur",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "permanent"
-    },
-    "17|旅行之路": {
-      "character_id": 17,
-      "bestdori_card_id": 2450,
-      "stars": 2,
-      "attribute": "happy",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2369,
-      "sd_resource_name": "sd017086",
-      "live2d_asset_bundle_name": "017_live_event_330_r",
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
@@ -17384,6 +17319,19 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
+    "18|懸崖邊的告白": {
+      "character_id": 18,
+      "bestdori_card_id": 2449,
+      "stars": 3,
+      "attribute": "power",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2368,
+      "sd_resource_name": "sd018085",
+      "live2d_asset_bundle_name": "018_live_event_330_sr",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "event"
+    },
     "18|lovelycat": {
       "character_id": 18,
       "bestdori_card_id": 2307,
@@ -17461,32 +17409,6 @@
       "live2d_asset_bundle_name": "018_live_event_327_ur",
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
-    },
-    "18|一意専心": {
-      "character_id": 18,
-      "bestdori_card_id": 2561,
-      "stars": 3,
-      "attribute": "power",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2480,
-      "sd_resource_name": "sd018088",
-      "live2d_asset_bundle_name": "018_live_event_349_sr",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "event"
-    },
-    "18|悬崖峭壁上的告白": {
-      "character_id": 18,
-      "bestdori_card_id": 2449,
-      "stars": 3,
-      "attribute": "power",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2368,
-      "sd_resource_name": "sd018085",
-      "live2d_asset_bundle_name": "018_live_event_330_sr",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "event"
     },
     "18|楚楚可憐": {
       "character_id": 18,
@@ -18294,6 +18216,19 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
+    "19|一句句令人欣喜的話語": {
+      "character_id": 19,
+      "bestdori_card_id": 2448,
+      "stars": 5,
+      "attribute": "pure",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2367,
+      "sd_resource_name": "sd019084",
+      "live2d_asset_bundle_name": "019_live_event_330_ur",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "permanent"
+    },
     "19|干劲满满的发表会": {
       "character_id": 19,
       "bestdori_card_id": 2308,
@@ -18320,7 +18255,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "campaign"
     },
-    "19|被朝霞照耀": {
+    "19|朝焼けに照らされて": {
       "character_id": 19,
       "bestdori_card_id": 2479,
       "stars": 5,
@@ -18384,32 +18319,6 @@
       "live2d_asset_bundle_name": "019_live_event_327_sr",
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
-    },
-    "19|険しい修行？": {
-      "character_id": 19,
-      "bestdori_card_id": 2563,
-      "stars": 4,
-      "attribute": "pure",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2482,
-      "sd_resource_name": "sd019087",
-      "live2d_asset_bundle_name": "019_live_event_349_ssr",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "permanent"
-    },
-    "19|句句暖心的话语": {
-      "character_id": 19,
-      "bestdori_card_id": 2448,
-      "stars": 5,
-      "attribute": "pure",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2367,
-      "sd_resource_name": "sd019084",
-      "live2d_asset_bundle_name": "019_live_event_330_ur",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "permanent"
     },
     "19|frillypeony": {
       "character_id": 19,
@@ -19282,6 +19191,19 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "dreamfes"
     },
+    "20|加上hashtag": {
+      "character_id": 20,
+      "bestdori_card_id": 2447,
+      "stars": 5,
+      "attribute": "pure",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2366,
+      "sd_resource_name": "sd020087",
+      "live2d_asset_bundle_name": "020_live_event_330_ur",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "permanent"
+    },
     "20|兴奋的试穿时间": {
       "character_id": 20,
       "bestdori_card_id": 2304,
@@ -19357,32 +19279,6 @@
       "costume_id": 2470,
       "sd_resource_name": "sd020090",
       "live2d_asset_bundle_name": "020_live_event_347_ssr",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "permanent"
-    },
-    "20|真の武士": {
-      "character_id": 20,
-      "bestdori_card_id": 2559,
-      "stars": 5,
-      "attribute": "pure",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2478,
-      "sd_resource_name": "sd020091",
-      "live2d_asset_bundle_name": "020_live_event_349_ur",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "permanent"
-    },
-    "20|带上话题标签": {
-      "character_id": 20,
-      "bestdori_card_id": 2447,
-      "stars": 5,
-      "attribute": "pure",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2366,
-      "sd_resource_name": "sd020087",
-      "live2d_asset_bundle_name": "020_live_event_330_ur",
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
@@ -20399,19 +20295,6 @@
       "live2d_asset_bundle_name": "021_collabo_m_1",
       "animation_asset_bundle_name": null,
       "bestdori_type": "limited"
-    },
-    "21|無垢な願い": {
-      "character_id": 21,
-      "bestdori_card_id": 2568,
-      "stars": 4,
-      "attribute": "power",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2487,
-      "sd_resource_name": "sd021091",
-      "live2d_asset_bundle_name": "021_live_event_350_ssr",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "special"
     },
     "21|gbp盃": {
       "character_id": 21,
@@ -22415,19 +22298,6 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "23|真実への追及": {
-      "character_id": 23,
-      "bestdori_card_id": 2527,
-      "stars": 5,
-      "attribute": "cool",
-      "card_kind": "collab",
-      "release_year": 2026,
-      "costume_id": 2446,
-      "sd_resource_name": "sd023091",
-      "live2d_asset_bundle_name": "023_collabo_m_2",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "limited"
-    },
     "23|輕柔可愛": {
       "character_id": 23,
       "bestdori_card_id": 5008,
@@ -23377,7 +23247,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "24|彈跳的向日葵": {
+    "24|弾けるサンフラワー": {
       "character_id": 24,
       "bestdori_card_id": 2477,
       "stars": 2,
@@ -23452,19 +23322,6 @@
       "costume_id": 2339,
       "sd_resource_name": "sd024084",
       "live2d_asset_bundle_name": "024_live_event_325_ssr",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "limited"
-    },
-    "24|名探偵の観察眼": {
-      "character_id": 24,
-      "bestdori_card_id": 2528,
-      "stars": 5,
-      "attribute": "happy",
-      "card_kind": "collab",
-      "release_year": 2026,
-      "costume_id": 2447,
-      "sd_resource_name": "sd024090",
-      "live2d_asset_bundle_name": "024_collabo_m_2",
       "animation_asset_bundle_name": null,
       "bestdori_type": "limited"
     },
@@ -24403,19 +24260,6 @@
       "live2d_asset_bundle_name": "025_dream_festival_5_ur",
       "animation_asset_bundle_name": null,
       "bestdori_type": "dreamfes"
-    },
-    "25|物言わぬ眠り姫": {
-      "character_id": 25,
-      "bestdori_card_id": 2529,
-      "stars": 5,
-      "attribute": "pure",
-      "card_kind": "collab",
-      "release_year": 2026,
-      "costume_id": 2448,
-      "sd_resource_name": "sd025085",
-      "live2d_asset_bundle_name": "025_collabo_m_2",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "limited"
     },
     "25|楚楚可憐": {
       "character_id": 25,
@@ -26211,7 +26055,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
-    "28|氣氛十分到位": {
+    "28|雰囲気はバッチリ": {
       "character_id": 28,
       "bestdori_card_id": 2478,
       "stars": 4,
@@ -27368,19 +27212,6 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "30|ピュア・スノー": {
-      "character_id": 30,
-      "bestdori_card_id": 2567,
-      "stars": 2,
-      "attribute": "happy",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2486,
-      "sd_resource_name": "sd030049",
-      "live2d_asset_bundle_name": "030_live_event_350_r",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "event"
-    },
     "30|stellapolaris": {
       "character_id": 30,
       "bestdori_card_id": 90030,
@@ -28434,7 +28265,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "limited"
     },
-    "32|僅屬於我們的泳池": {
+    "32|私たちだけのプール": {
       "character_id": 32,
       "bestdori_card_id": 2480,
       "stars": 5,
@@ -28967,7 +28798,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
-    "33|行家如是說": {
+    "33|通人は語る": {
       "character_id": 33,
       "bestdori_card_id": 2476,
       "stars": 3,
@@ -29539,19 +29370,6 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "34|街を染める光彩": {
-      "character_id": 34,
-      "bestdori_card_id": 2570,
-      "stars": 5,
-      "attribute": "cool",
-      "card_kind": "limited",
-      "release_year": 2026,
-      "costume_id": 2489,
-      "sd_resource_name": "sd034046",
-      "live2d_asset_bundle_name": "034_dream_festival_5_ur",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "dreamfes"
-    },
     "34|輕柔可愛": {
       "character_id": 34,
       "bestdori_card_id": 5011,
@@ -30058,19 +29876,6 @@
       "live2d_asset_bundle_name": "035_live_event_329_ur",
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
-    },
-    "35|温かな星灯り": {
-      "character_id": 35,
-      "bestdori_card_id": 2565,
-      "stars": 5,
-      "attribute": "power",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2484,
-      "sd_resource_name": "sd035049",
-      "live2d_asset_bundle_name": "035_live_event_350_ur",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "special"
     },
     "35|rampage!!!": {
       "character_id": 35,

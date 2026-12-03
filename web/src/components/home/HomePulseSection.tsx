@@ -52,9 +52,9 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
   const [lightbox, setLightbox] = useState<CardDisplayItem | null>(null);
 
   const events = pulse.eventsByServer[server] || [];
-  const recentCards = pulse.recentByServer[server] || [];
 
   const displays = useMemo(() => {
+    const recentCards = pulse.recentByServer[server] || [];
     return recentCards
       .map(({ card, date }) => {
         const src = cardArt(card);
@@ -68,7 +68,7 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
         } satisfies CardDisplayItem & { date: string };
       })
       .filter(Boolean) as Array<CardDisplayItem & { date: string }>;
-  }, [recentCards, server]);
+  }, [pulse.recentByServer, server]);
 
   if (!events.length && !pulse.birthdays.length && !displays.length) {
     return null;

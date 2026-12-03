@@ -1,0 +1,61 @@
+.empty--panel {
+  margin-top: 40px;
+  padding: 48px 28px;
+  border-radius: 28px;
+  background: rgba(255, 250, 252, 0.94);
+  border: 1px solid rgba(255, 190, 210, 0.55);
+  box-shadow: 0 12px 32px rgba(255, 90, 122, 0.08);
+}
+
+.empty--panel .btn {
+  margin: 0 auto;
+  max-width: 360px;
+}
+
+.fav-song {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 22px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+}
+
+.fav-song__jacket {
+  width: 88px;
+  height: 88px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  background: var(--tile-img-bg);
+}
+
+.fav-song__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.fav-song__title {
+  display: block;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fav-song__meta {
+  display: block;
+  margin-top: 8px;
+  font-size: 20px;
+  color: var(--text-3);
+}
+
+.fav-song__remove {
+  font-size: 32px;
+  color: #ff3b5c;
+  padding: 8px;
+}

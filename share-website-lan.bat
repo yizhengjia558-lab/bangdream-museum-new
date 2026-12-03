@@ -58,7 +58,7 @@ if defined LAN_IP (
 echo.
 echo   注意:
 echo   - 需保持此窗口开启，关闭即停止网站
-echo   - 若他人无法打开，请在 Windows 防火墙中允许 Node.js / 端口 3000
+echo   - 若他人无法打开，请在 Windows 防火墙中允许 Node.js / 端口 3000 和 3002
 echo   - 仅同一局域网可访问；公网分享请运行 share-website-public.bat
 echo.
 echo  ========================================
@@ -70,7 +70,7 @@ if defined LAN_IP (
   start "" "http://localhost:3000"
 )
 
-npx --yes serve out -l tcp://0.0.0.0:3000
+node scripts/serve-with-proxy.mjs
 goto :end
 
 :fail

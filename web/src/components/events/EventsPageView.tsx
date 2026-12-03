@@ -40,7 +40,7 @@ export function EventsPageView({ events }: { events: EventCatalogEntry[] }) {
   const search = useSearchParams();
   const initial = search.get("server") === "jp" ? "jp" : "cn";
   const [server, setServer] = useState<"cn" | "jp">(initial);
-  const now = Date.now();
+  const [now] = useState(() => Date.now());
 
   const list = useMemo(() => {
     return events

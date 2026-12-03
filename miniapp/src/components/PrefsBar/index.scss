@@ -1,0 +1,52 @@
+.prefs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.prefs-bar__group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prefs-bar__label {
+  font-size: 20px;
+  color: rgba(42, 26, 40, 0.45);
+  margin-right: 4px;
+}
+
+.page--dark .prefs-bar__label {
+  color: rgba(245, 238, 245, 0.45);
+}
+
+.prefs-bar__chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 20px;
+  background: rgba(255, 250, 252, 0.9);
+  border: 1px solid rgba(255, 190, 210, 0.55);
+  color: rgba(42, 26, 40, 0.55);
+}
+
+.prefs-bar__chip--on {
+  background: linear-gradient(135deg, #ff5a7a, #ff8fab);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 700;
+}
+
+.page--dark .prefs-bar__chip {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(245, 238, 245, 0.65);
+}
+
+.page--dark .prefs-bar__chip--on {
+  background: linear-gradient(135deg, #ff6b8a, #ff9bb0);
+  color: #fff;
+}

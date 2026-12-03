@@ -1,0 +1,54 @@
+.app-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  min-height: 110px;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(255, 250, 252, 0.96);
+  border-top: 1px solid rgba(255, 190, 210, 0.55);
+  box-shadow: 0 -8px 24px rgba(255, 90, 122, 0.08);
+}
+
+.app-tabbar--dark {
+  background: rgba(26, 20, 36, 0.96);
+  border-top-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.app-tabbar__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 0 10px;
+}
+
+.app-tabbar__icon {
+  width: 44px;
+  height: 44px;
+}
+
+.app-tabbar__text {
+  font-size: 20px;
+  color: #9a7a88;
+}
+
+.app-tabbar__item--active .app-tabbar__text {
+  color: #ff5a7a;
+  font-weight: 700;
+}
+
+.app-tabbar--dark .app-tabbar__text {
+  color: #9a8fa0;
+}
+
+.app-tabbar--dark .app-tabbar__item--active .app-tabbar__text {
+  color: #ff6b8a;
+}

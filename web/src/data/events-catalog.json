@@ -1,6 +1,114 @@
 {
-  "generated_at": "2026-11-13T13:54:21.820Z",
+  "generated_at": "2026-12-03T14:25:43.911Z",
   "events": [
+    {
+      "id": 350,
+      "name": {
+        "zh": "君が為にベルは鳴る",
+        "ja": "君が為にベルは鳴る",
+        "en": "君が為にベルは鳴る"
+      },
+      "eventType": "versus",
+      "assetBundleName": "xmas_2026",
+      "bannerAssetBundleName": "banner_event350",
+      "banner": "/data/events/350/banner.png",
+      "bannerRemote": "jp/homebanner_rip/banner_event350.png",
+      "schedules": {
+        "jp": {
+          "startAt": "2026-11-29T06:00:00.000Z",
+          "endAt": "2026-12-08T11:59:59.000Z"
+        }
+      },
+      "attributes": [
+        {
+          "eventId": 350,
+          "attribute": "powerful",
+          "percent": 10
+        }
+      ],
+      "characters": [
+        {
+          "characterId": 12,
+          "percent": 20
+        },
+        {
+          "characterId": 16,
+          "percent": 20
+        },
+        {
+          "characterId": 21,
+          "percent": 20
+        },
+        {
+          "characterId": 30,
+          "percent": 20
+        },
+        {
+          "characterId": 35,
+          "percent": 20
+        }
+      ],
+      "rewardCards": [
+        2567,
+        2566
+      ],
+      "storyCount": 7,
+      "musicCount": 5
+    },
+    {
+      "id": 349,
+      "name": {
+        "zh": "いざ尋常に！　君よ真の武士となれ！",
+        "ja": "いざ尋常に！　君よ真の武士となれ！",
+        "en": "Come Forth with Honour! Rise as a True Samurai! "
+      },
+      "eventType": "live_try",
+      "assetBundleName": "bushido_2026",
+      "bannerAssetBundleName": "banner_event349",
+      "banner": "/data/events/349/banner.png",
+      "bannerRemote": "jp/homebanner_rip/banner_event349.png",
+      "schedules": {
+        "jp": {
+          "startAt": "2026-11-19T06:00:00.000Z",
+          "endAt": "2026-11-27T11:59:59.000Z"
+        }
+      },
+      "attributes": [
+        {
+          "eventId": 349,
+          "attribute": "pure",
+          "percent": 10
+        }
+      ],
+      "characters": [
+        {
+          "characterId": 16,
+          "percent": 20
+        },
+        {
+          "characterId": 17,
+          "percent": 20
+        },
+        {
+          "characterId": 18,
+          "percent": 20
+        },
+        {
+          "characterId": 19,
+          "percent": 20
+        },
+        {
+          "characterId": 20,
+          "percent": 20
+        }
+      ],
+      "rewardCards": [
+        2562,
+        2561
+      ],
+      "storyCount": 7,
+      "musicCount": 0
+    },
     {
       "id": 348,
       "name": {
@@ -21,7 +129,6 @@
       },
       "attributes": [
         {
-          "eventId": 348,
           "attribute": "cool",
           "percent": 10
         }
@@ -60,7 +167,7 @@
       "name": {
         "zh": "みんなの笑顔をかき混ぜて",
         "ja": "みんなの笑顔をかき混ぜて",
-        "en": "みんなの笑顔をかき混ぜて"
+        "en": "Shakin’ Up Sunny Smiles"
       },
       "eventType": "challenge",
       "assetBundleName": "minnano_egao",
@@ -75,7 +182,6 @@
       },
       "attributes": [
         {
-          "eventId": 347,
           "attribute": "pure",
           "percent": 10
         }
@@ -587,26 +693,30 @@
       "musicCount": 5
     },
     {
-      "id": 337,
+      "id": 330,
       "name": {
-        "zh": "真っ白なページ、紡いでいく彩り",
-        "ja": "真っ白なページ、紡いでいく彩り",
-        "en": "Pure White Pages, Spun with Pastel"
+        "zh": "与你同行！PasPale全国巡演—！",
+        "ja": "君と一緒に！パスパレ全国ツアー！",
+        "en": "Together With You! Pastel Palettes Nationwide Tour!"
       },
-      "eventType": "live_try",
-      "assetBundleName": "paspale_tour_final",
-      "bannerAssetBundleName": "banner_event337",
-      "banner": "/data/events/337/banner.png",
-      "bannerRemote": "jp/homebanner_rip/banner_event337.png",
+      "eventType": "mission_live",
+      "assetBundleName": "paspale_tour",
+      "bannerAssetBundleName": "banner_event330",
+      "banner": "/data/events/330/banner.png",
+      "bannerRemote": "jp/homebanner_rip/banner_event330.png",
       "schedules": {
         "jp": {
-          "startAt": "2026-07-20T06:00:00.000Z",
-          "endAt": "2026-07-29T11:59:59.000Z"
+          "startAt": "2026-05-10T06:00:00.000Z",
+          "endAt": "2026-05-19T11:59:59.000Z"
+        },
+        "cn": {
+          "startAt": "2026-11-24T05:00:00.000Z",
+          "endAt": "2026-12-02T14:59:59.000Z"
         }
       },
       "attributes": [
         {
-          "attribute": "powerful",
+          "attribute": "pure",
           "percent": 10
         }
       ],
@@ -633,61 +743,8 @@
         }
       ],
       "rewardCards": [
-        2489,
-        2488
-      ],
-      "storyCount": 7,
-      "musicCount": 0
-    },
-    {
-      "id": 336,
-      "name": {
-        "zh": "あの夕映えに誓って",
-        "ja": "あの夕映えに誓って",
-        "en": "By That Sunset, I Swear to You"
-      },
-      "eventType": "mission_live",
-      "assetBundleName": "sunset_glow",
-      "bannerAssetBundleName": "banner_event336",
-      "banner": "/data/events/336/banner.png",
-      "bannerRemote": "jp/homebanner_rip/banner_event336.png",
-      "schedules": {
-        "jp": {
-          "startAt": "2026-07-10T06:00:00.000Z",
-          "endAt": "2026-07-18T11:59:59.000Z"
-        }
-      },
-      "attributes": [
-        {
-          "attribute": "pure",
-          "percent": 10
-        }
-      ],
-      "characters": [
-        {
-          "characterId": 6,
-          "percent": 20
-        },
-        {
-          "characterId": 7,
-          "percent": 20
-        },
-        {
-          "characterId": 8,
-          "percent": 20
-        },
-        {
-          "characterId": 9,
-          "percent": 20
-        },
-        {
-          "characterId": 10,
-          "percent": 20
-        }
-      ],
-      "rewardCards": [
-        2484,
-        2483
+        2450,
+        2449
       ],
       "storyCount": 7,
       "musicCount": 0
@@ -868,7 +925,7 @@
       "name": {
         "zh": "迈向广阔世界的自由变奏",
         "ja": "広がる世界へのリベラメンテ",
-        "en": "Liberamente Towards A Widening World "
+        "en": "Liberamente, Into a World Beyond"
       },
       "eventType": "versus",
       "assetBundleName": "hirogaru_sekai",
@@ -1396,63 +1453,6 @@
       ],
       "storyCount": 7,
       "musicCount": 0
-    },
-    {
-      "id": 317,
-      "name": {
-        "zh": "迷途尽头，福泽自来",
-        "ja": "迷い道の先、福来たる",
-        "en": "Beyond the Winding Road, Fortune Awaits"
-      },
-      "eventType": "challenge",
-      "assetBundleName": "new_year_2026",
-      "bannerAssetBundleName": "banner_event317",
-      "banner": "/data/events/317/banner.png",
-      "bannerRemote": "jp/homebanner_rip/banner_event317.png",
-      "schedules": {
-        "jp": {
-          "startAt": "2025-12-31T06:00:00.000Z",
-          "endAt": "2026-01-08T11:59:59.000Z"
-        },
-        "cn": {
-          "startAt": "2026-07-16T05:00:00.000Z",
-          "endAt": "2026-07-25T14:59:59.000Z"
-        }
-      },
-      "attributes": [
-        {
-          "attribute": "powerful",
-          "percent": 10
-        }
-      ],
-      "characters": [
-        {
-          "characterId": 2,
-          "percent": 20
-        },
-        {
-          "characterId": 14,
-          "percent": 20
-        },
-        {
-          "characterId": 20,
-          "percent": 20
-        },
-        {
-          "characterId": 24,
-          "percent": 20
-        },
-        {
-          "characterId": 28,
-          "percent": 20
-        }
-      ],
-      "rewardCards": [
-        2356,
-        2355
-      ],
-      "storyCount": 7,
-      "musicCount": 5
     }
   ]
 }

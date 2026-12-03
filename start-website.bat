@@ -53,7 +53,7 @@ echo   关闭此窗口 = 停止网站
 echo.
 
 start "" "http://localhost:3000"
-npx --yes serve out -l tcp://0.0.0.0:3000
+node scripts/serve-with-proxy.mjs
 goto :end
 
 :fail

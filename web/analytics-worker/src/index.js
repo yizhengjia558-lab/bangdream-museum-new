@@ -107,7 +107,7 @@ async function writeFavorites(env, token, payload) {
   await env.STATS.put(`favorites:${token}`, JSON.stringify(payload));
 }
 
-export default {
+const worker = {
   async fetch(request, env) {
     const url = new URL(request.url);
 
@@ -207,3 +207,5 @@ export default {
     return json({ error: "Not found" }, request, env, 404);
   },
 };
+
+export default worker;

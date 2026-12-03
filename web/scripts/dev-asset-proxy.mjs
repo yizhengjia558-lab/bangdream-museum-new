@@ -4,6 +4,17 @@ import https from "node:https";
 const PORT = Number(process.env.LIVE2D_PROXY_PORT ?? 3002);
 
 const server = http.createServer((req, res) => {
+  if (req.method === "OPTIONS") {
+    res.writeHead(204, {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+      "Access-Control-Allow-Headers": "*",
+      "Access-Control-Max-Age": "86400",
+    });
+    res.end();
+    return;
+  }
+
   const url = req.url ?? "";
   if (!url.startsWith("/bestdori-assets/")) {
     res.writeHead(404);
@@ -42,6 +53,6 @@ const server = http.createServer((req, res) => {
     });
 });
 
-server.listen(PORT, () => {
-  console.log(`Live2D asset proxy listening on http://localhost:${PORT}`);
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`Live2D asset proxy listening on http://0.0.0.0:${PORT}`);
 });

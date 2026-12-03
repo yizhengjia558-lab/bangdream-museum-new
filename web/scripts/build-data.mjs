@@ -296,7 +296,7 @@ const characters = index.characters.map((entry) => {
           event: "",
           release_date: "",
           untrained_image: "",
-          trained_image: paired ? "paired" : "",
+          trained_image: "",
           untrained_file: f.file,
           trained_file: paired,
         },
@@ -435,7 +435,8 @@ function pickPortraitImage(cards, standing, seedKey = "") {
 }
 
 function toSummary(character) {
-  const { cards: _cards, ...summary } = character;
+  const summary = { ...character };
+  delete summary.cards;
   return summary;
 }
 
