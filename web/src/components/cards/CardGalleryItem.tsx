@@ -7,6 +7,7 @@ import { CardTile } from "@/components/cards/CardTile";
 import { CardVariantBadge } from "@/components/cards/CardVariantBadge";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getCardName, getCardRarityLabel } from "@/lib/i18n/display";
+import { getCardStarCount } from "@/lib/card-attrs";
 import type { CardDisplayItem } from "@/lib/cards";
 import { cn } from "@/lib/utils";
 
@@ -27,6 +28,7 @@ export function CardGalleryItem({
   const rarityLabel = getCardRarityLabel(item.card, locale);
   const cardName = getCardName(item.card, locale);
   const isKirafes = item.card.card_kind === "kirafes";
+  const stars = getCardStarCount(item.card);
 
   return (
     <li
@@ -38,7 +40,19 @@ export function CardGalleryItem({
       )}
       style={{ animationDelay: `${(index % 12) * 30}ms` }}
     >
-      <CardTile className="card-tile--uniform card-tile--interactive h-full" onClick={onClick}>
+      <CardTile
+        className={cn(
+          "card-tile--uniform card-tile--interactive h-full",
+          isKirafes
+            ? "card-tile--kirafes-holo"
+            : stars >= 5
+              ? "card-tile--holo-5"
+              : stars === 4
+                ? "card-tile--holo-4"
+                : undefined
+        )}
+        onClick={onClick}
+      >
         <CardFavoriteButton displayKey={item.key} card={item.card} variant={item.variant} />
         <CardVariantBadge variant={item.variant} />
         {isKirafes ? (
@@ -55,7 +69,7 @@ export function CardGalleryItem({
             variant="mobile"
             className="card-image object-cover"
           />
-          <CardCornerBadges card={item.card} />
+          <CardCornerBadges card={item.card} variant={item.variant} />
         </div>
 
         <div className="card-caption card-caption--uniform">

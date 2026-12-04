@@ -86,6 +86,7 @@ export function CardDetailModal({
   const [variant, setVariant] = useState<CardVariant>("untrained");
   const [fullscreen, setFullscreen] = useState(false);
   const [kirafesMode, setKirafesMode] = useState<KirafesPreviewMode>("dynamic");
+  const [trainingFlash, setTrainingFlash] = useState(0);
 
   const availability = useMemo(
     () => (item ? getCardVariantAvailability(item.card) : { untrained: false, trained: false, both: false }),
@@ -266,6 +267,16 @@ export function CardDetailModal({
                               />
                             </motion.div>
                           </AnimatePresence>
+                          {trainingFlash > 0 ? (
+                            <span
+                              key={trainingFlash}
+                              className={cn(
+                                "card-training-flash",
+                                variant === "trained" && "card-training-flash--awaken"
+                              )}
+                              aria-hidden
+                            />
+                          ) : null}
                           <div className="card-detail-image-glow" aria-hidden />
                         </div>
                       </button>
@@ -323,9 +334,15 @@ export function CardDetailModal({
                                 disabled={!enabled || !src}
                                 className={cn(
                                   "card-detail-variant-btn",
+                                  mode === "trained" && "card-detail-variant-btn--trained",
                                   variant === mode && "card-detail-variant-btn--active"
                                 )}
-                                onClick={() => setVariant(mode)}
+                                onClick={() => {
+                                  if (variant !== mode) {
+                                    setVariant(mode);
+                                    setTrainingFlash((n) => n + 1);
+                                  }
+                                }}
                               >
                                 {src ? (
                                   <span className="card-detail-variant-btn__thumb">
@@ -337,7 +354,20 @@ export function CardDetailModal({
                                     />
                                   </span>
                                 ) : null}
-                                <span className="card-detail-variant-btn__label">{label}</span>
+                                <span className="card-detail-variant-btn__label">
+                                  <span
+                                    className={cn(
+                                      "card-detail-variant-btn__star",
+                                      mode === "trained"
+                                        ? "card-detail-variant-btn__star--rainbow"
+                                        : "card-detail-variant-btn__star--gold"
+                                    )}
+                                    aria-hidden
+                                  >
+                                    {mode === "trained" ? "✦" : "★"}
+                                  </span>
+                                  {label}
+                                </span>
                               </button>
                             );
                           })}

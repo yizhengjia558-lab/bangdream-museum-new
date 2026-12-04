@@ -12525,3 +12525,365 @@ html[data-oshi-band] .music-player-mini {
     animation: none !important;
   }
 }
+
+
+/* ==========================================================================
+   BanG Dream! Girls Band Party! (GBP) Mobile Game UI Pack
+   1. Four-Attribute SVG Badges + Gold/Rainbow Stars + Holo Card Borders
+   2. Slanted Twin-Ribbon Section Headings
+   3. Tactile Candy 3D Buttons
+   4. Card Training Awakening Starburst Flash
+   5. 5-Color GBP Song Difficulty Badges
+   6. Raised Star-Glow Mobile Bottom Nav Active State
+   ========================================================================== */
+
+/* ── 1. GBP Card Attribute Badges, Gold/Rainbow Stars & Holo Borders ── */
+.card-corner-badges__attr--gbp {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem !important;
+  height: 1.35rem !important;
+  border-radius: 999px;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.card-corner-badges__attr-svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  display: block;
+}
+
+.card-corner-badges__stars--gbp {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 1px !important;
+  padding: 0.1rem 0.38rem;
+  border-radius: 999px;
+  background: rgba(18, 12, 26, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  line-height: 1;
+}
+
+.card-corner-badges__star-glyph {
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+.card-corner-badges__stars--untrained .card-corner-badges__star-glyph {
+  color: #ffd54a;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.card-corner-badges__stars--trained .card-corner-badges__star-glyph {
+  background: linear-gradient(135deg, #ff7eb3 0%, #ffe066 32%, #6ef2c4 64%, #7ec8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+.card-corner-badges--compact .card-corner-badges__attr--gbp {
+  width: 1.1rem !important;
+  height: 1.1rem !important;
+}
+
+.card-corner-badges--compact .card-corner-badges__star-glyph {
+  font-size: 0.58rem;
+}
+
+/* 4★ / 5★ / KiraFes Holo Card Borders */
+.card-tile--holo-4 {
+  border-color: rgba(255, 212, 102, 0.52) !important;
+  box-shadow:
+    var(--glass-shadow-soft),
+    inset 0 0 0 1px rgba(255, 232, 160, 0.35);
+}
+
+.card-tile--holo-5,
+.card-tile--kirafes-holo {
+  position: relative;
+  border-color: transparent !important;
+  background-image:
+    linear-gradient(var(--glass-bg-strong), var(--glass-bg-strong)),
+    linear-gradient(125deg, #ff6b9d 0%, #ffd86f 26%, #68f0c8 52%, #6bb8ff 76%, #c77dff 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    var(--glass-shadow-soft),
+    0 0 18px color-mix(in srgb, var(--brand-pink) 18%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-tile--holo-4:hover,
+  .card-tile--holo-5:hover,
+  .card-tile--kirafes-holo:hover {
+    box-shadow:
+      var(--glass-shadow),
+      0 0 26px color-mix(in srgb, var(--brand-pink) 28%, transparent);
+  }
+}
+
+/* ── 2. GBP Slanted Twin-Ribbon Section Headings ── */
+.section-heading-gbp__main {
+  position: relative;
+}
+
+.section-heading-gbp__title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.section-heading-gbp__ribbon {
+  position: relative;
+  display: inline-block;
+  width: 0.42rem;
+  height: 1.75rem;
+  border-radius: 3px;
+  transform: skewX(-16deg);
+  background: linear-gradient(180deg, var(--brand-pink), var(--brand-pink-light));
+  box-shadow:
+    4px 0 0 -1px color-mix(in srgb, var(--brand-peach) 82%, transparent),
+    0 2px 10px color-mix(in srgb, var(--brand-pink) 36%, transparent);
+  flex-shrink: 0;
+}
+
+.section-heading-gbp__star {
+  font-size: 0.92rem;
+  color: var(--brand-pink);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--brand-pink) 42%, transparent);
+  transform: translateY(-2px);
+  flex-shrink: 0;
+}
+
+.section-heading-gbp__rule {
+  display: block;
+  width: min(14rem, 58vw);
+  height: 2px;
+  margin-top: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--brand-pink) 0%,
+    var(--brand-pink-light) 42%,
+    color-mix(in srgb, var(--brand-peach) 45%, transparent) 78%,
+    transparent 100%
+  );
+}
+
+/* ── 3. GBP Tactile Candy 3D Buttons ── */
+.chrome-sticker-btn,
+.home-new-cards__cta,
+.music-page__more,
+.card-detail-fullscreen-btn {
+  border-bottom-width: 3px;
+  border-bottom-color: color-mix(in srgb, var(--brand-pink) 48%, rgba(40, 20, 36, 0.35));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    var(--chrome-btn-shadow);
+  transition: transform 0.16s var(--ease-cute), box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.chrome-sticker-btn:active,
+.home-new-cards__cta:active,
+.music-page__more:active,
+.card-detail-fullscreen-btn:active {
+  transform: translateY(2px) scale(0.985) !important;
+  border-bottom-width: 1.5px;
+}
+
+.music-page__chip--active,
+.card-detail-toggle-btn--active,
+.card-detail-variant-btn--active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 3px 0 color-mix(in srgb, var(--brand-pink) 58%, rgba(20, 10, 24, 0.45)),
+    0 6px 16px color-mix(in srgb, var(--brand-pink) 24%, transparent);
+}
+
+/* ── 4. Card Training Awakening Starburst Flash ── */
+@keyframes bd-training-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  28% {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+.card-training-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 226, 130, 0.45) 28%, transparent 66%),
+    conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg 16deg,
+      rgba(255, 255, 255, 0.5) 22deg,
+      transparent 28deg 62deg,
+      rgba(255, 214, 120, 0.4) 68deg,
+      transparent 74deg 136deg,
+      rgba(255, 255, 255, 0.48) 142deg,
+      transparent 148deg 210deg,
+      rgba(255, 160, 200, 0.42) 216deg,
+      transparent 222deg 296deg,
+      rgba(140, 224, 255, 0.45) 302deg,
+      transparent 308deg 360deg
+    );
+  mix-blend-mode: screen;
+  animation: bd-training-flash 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.card-training-flash--awaken {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 145, 205, 0.55) 26%,
+      rgba(130, 226, 255, 0.35) 50%,
+      transparent 72%
+    ),
+    conic-gradient(
+      from 15deg at 50% 50%,
+      transparent 0deg 18deg,
+      rgba(255, 135, 195, 0.55) 24deg,
+      transparent 30deg 84deg,
+      rgba(255, 232, 125, 0.55) 90deg,
+      transparent 96deg 154deg,
+      rgba(120, 245, 205, 0.55) 160deg,
+      transparent 166deg 224deg,
+      rgba(130, 205, 255, 0.55) 230deg,
+      transparent 236deg 300deg,
+      rgba(255, 255, 255, 0.65) 306deg,
+      transparent 312deg 360deg
+    );
+}
+
+.card-detail-variant-btn__star {
+  margin-right: 0.28rem;
+  font-size: 0.85em;
+}
+
+.card-detail-variant-btn__star--gold {
+  color: #ffc93c;
+}
+
+.card-detail-variant-btn__star--rainbow {
+  background: linear-gradient(135deg, #ff7eb3 0%, #ffe066 36%, #6ef2c4 68%, #7ec8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── 5. GBP 5-Color Song Difficulty Badges ── */
+.music-diff-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem;
+  margin-top: 0.35rem;
+}
+
+.music-diff-badges--compact {
+  gap: 0.2rem;
+  margin-top: 0.4rem;
+}
+
+.music-diff-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  font-family: var(--font-subtitle-active);
+  font-size: 0.64rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.music-diff-badges--compact .music-diff-badge {
+  min-width: 1.4rem;
+  justify-content: center;
+  padding: 0.08rem 0.32rem;
+  font-size: 0.6rem;
+}
+
+.music-diff-badge__tag {
+  opacity: 0.9;
+  font-size: 0.56rem;
+  letter-spacing: 0.04em;
+}
+
+.music-diff-badge--easy {
+  background: linear-gradient(135deg, #2d9cff, #5cc0ff);
+}
+
+.music-diff-badge--normal {
+  background: linear-gradient(135deg, #26be63, #5ce08d);
+}
+
+.music-diff-badge--hard {
+  background: linear-gradient(135deg, #f09c1a, #ffc44d);
+}
+
+.music-diff-badge--expert {
+  background: linear-gradient(135deg, #f23c62, #ff6b8a);
+}
+
+.music-diff-badge--special {
+  background: linear-gradient(135deg, #b842f5, #df7aff);
+}
+
+/* ── 6. Mobile Bottom Nav GBP Raised Star-Glow Active Pod ── */
+.mobile-bottom-nav__item--active .mobile-bottom-nav__icon-wrap {
+  position: relative;
+  width: 2.35rem;
+  height: 2.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand-pink), var(--brand-pink-light));
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 5px 14px color-mix(in srgb, var(--brand-pink) 42%, transparent),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  transform: translateY(-4px);
+  transition: transform 0.22s var(--ease-cute), box-shadow 0.22s ease;
+}
+
+.mobile-bottom-nav__item--active .mobile-bottom-nav__icon-wrap::after {
+  content: "✦";
+  position: absolute;
+  top: -0.28rem;
+  right: -0.22rem;
+  font-size: 0.62rem;
+  line-height: 1;
+  color: #ffe066;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-training-flash {
+    animation: none !important;
+  }
+}

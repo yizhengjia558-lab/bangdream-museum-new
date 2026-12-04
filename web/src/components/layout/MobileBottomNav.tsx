@@ -31,9 +31,7 @@ function NavIcon({ name }: { name: NavIconName }) {
   if (name === "bands") {
     return (
       <svg {...common}>
-        <path d="M9 18V6l10-2v12" />
-        <circle cx="7" cy="18" r="2.2" />
-        <circle cx="17" cy="16" r="2.2" />
+        <path d="M12 3.2 14.6 8.6l5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8L12 3.2Z" />
       </svg>
     );
   }

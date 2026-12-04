@@ -9,7 +9,7 @@ import { SongJacketImage } from "@/components/music/SongJacketImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { fetchSongsCatalog } from "@/lib/data";
-import type { SongData } from "@/lib/data-types";
+import type { SongData, SongDifficulty } from "@/lib/data-types";
 import { getBandName } from "@/lib/i18n/display";
 import {
   collectSongYears,
@@ -38,6 +38,39 @@ function parseYear(raw: string | null): number | null {
   if (!raw) return null;
   const year = Number(raw);
   return Number.isFinite(year) ? year : null;
+}
+
+const DIFF_LEVELS = [
+  ["easy", "EZ"],
+  ["normal", "NM"],
+  ["hard", "HD"],
+  ["expert", "EX"],
+  ["special", "SP"],
+] as const;
+
+function SongDifficultyBadges({
+  difficulty,
+  compact = false,
+}: {
+  difficulty: SongDifficulty;
+  compact?: boolean;
+}) {
+  const entries = DIFF_LEVELS.filter(([key]) => difficulty[key] != null);
+  if (!entries.length) return null;
+  return (
+    <span className={cn("music-diff-badges", compact && "music-diff-badges--compact")}>
+      {entries.map(([key, short]) => (
+        <span
+          key={key}
+          className={cn("music-diff-badge", `music-diff-badge--${key}`)}
+          title={`${key.toUpperCase()} Lv.${difficulty[key]}`}
+        >
+          {!compact ? <span className="music-diff-badge__tag">{short}</span> : null}
+          <span className="music-diff-badge__lv">{difficulty[key]}</span>
+        </span>
+      ))}
+    </span>
+  );
 }
 
 function parseTag(raw: string | null): SongTagFilter {
@@ -504,6 +537,7 @@ export function MusicPageView() {
                               .filter(Boolean)
                               .join(" · ")}
                           </em>
+                          <SongDifficultyBadges difficulty={song.difficulty} />
                         </span>
                         <span className="music-song-row__stats">
                           {song.bpm ? `${Math.round(song.bpm)} BPM` : "—"}
@@ -577,6 +611,7 @@ export function MusicPageView() {
                       <div className="music-jacket__meta">
                         <p className="music-jacket__title">{title}</p>
                         {alt ? <p className="music-jacket__sub">{alt}</p> : null}
+                        <SongDifficultyBadges difficulty={song.difficulty} compact />
                       </div>
                       <div className="music-jacket__actions">
                         <button
