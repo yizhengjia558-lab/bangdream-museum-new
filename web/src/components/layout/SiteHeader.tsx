@@ -47,7 +47,12 @@ export function SiteHeader() {
       >
         <div className="global-header-top">
           <Link href="/" className="global-header-logo flex shrink-0 items-center gap-2.5 rounded-full px-2 py-1.5 transition hover:bg-[var(--glass-hover)] sm:gap-3 sm:px-3 sm:py-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#e9435e] to-[#ff6b8a] text-[10px] font-black text-white shadow-lg">
+            <div
+              className="flex h-8 w-8 items-center justify-center rounded-full text-[10px] font-black text-white shadow-lg"
+              style={{
+                background: "linear-gradient(135deg, var(--brand-pink), var(--brand-pink-light))",
+              }}
+            >
               BD
             </div>
             <span className="hidden font-[family-name:var(--font-subtitle-active)] text-xs font-bold tracking-[0.12em] text-[var(--text-primary)] md:inline">

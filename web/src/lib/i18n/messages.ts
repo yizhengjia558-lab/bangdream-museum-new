@@ -12,6 +12,11 @@ const zh = {
   },
   back: "返回",
   theme: { light: "浅色", dark: "深色" },
+  oshi: {
+    label: "应援色",
+    title: "选择本命乐队应援色",
+    active: "当前应援",
+  },
   lang: { switch: "切换语言", current: "当前语言" },
   meta: {
     title: "BanG Dream! — 数字角色博物馆",
@@ -454,6 +459,11 @@ const en = {
   },
   back: "Back",
   theme: { light: "Light", dark: "Dark" },
+  oshi: {
+    label: "Oshi",
+    title: "Choose Oshi Band Accent",
+    active: "Active",
+  },
   lang: { switch: "Switch language", current: "Current language" },
   meta: {
     title: "BanG Dream! — Digital Character Museum",
@@ -896,6 +906,11 @@ const ja = {
   },
   back: "戻る",
   theme: { light: "ライト", dark: "ダーク" },
+  oshi: {
+    label: "推し色",
+    title: "推しバンドの応援色を選択",
+    active: "選択中",
+  },
   lang: { switch: "言語を切り替え", current: "現在の言語" },
   meta: {
     title: "BanG Dream! — デジタルキャラクターミュージアム",

@@ -73,6 +73,7 @@ export function CharacterPageView({
 
   return (
     <>
+      <div className="band-skin-backdrop band-skin-backdrop--character" aria-hidden />
       <BandBackButton color={primary} fallbackHref={fallbackHref} />
       <CharacterHero
         character={character}

@@ -50,10 +50,15 @@ export function BandDetailView({
   }, [songs, band.slug]);
 
   return (
-    <div className="museum-page relative" style={{ ["--band-color" as string]: band.colors.primary }}>
+    <div
+      className="museum-page band-skin-scope relative"
+      data-band-skin={band.slug}
+      style={{ ["--band-color" as string]: band.colors.primary }}
+    >
       <BandBackButton color={band.colors.primary} />
 
       <section className="band-stage page-section relative pt-28 pb-10 sm:pt-32 sm:pb-14">
+        <div className="band-skin-backdrop" aria-hidden />
         <div
           className="band-stage__glow pointer-events-none absolute inset-0"
           style={{

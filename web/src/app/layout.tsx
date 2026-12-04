@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { OshiBandToggle } from "@/components/theme/OshiBandToggle";
 import { FavoritesProvider } from "@/components/favorites/FavoritesProvider";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { LanguageToggle } from "@/components/i18n/LanguageToggle";
@@ -57,7 +58,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <ThemeProvider>
                   <SmoothScroll>
                     <LanguageToggle className="lang-toggle-fixed" />
-                    <ThemeToggle className="theme-toggle-fixed" />
+                    <div className="theme-toggle-fixed theme-controls-stack">
+                      <OshiBandToggle />
+                      <ThemeToggle />
+                    </div>
                     <ScrollToTopButton />
                     <SiteHeader />
                     <main className="relative flex-1">{children}</main>

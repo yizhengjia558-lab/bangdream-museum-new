@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from "react";
 import { SongJacketImage } from "@/components/music/SongJacketImage";
 import { useMusicPlayer } from "@/components/music/MusicPlayerProvider";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getBandName } from "@/lib/i18n/display";
 import {
@@ -22,6 +23,7 @@ function LoopIcon({ mode }: { mode: "off" | "one" | "all" }) {
 
 export function MusicPlayerDock() {
   const { t, locale } = useLocale();
+  const { oshiBand } = useTheme();
   const {
     current,
     playing,
@@ -62,7 +64,7 @@ export function MusicPlayerDock() {
   }, [expanded, setExpanded]);
 
   const band = useMemo(() => (current ? resolveSongBand(current) : undefined), [current]);
-  const accent = band?.colors.primary ?? "#e9435e";
+  const accent = oshiBand !== "default" ? "var(--brand-pink)" : (band?.colors.primary ?? "var(--brand-pink)");
   const title = current ? getSongTitle(current, locale) : "";
   const alt = current ? getSongAltTitle(current, locale) : "";
   const bandName = band ? getBandName(band, locale) : "";

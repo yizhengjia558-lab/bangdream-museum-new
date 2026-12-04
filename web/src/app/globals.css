@@ -11722,3 +11722,500 @@ html[data-locale="en"] .type-hero-title {
     transition: none !important;
   }
 }
+
+
+/* ==========================================================================
+   Global Oshi Band Accent Switcher & Per-Band Worldview Skins
+   ========================================================================== */
+
+::selection {
+  background: color-mix(in srgb, var(--brand-pink) 26%, transparent);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand-pink) 36%, transparent);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--brand-pink) 58%, transparent);
+}
+
+/* ── Global Oshi Band palettes (light & dark) ── */
+html[data-oshi-band="poppin-party"] {
+  --brand-pink: #ff5522;
+  --brand-pink-light: #ff8a5c;
+  --brand-peach: #ffd166;
+}
+
+html[data-oshi-band="afterglow"] {
+  --brand-pink: #e63946;
+  --brand-pink-light: #ff6b6b;
+  --brand-peach: #f4a261;
+}
+
+html[data-oshi-band="pastel-palettes"] {
+  --brand-pink: #ff69b4;
+  --brand-pink-light: #ffa3d1;
+  --brand-peach: #e0bbff;
+}
+
+html[data-oshi-band="roselia"] {
+  --brand-pink: #7a46d4;
+  --brand-pink-light: #a87ff0;
+  --brand-peach: #d9b44a;
+}
+
+html[data-oshi-band="hello-happy-world"] {
+  --brand-pink: #00b8bd;
+  --brand-pink-light: #48dce0;
+  --brand-peach: #ffd166;
+}
+
+html[data-oshi-band="morfonica"] {
+  --brand-pink: #3b9ee8;
+  --brand-pink-light: #7cc4fa;
+  --brand-peach: #8de4cf;
+}
+
+html[data-oshi-band="raise-a-suilen"] {
+  --brand-pink: #00bfd6;
+  --brand-pink-light: #57e3f5;
+  --brand-peach: #9d4edd;
+}
+
+html[data-oshi-band="mygo"] {
+  --brand-pink: #3d8bff;
+  --brand-pink-light: #7eb8ff;
+  --brand-peach: #a9d1ff;
+}
+
+html[data-oshi-band="ave-mujica"] {
+  --brand-pink: #b52145;
+  --brand-pink-light: #e0486d;
+  --brand-peach: #d49a6a;
+}
+
+html[data-oshi-band] {
+  --glass-hover: color-mix(in srgb, var(--brand-pink) 11%, transparent);
+  --glass-border: color-mix(in srgb, var(--brand-pink) 26%, rgba(255, 255, 255, 0.45));
+  --glass-border-strong: color-mix(in srgb, var(--brand-pink) 42%, rgba(255, 255, 255, 0.55));
+  --glass-shadow:
+    0 10px 28px color-mix(in srgb, var(--brand-pink) 14%, transparent),
+    0 4px 12px color-mix(in srgb, var(--brand-peach) 14%, transparent);
+  --chrome-btn-border: color-mix(in srgb, var(--brand-pink) 34%, transparent);
+  --chrome-btn-shadow: 0 6px 20px color-mix(in srgb, var(--brand-pink) 16%, transparent);
+}
+
+html[data-theme="dark"][data-oshi-band] {
+  --glass-hover: color-mix(in srgb, var(--brand-pink) 15%, transparent);
+  --glass-border: color-mix(in srgb, var(--brand-pink) 24%, rgba(255, 255, 255, 0.08));
+  --glass-border-strong: color-mix(in srgb, var(--brand-pink) 38%, rgba(255, 255, 255, 0.14));
+  --glass-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.38),
+    0 0 24px color-mix(in srgb, var(--brand-pink) 16%, transparent);
+  --chrome-btn-border: color-mix(in srgb, var(--brand-pink) 36%, transparent);
+  --chrome-btn-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.36),
+    0 0 16px color-mix(in srgb, var(--brand-pink) 18%, transparent);
+}
+
+html[data-oshi-band] .bd-page-bg__glow {
+  background:
+    radial-gradient(60% 45% at 18% 12%, color-mix(in srgb, var(--brand-pink) 16%, transparent), transparent 68%),
+    radial-gradient(52% 42% at 84% 18%, color-mix(in srgb, var(--brand-peach) 15%, transparent), transparent 66%),
+    radial-gradient(50% 44% at 50% 92%, color-mix(in srgb, var(--brand-pink-light) 12%, transparent), transparent 70%);
+}
+
+html[data-theme="dark"][data-oshi-band] .bd-page-bg__glow {
+  background:
+    radial-gradient(60% 46% at 16% 12%, color-mix(in srgb, var(--brand-pink) 22%, transparent), transparent 68%),
+    radial-gradient(52% 44% at 86% 16%, color-mix(in srgb, var(--brand-peach) 16%, transparent), transparent 66%),
+    radial-gradient(55% 45% at 50% 94%, color-mix(in srgb, var(--brand-pink-light) 14%, transparent), transparent 72%);
+}
+
+html[data-oshi-band] .global-search-field:focus-within {
+  border-color: color-mix(in srgb, var(--brand-pink) 65%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-pink) 18%, transparent);
+}
+
+html[data-oshi-band] .global-header-link--active {
+  color: var(--brand-pink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-pink) 30%, transparent);
+}
+
+html[data-oshi-band] .nav-favorites-badge {
+  background: linear-gradient(135deg, var(--brand-pink), var(--brand-pink-light));
+}
+
+html[data-oshi-band] .scroll-top-btn:hover {
+  box-shadow:
+    var(--glass-shadow-soft),
+    0 0 24px color-mix(in srgb, var(--brand-pink) 30%, transparent);
+}
+
+html[data-oshi-band] .music-player-mini {
+  border-color: color-mix(in srgb, var(--player-accent, var(--brand-pink)) 42%, var(--glass-border));
+  box-shadow:
+    var(--glass-shadow),
+    0 0 26px color-mix(in srgb, var(--player-accent, var(--brand-pink)) 24%, transparent);
+}
+
+/* ── Top-right Theme + Oshi controls stack ── */
+.theme-controls-stack {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.oshi-switcher {
+  position: relative;
+}
+
+.oshi-toggle__swatch {
+  display: inline-block;
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  flex-shrink: 0;
+}
+
+.oshi-switcher-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 90;
+  width: 13.75rem;
+  max-height: min(24rem, 70vh);
+  overflow-y: auto;
+  padding: 0.45rem;
+  border-radius: 18px;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: var(--glass-shadow);
+}
+
+.oshi-switcher-menu__title {
+  margin: 0 0 0.3rem;
+  padding: 0.25rem 0.6rem 0.35rem;
+  border-bottom: 1px solid var(--glass-border);
+  font-family: var(--font-subtitle-active);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.oshi-switcher-menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.oshi-switcher-option {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.48rem 0.65rem;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  font-family: var(--font-subtitle-active);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.oshi-switcher-option:hover {
+  background: var(--glass-hover);
+  color: var(--text-primary);
+}
+
+.oshi-switcher-option--active {
+  background: var(--glass-hover);
+  color: var(--text-primary);
+}
+
+.oshi-switcher-option__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  flex-shrink: 0;
+}
+
+.oshi-switcher-option__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oshi-switcher-option__check {
+  font-size: 0.78rem;
+  color: var(--brand-pink);
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .theme-controls-stack {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+  }
+
+  .oshi-switcher-menu {
+    width: 12.5rem;
+  }
+}
+
+/* ==========================================================================
+   Per-Band Worldview Skins ("一团一皮肤")
+   Applied on /bands/[slug]/ and /characters/[id]/ via [data-band-skin]
+   ========================================================================== */
+
+.band-skin-scope {
+  position: relative;
+  isolation: isolate;
+}
+
+.band-skin-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.82) 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.82) 62%, transparent 100%);
+}
+
+.band-skin-backdrop--character {
+  height: min(46rem, 92vh);
+}
+
+.band-skin-backdrop::before,
+.band-skin-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 1. Poppin'Party — 星形贴纸 + 暖粉星轨 */
+.band-skin-scope[data-band-skin="poppin-party"] .band-skin-backdrop::before {
+  background:
+    radial-gradient(65% 45% at 22% 16%, rgba(255, 85, 34, 0.16), transparent 68%),
+    radial-gradient(55% 42% at 82% 20%, rgba(255, 209, 102, 0.2), transparent 66%),
+    repeating-radial-gradient(circle at 50% -18%, transparent 0 46px, rgba(255, 118, 72, 0.08) 46px 48px, transparent 48px 94px);
+}
+
+.band-skin-scope[data-band-skin="poppin-party"] .band-skin-backdrop::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M24 10l2.8 6.4 7 .7-5.3 4.6 1.6 6.8L24 25l-6.1 3.5 1.6-6.8-5.3-4.6 7-.7z' fill='%23ff5522' fill-opacity='0.14'/%3E%3Cpath d='M74 54l2 4.6 5 .5-3.8 3.3 1.1 4.9-4.3-2.5-4.3 2.5 1.1-4.9-3.8-3.3 5-.5z' fill='%23ffb347' fill-opacity='0.18'/%3E%3Ccircle cx='72' cy='20' r='2.2' fill='%23ff6b8a' fill-opacity='0.22'/%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+.band-skin-scope[data-band-skin="poppin-party"] .band-member-strip,
+.band-skin-scope[data-band-skin="poppin-party"] .band-music-preview__card {
+  border-color: rgba(255, 115, 64, 0.34);
+  box-shadow: 0 10px 26px rgba(255, 85, 34, 0.1);
+}
+
+/* 2. Afterglow — 黄昏橘红斜阳渐变 + 街头胶带斜纹 */
+.band-skin-scope[data-band-skin="afterglow"] .band-skin-backdrop::before {
+  background:
+    linear-gradient(132deg, rgba(230, 57, 70, 0.18) 0%, rgba(255, 107, 53, 0.14) 42%, rgba(244, 162, 97, 0.08) 72%, transparent 100%);
+}
+
+.band-skin-scope[data-band-skin="afterglow"] .band-skin-backdrop::after {
+  background-image: repeating-linear-gradient(
+    -35deg,
+    transparent 0 26px,
+    rgba(230, 57, 70, 0.065) 26px 30px,
+    transparent 30px 58px
+  );
+}
+
+.band-skin-scope[data-band-skin="afterglow"] .band-stage__slogan {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(230, 57, 70, 0.14), rgba(244, 162, 97, 0.14));
+  border-left: 3px solid #e63946;
+  border-right: 3px solid #f4a261;
+}
+
+.band-skin-scope[data-band-skin="afterglow"] .band-member-strip,
+.band-skin-scope[data-band-skin="afterglow"] .band-music-preview__card {
+  border-color: rgba(230, 57, 70, 0.32);
+}
+
+/* 3. Pastel*Palettes — 马卡龙波点 + 柔光高光 */
+.band-skin-scope[data-band-skin="pastel-palettes"] .band-skin-backdrop::before {
+  background:
+    radial-gradient(58% 45% at 18% 18%, rgba(255, 105, 180, 0.16), transparent 68%),
+    radial-gradient(56% 42% at 84% 22%, rgba(224, 187, 255, 0.22), transparent 68%),
+    radial-gradient(48% 36% at 50% 42%, rgba(255, 224, 240, 0.24), transparent 70%);
+}
+
+.band-skin-scope[data-band-skin="pastel-palettes"] .band-skin-backdrop::after {
+  background-image:
+    radial-gradient(rgba(255, 105, 180, 0.17) 2.2px, transparent 2.4px),
+    radial-gradient(rgba(196, 152, 255, 0.18) 2px, transparent 2.2px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+.band-skin-scope[data-band-skin="pastel-palettes"] .band-member-strip,
+.band-skin-scope[data-band-skin="pastel-palettes"] .band-music-preview__card {
+  border-color: rgba(255, 138, 198, 0.42);
+  box-shadow: 0 10px 28px rgba(255, 105, 180, 0.11);
+}
+
+/* 4. Roselia — 深蓝紫暗夜 + 哥特细银线边框与蔷薇菱格暗纹 */
+.band-skin-scope[data-band-skin="roselia"] .band-skin-backdrop::before {
+  background:
+    radial-gradient(62% 48% at 50% 10%, rgba(107, 45, 91, 0.22), transparent 68%),
+    radial-gradient(50% 44% at 84% 26%, rgba(44, 46, 118, 0.22), transparent 68%),
+    radial-gradient(46% 36% at 16% 24%, rgba(201, 162, 39, 0.12), transparent 66%);
+}
+
+.band-skin-scope[data-band-skin="roselia"] .band-skin-backdrop::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 2L62 32 32 62 2 32Z' fill='none' stroke='%239b7bd4' stroke-opacity='0.16' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='4' fill='none' stroke='%23c9a227' stroke-opacity='0.22' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+.band-skin-scope[data-band-skin="roselia"] .band-member-strip,
+.band-skin-scope[data-band-skin="roselia"] .band-music-preview__card {
+  border-color: rgba(188, 174, 226, 0.42);
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 39, 0.22),
+    0 12px 28px rgba(42, 26, 74, 0.14);
+}
+
+/* 5. Hello, Happy World! — 游乐园/马戏团三角彩旗装饰 + 活力波普点阵 */
+.band-skin-scope[data-band-skin="hello-happy-world"] .band-skin-backdrop::before {
+  background:
+    linear-gradient(180deg, rgba(255, 215, 0, 0.14) 0%, transparent 45%),
+    radial-gradient(56% 44% at 16% 18%, rgba(0, 206, 209, 0.18), transparent 68%),
+    radial-gradient(54% 42% at 84% 20%, rgba(255, 99, 71, 0.14), transparent 66%);
+}
+
+.band-skin-scope[data-band-skin="hello-happy-world"] .band-skin-backdrop::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26' viewBox='0 0 120 26'%3E%3Cpolygon points='0,0 30,0 15,22' fill='%23ffd700' fill-opacity='0.34'/%3E%3Cpolygon points='30,0 60,0 45,22' fill='%2300ced1' fill-opacity='0.32'/%3E%3Cpolygon points='60,0 90,0 75,22' fill='%23ff6347' fill-opacity='0.3'/%3E%3Cpolygon points='90,0 120,0 105,22' fill='%23ff8fab' fill-opacity='0.3'/%3E%3C/svg%3E"),
+    radial-gradient(rgba(0, 184, 189, 0.14) 2px, transparent 2.2px);
+  background-repeat: repeat-x, repeat;
+  background-position: 0 4.8rem, 0 0;
+  background-size: 120px 26px, 28px 28px;
+}
+
+.band-skin-scope[data-band-skin="hello-happy-world"] .band-member-strip,
+.band-skin-scope[data-band-skin="hello-happy-world"] .band-music-preview__card {
+  border-color: rgba(0, 198, 204, 0.38);
+  box-shadow: 0 10px 24px rgba(0, 206, 209, 0.1);
+}
+
+/* 6. Morfonica — 幻想蓝白 + 蝶翼光斑与细花体装饰 */
+.band-skin-scope[data-band-skin="morfonica"] .band-skin-backdrop::before {
+  background:
+    radial-gradient(58% 46% at 24% 16%, rgba(78, 205, 196, 0.18), transparent 68%),
+    radial-gradient(56% 44% at 78% 18%, rgba(85, 111, 181, 0.2), transparent 68%),
+    radial-gradient(40% 34% at 50% 36%, rgba(168, 230, 207, 0.2), transparent 66%);
+}
+
+.band-skin-scope[data-band-skin="morfonica"] .band-skin-backdrop::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cpath d='M56 54c-10-16-28-14-24 2 2 9 14 10 24 2 10 8 22 7 24-2 4-16-14-18-24-2z' fill='%234ecdc4' fill-opacity='0.12'/%3E%3Ccircle cx='22' cy='24' r='4' fill='%23556fb5' fill-opacity='0.12'/%3E%3Ccircle cx='90' cy='86' r='3' fill='%237cc4fa' fill-opacity='0.16'/%3E%3C/svg%3E");
+  background-size: 112px 112px;
+}
+
+.band-skin-scope[data-band-skin="morfonica"] .band-member-strip,
+.band-skin-scope[data-band-skin="morfonica"] .band-music-preview__card {
+  border-color: rgba(78, 205, 196, 0.38);
+  box-shadow: 0 10px 28px rgba(78, 205, 196, 0.12);
+}
+
+/* 7. RAISE A SUILEN — 赛博青绿 + 电子音浪/斜线网格 */
+.band-skin-scope[data-band-skin="raise-a-suilen"] .band-skin-backdrop::before {
+  background:
+    radial-gradient(58% 45% at 20% 16%, rgba(0, 212, 255, 0.18), transparent 66%),
+    radial-gradient(54% 44% at 84% 20%, rgba(123, 47, 190, 0.2), transparent 66%),
+    radial-gradient(42% 32% at 54% 40%, rgba(255, 0, 110, 0.1), transparent 68%);
+}
+
+.band-skin-scope[data-band-skin="raise-a-suilen"] .band-skin-backdrop::after {
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(0, 212, 255, 0.05) 5px 6px),
+    repeating-linear-gradient(60deg, transparent 0 34px, rgba(123, 47, 190, 0.08) 34px 35px);
+}
+
+.band-skin-scope[data-band-skin="raise-a-suilen"] .band-member-strip,
+.band-skin-scope[data-band-skin="raise-a-suilen"] .band-music-preview__card {
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow:
+    inset 0 0 0 1px rgba(123, 47, 190, 0.2),
+    0 10px 26px rgba(0, 212, 255, 0.12);
+}
+
+/* 8. MyGO!!!!! & Ave Mujica — 冷调雨雾玻璃质感 + 暗红丝绒假面双色光晕 */
+.band-skin-scope[data-band-skin="mygo"] .band-skin-backdrop::before {
+  background:
+    radial-gradient(60% 48% at 22% 16%, rgba(61, 139, 255, 0.18), transparent 68%),
+    radial-gradient(54% 44% at 82% 20%, rgba(155, 27, 58, 0.18), transparent 68%),
+    linear-gradient(180deg, rgba(126, 184, 255, 0.08) 0%, transparent 60%);
+}
+
+.band-skin-scope[data-band-skin="mygo"] .band-skin-backdrop::after {
+  background-image:
+    repeating-linear-gradient(
+      96deg,
+      transparent 0 22px,
+      rgba(126, 184, 255, 0.09) 22px 23px,
+      transparent 23px 54px
+    );
+}
+
+.band-skin-scope[data-band-skin="mygo"] .band-member-strip,
+.band-skin-scope[data-band-skin="mygo"] .band-music-preview__card {
+  border-color: rgba(61, 139, 255, 0.34);
+  box-shadow:
+    inset 0 0 0 1px rgba(155, 27, 58, 0.18),
+    0 10px 26px rgba(61, 139, 255, 0.1);
+}
+
+/* Dark mode richness boost for per-band skins */
+[data-theme="dark"] .band-skin-scope .band-skin-backdrop::after {
+  opacity: 0.85;
+}
+
+/* Mobile performance & readability tuning */
+@media (max-width: 639px) {
+  .band-skin-scope .band-skin-backdrop::after {
+    opacity: 0.55;
+  }
+
+  .band-skin-scope[data-band-skin="hello-happy-world"] .band-skin-backdrop::after {
+    background-position: 0 3.7rem, 0 0;
+  }
+}
