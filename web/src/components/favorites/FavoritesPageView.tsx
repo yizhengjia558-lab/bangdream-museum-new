@@ -40,7 +40,7 @@ function resolveFavoriteBand(item: CardDisplayItem): BandTheme | undefined {
 
 export function FavoritesPageView() {
   const { t, locale } = useLocale();
-  const { favorites, records, count: cardCount, reconcileWithDisplays } = useFavorites();
+  const { favorites, records, count: cardCount, reconcileWithDisplays, importFavorites } = useFavorites();
   const {
     favoriteIds,
     playSong,
@@ -51,6 +51,10 @@ export function FavoritesPageView() {
   } = useMusicPlayer();
   const { query, hasQuery } = useGlobalSearch();
   const [tab, setTab] = useState<FavTab>("cards");
+  const [bandFilter, setBandFilter] = useState<string>("all");
+  const [backupOpen, setBackupOpen] = useState(false);
+  const [backupInput, setBackupInput] = useState("");
+  const [backupStatus, setBackupStatus] = useState("");
   const [visible, setVisible] = useState(24);
   const [lightbox, setLightbox] = useState<CardDisplayItem | null>(null);
   const [catalog, setCatalog] = useState<CardData[] | null>(null);
@@ -99,15 +103,32 @@ export function FavoritesPageView() {
     return resolveFavoriteDisplays(favorites, records, allDisplays);
   }, [allDisplays, favorites, records]);
 
+  const availableBands = useMemo(() => {
+    const map = new Map<string, { slug: string; label: string; color: string; count: number }>();
+    for (const item of favoriteDisplays) {
+      const band = resolveFavoriteBand(item);
+      const slug = band?.slug ?? "other";
+      const label = band ? getBandName(band, locale) : item.card.band || t("favorites.ungrouped");
+      const color = band?.colors.primary ?? "#ff5a7a";
+      const prev = map.get(slug);
+      map.set(slug, { slug, label, color, count: (prev?.count ?? 0) + 1 });
+    }
+    return [...map.values()];
+  }, [favoriteDisplays, locale, t]);
+
   const filteredCards = useMemo(() => {
-    if (!hasQuery || !catalog) return favoriteDisplays;
+    let base = favoriteDisplays;
+    if (bandFilter !== "all") {
+      base = base.filter((item) => (resolveFavoriteBand(item)?.slug ?? "other") === bandFilter);
+    }
+    if (!hasQuery || !catalog) return base;
     const favoriteCards = catalog.filter((card) =>
-      favoriteDisplays.some((display) => display.card.id === card.id)
+      base.some((display) => display.card.id === card.id)
     );
     const matchedCards = filterCardsBySearch(favoriteCards, query, memberMap);
     const matchedIds = new Set(matchedCards.map((card) => card.id));
-    return favoriteDisplays.filter((display) => matchedIds.has(display.card.id));
-  }, [catalog, favoriteDisplays, hasQuery, memberMap, query]);
+    return base.filter((display) => matchedIds.has(display.card.id));
+  }, [bandFilter, catalog, favoriteDisplays, hasQuery, memberMap, query]);
 
   const favoriteSongs = useMemo(() => {
     if (!songs || favoriteIds.length === 0) return [];
@@ -173,15 +194,178 @@ export function FavoritesPageView() {
           <SectionHeading title={t("favorites.title")} subtitle={t("favorites.subtitle")} />
 
           <GlassPanel className="favorites-summary mb-6 p-6 sm:p-8">
-            <p className="favorites-count">
-              {t("favorites.countMixed")
-                .replace("{cards}", String(favoriteDisplays.length || cardCount))
-                .replace("{songs}", String(favoriteIds.length))}
-            </p>
-            {totalCount > 0 && (
-              <p className="mt-2 text-sm text-[var(--text-secondary)]">{t("favorites.hint")}</p>
-            )}
+            <div className="favorites-summary__top">
+              <div>
+                <p className="favorites-count">
+                  {t("favorites.countMixed")
+                    .replace("{cards}", String(favoriteDisplays.length || cardCount))
+                    .replace("{songs}", String(favoriteIds.length))}
+                </p>
+                {totalCount > 0 && (
+                  <p className="mt-2 text-sm text-[var(--text-secondary)]">{t("favorites.hint")}</p>
+                )}
+              </div>
+              <div className="favorites-backup-actions">
+                <button
+                  type="button"
+                  className="favorites-backup-btn"
+                  onClick={() => {
+                    const code = JSON.stringify({
+                      v: 2,
+                      keys: favorites,
+                      records,
+                      songs: favoriteIds,
+                      updatedAt: Date.now(),
+                    });
+                    void navigator.clipboard?.writeText(code).then(
+                      () => {
+                        setBackupStatus(
+                          locale === "en"
+                            ? "Backup code copied!"
+                            : locale === "ja"
+                              ? "バックアップコードをコピーしました"
+                              : "已复制收藏备份码到剪贴板！"
+                        );
+                        window.setTimeout(() => setBackupStatus(""), 2600);
+                      },
+                      () => {
+                        setBackupInput(code);
+                        setBackupOpen(true);
+                        setBackupStatus(
+                          locale === "en"
+                            ? "Copy from box below"
+                            : locale === "ja"
+                              ? "下の欄からコピーしてください"
+                              : "请从下方输入框手动复制备份码"
+                        );
+                      }
+                    );
+                  }}
+                >
+                  📋 {locale === "en" ? "Copy Backup" : locale === "ja" ? "バックアップコピー" : "复制备份码"}
+                </button>
+                <button
+                  type="button"
+                  className="favorites-backup-btn"
+                  onClick={() => setBackupOpen((v) => !v)}
+                >
+                  📥 {locale === "en" ? "Import" : locale === "ja" ? "インポート" : "导入恢复"}
+                </button>
+              </div>
+            </div>
+
+            {backupStatus ? <p className="favorites-backup-status">{backupStatus}</p> : null}
+
+            {backupOpen ? (
+              <div className="favorites-backup-box">
+                <textarea
+                  className="favorites-backup-textarea"
+                  rows={3}
+                  value={backupInput}
+                  onChange={(e) => setBackupInput(e.target.value)}
+                  placeholder={
+                    locale === "en"
+                      ? "Paste backup JSON code here…"
+                      : locale === "ja"
+                        ? "バックアップJSONを貼り付け…"
+                        : "在此粘贴之前导出的收藏备份码（JSON）…"
+                  }
+                />
+                <div className="favorites-backup-box__actions">
+                  <button
+                    type="button"
+                    className="favorites-backup-btn favorites-backup-btn--primary"
+                    onClick={() => {
+                      try {
+                        const parsed = JSON.parse(backupInput.trim()) as {
+                          keys?: unknown;
+                          records?: unknown;
+                          songs?: unknown;
+                        };
+                        const keys = Array.isArray(parsed.keys)
+                          ? parsed.keys.filter((k): k is string => typeof k === "string")
+                          : [];
+                        const recs = Array.isArray(parsed.records) ? parsed.records : [];
+                        const songIds = Array.isArray(parsed.songs)
+                          ? parsed.songs.filter((id): id is number => typeof id === "number")
+                          : [];
+                        const addedCards = keys.length
+                          ? importFavorites({
+                              v: 2,
+                              keys,
+                              records: recs as typeof records,
+                              updatedAt: Date.now(),
+                            })
+                          : 0;
+                        let addedSongs = 0;
+                        for (const sid of songIds) {
+                          if (!isSongFavorite(sid)) {
+                            toggleSongFavorite(sid);
+                            addedSongs += 1;
+                          }
+                        }
+                        setBackupStatus(
+                          locale === "en"
+                            ? `Imported +${addedCards} cards, +${addedSongs} songs`
+                            : locale === "ja"
+                              ? `カード +${addedCards}、楽曲 +${addedSongs} を復元しました`
+                              : `已恢复：新增 ${addedCards} 张卡牌、${addedSongs} 首歌曲`
+                        );
+                        setBackupOpen(false);
+                        setBackupInput("");
+                        window.setTimeout(() => setBackupStatus(""), 3200);
+                      } catch {
+                        setBackupStatus(
+                          locale === "en"
+                            ? "Invalid backup code"
+                            : locale === "ja"
+                              ? "バックアップ形式が正しくありません"
+                              : "备份码格式不正确，请确认完整粘贴"
+                        );
+                      }
+                    }}
+                  >
+                    {locale === "en" ? "Restore" : locale === "ja" ? "復元する" : "确认导入"}
+                  </button>
+                  <button
+                    type="button"
+                    className="favorites-backup-btn"
+                    onClick={() => setBackupOpen(false)}
+                  >
+                    {t("common.close")}
+                  </button>
+                </div>
+              </div>
+            ) : null}
           </GlassPanel>
+
+          {tab === "cards" && availableBands.length > 1 ? (
+            <div className="favorites-band-filters" role="group" aria-label={t("costumes.filterBand")}>
+              <button
+                type="button"
+                className={cn("music-page__chip", bandFilter === "all" && "music-page__chip--active")}
+                onClick={() => setBandFilter("all")}
+              >
+                {t("costumes.allBands")} ({favoriteDisplays.length})
+              </button>
+              {availableBands.map((b) => (
+                <button
+                  key={b.slug}
+                  type="button"
+                  className={cn("music-page__chip", bandFilter === b.slug && "music-page__chip--active")}
+                  style={bandFilter === b.slug ? { borderColor: b.color } : undefined}
+                  onClick={() => setBandFilter(b.slug)}
+                >
+                  <span
+                    className="favorites-band-dot"
+                    style={{ background: b.color }}
+                    aria-hidden
+                  />
+                  {b.label} ({b.count})
+                </button>
+              ))}
+            </div>
+          ) : null}
 
           <div className="favorites-tabs" role="tablist" aria-label={t("favorites.title")}>
             <button

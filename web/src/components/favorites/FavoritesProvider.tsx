@@ -32,6 +32,7 @@ type FavoritesContextValue = {
   toggleFavorite: (key: string, card?: CardData, variant?: CardVariant) => void;
   removeFavorite: (key: string) => void;
   reconcileWithDisplays: (displays: CardDisplayItem[]) => void;
+  importFavorites: (incoming: FavoritesPayload) => number;
 };
 
 const FavoritesContext = createContext<FavoritesContextValue | null>(null);
@@ -150,6 +151,16 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
     [applyPayload]
   );
 
+  const importFavorites = useCallback(
+    (incoming: FavoritesPayload) => {
+      const merged = mergeFavoritePayloads(latestRef.current, incoming);
+      const added = Math.max(0, merged.keys.length - latestRef.current.keys.length);
+      applyPayload(merged);
+      return added;
+    },
+    [applyPayload]
+  );
+
   const value = useMemo(
     () => ({
       favorites,
@@ -160,8 +171,9 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
       toggleFavorite,
       removeFavorite,
       reconcileWithDisplays,
+      importFavorites,
     }),
-    [favorites, records, ready, isFavorite, toggleFavorite, removeFavorite, reconcileWithDisplays]
+    [favorites, records, ready, isFavorite, toggleFavorite, removeFavorite, reconcileWithDisplays, importFavorites]
   );
 
   return <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>;

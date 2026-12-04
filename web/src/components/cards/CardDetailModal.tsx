@@ -20,7 +20,7 @@ import {
 } from "@/lib/cards";
 import { isCommunityEnabled, recordCardView } from "@/lib/community-api";
 import { getBandByFolder, getBandByName } from "@/lib/themes";
-import { cn } from "@/lib/utils";
+import { assetUrl, cn } from "@/lib/utils";
 
 type KirafesPreviewMode = "static" | "dynamic";
 
@@ -87,6 +87,8 @@ export function CardDetailModal({
   const [fullscreen, setFullscreen] = useState(false);
   const [kirafesMode, setKirafesMode] = useState<KirafesPreviewMode>("dynamic");
   const [trainingFlash, setTrainingFlash] = useState(0);
+  const [compareMode, setCompareMode] = useState(false);
+  const [comparePos, setComparePos] = useState(50);
 
   const availability = useMemo(
     () => (item ? getCardVariantAvailability(item.card) : { untrained: false, trained: false, both: false }),
@@ -109,6 +111,8 @@ export function CardDetailModal({
     else setVariant("untrained");
     setKirafesMode(item.card.card_kind === "kirafes" ? "dynamic" : "static");
     setFullscreen(false);
+    setCompareMode(false);
+    setComparePos(50);
   }, [item, availability.both, availability.trained, availability.untrained]);
 
   useEffect(() => {
@@ -240,6 +244,56 @@ export function CardDetailModal({
                         videoSrc={item.card.kirafes_video}
                         bilibiliBvid={item.card.bilibili_bvid}
                       />
+                    ) : compareMode && availability.both ? (
+                      <div className="card-detail-compare">
+                        <div className="card-detail-image-frame card-detail-image-frame--exhibit card-detail-compare__frame">
+                          <div className="card-detail-compare__layer">
+                            <AssetImage
+                              src={getCardVariantSrc(item.card, "untrained")}
+                              alt={`${cardName} (${t("card.beforeTraining")})`}
+                              fill
+                              variant="thumb"
+                              progressive
+                              className="card-detail-image object-contain"
+                            />
+                          </div>
+                          <div
+                            className="card-detail-compare__layer card-detail-compare__layer--top"
+                            style={{ clipPath: `inset(0 ${100 - comparePos}% 0 0)` }}
+                          >
+                            <AssetImage
+                              src={getCardVariantSrc(item.card, "trained")}
+                              alt={`${cardName} (${t("card.afterTraining")})`}
+                              fill
+                              variant="thumb"
+                              progressive
+                              className="card-detail-image object-contain"
+                            />
+                          </div>
+                          <span
+                            className="card-detail-compare__divider"
+                            style={{ left: `${comparePos}%` }}
+                            aria-hidden
+                          >
+                            <span className="card-detail-compare__handle">★</span>
+                          </span>
+                          <span className="card-detail-compare__pill card-detail-compare__pill--left">
+                            ✦ {t("card.afterTraining")}
+                          </span>
+                          <span className="card-detail-compare__pill card-detail-compare__pill--right">
+                            ★ {t("card.beforeTraining")}
+                          </span>
+                          <input
+                            type="range"
+                            min={0}
+                            max={100}
+                            value={comparePos}
+                            onChange={(e) => setComparePos(Number(e.target.value))}
+                            className="card-detail-compare__range"
+                            aria-label={locale === "en" ? "Compare before and after training" : locale === "ja" ? "特訓前後を比較" : "拖动对比特训前后"}
+                          />
+                        </div>
+                      </div>
                     ) : (
                       <button
                         type="button"
@@ -377,9 +431,46 @@ export function CardDetailModal({
 
                     <CardDetailExhibitStrip card={item.card} />
 
-                    <button type="button" className="card-detail-fullscreen-btn" onClick={() => setFullscreen(true)}>
-                      {t("card.fullscreenPreview")}
-                    </button>
+                    <div className="card-detail-action-row">
+                      {availability.both && !showKirafesDynamic ? (
+                        <button
+                          type="button"
+                          className={cn(
+                            "card-detail-fullscreen-btn card-detail-compare-btn",
+                            compareMode && "is-active"
+                          )}
+                          onClick={() => setCompareMode((v) => !v)}
+                        >
+                          ⇄ {compareMode
+                            ? locale === "en"
+                              ? "Exit Compare"
+                              : locale === "ja"
+                                ? "比較を終了"
+                                : "退出对比"
+                            : locale === "en"
+                              ? "Split Compare"
+                              : locale === "ja"
+                                ? "特訓前後比較"
+                                : "特训分屏对比"}
+                        </button>
+                      ) : null}
+
+                      <button type="button" className="card-detail-fullscreen-btn" onClick={() => setFullscreen(true)}>
+                        {t("card.fullscreenPreview")}
+                      </button>
+
+                      {activeSrc ? (
+                        <a
+                          href={assetUrl(activeSrc)}
+                          download={`${item.card.id}_${variant}.png`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="card-detail-fullscreen-btn card-detail-download-btn"
+                        >
+                          ⬇ {locale === "en" ? "Download HD" : locale === "ja" ? "高画質保存" : "下载原图"}
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
 

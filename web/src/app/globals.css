@@ -12887,3 +12887,716 @@ html[data-oshi-band] .music-player-mini {
     animation: none !important;
   }
 }
+
+
+/* ==========================================================================
+   Stage Backdrop Polish, Costume Stage Controls, Favorites Backup,
+   Character Progress, Card Split-Compare, and Gacha Simulator
+   ========================================================================== */
+
+/* ── 1. Global Stage Backdrop (Light Rehearsal Room × Dark Live Spotlights) ── */
+.bd-page-bg__stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+:root .bd-page-bg__stage,
+[data-theme="light"] .bd-page-bg__stage {
+  background-image:
+    repeating-linear-gradient(
+      -12deg,
+      transparent 0 11px,
+      color-mix(in srgb, var(--brand-pink) 4.5%, transparent) 11px 12px,
+      transparent 12px 23px,
+      color-mix(in srgb, var(--brand-pink) 4.5%, transparent) 23px 24px,
+      transparent 24px 120px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Cpath d='M28 18l2 5 5.4.5-4.1 3.5 1.3 5.2L28 29.4l-4.6 2.8 1.3-5.2-4.1-3.5 5.4-.5z' fill='%23ff5a7a' fill-opacity='0.08'/%3E%3Ccircle cx='98' cy='86' r='2' fill='%23ffb4a2' fill-opacity='0.18'/%3E%3C/svg%3E");
+  background-size: auto, 128px 128px;
+}
+
+[data-theme="dark"] .bd-page-bg__stage {
+  background:
+    conic-gradient(
+      from 142deg at 18% -8%,
+      transparent 0deg 20deg,
+      color-mix(in srgb, var(--brand-pink) 16%, transparent) 34deg,
+      transparent 52deg 360deg
+    ),
+    conic-gradient(
+      from 178deg at 82% -8%,
+      transparent 0deg 14deg,
+      color-mix(in srgb, var(--brand-peach) 14%, transparent) 32deg,
+      transparent 50deg 360deg
+    );
+  opacity: 0.9;
+}
+
+/* ── 2. Costume Live2D Stage Background Switcher & Snapshot ── */
+.costume-detail-live2d {
+  position: relative;
+  overflow: hidden;
+  transition: background 0.25s ease;
+}
+
+.costume-detail-live2d[data-stage-bg="circle"] {
+  background:
+    radial-gradient(circle at 50% 15%, rgba(255, 118, 156, 0.34), transparent 58%),
+    linear-gradient(180deg, #1b122c 0%, #2a1740 55%, #160f24 100%);
+}
+
+.costume-detail-live2d[data-stage-bg="starry"] {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(120, 185, 255, 0.32), transparent 52%),
+    radial-gradient(circle at 80% 30%, rgba(190, 130, 255, 0.28), transparent 52%),
+    linear-gradient(180deg, #090d20 0%, #161d3d 60%, #0d1226 100%);
+}
+
+.costume-detail-live2d[data-stage-bg="sakura"] {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 232, 240, 0.92), transparent 62%),
+    linear-gradient(180deg, #ffe3ee 0%, #ffd0e2 55%, #ffc0d9 100%);
+}
+
+.costume-detail-live2d[data-stage-bg="transparent"] {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, rgba(0, 0, 0, 0.08) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(0, 0, 0, 0.08) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.08) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.08) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.costume-stage-toolbar {
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  z-index: 12;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 14px;
+  background: rgba(18, 12, 28, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.costume-stage-toolbar__bgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.costume-stage-bg-btn,
+.costume-stage-snap-btn {
+  padding: 0.26rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 248, 252, 0.9);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.costume-stage-bg-btn.is-active {
+  background: linear-gradient(135deg, var(--brand-pink), var(--brand-pink-light));
+  border-color: rgba(255, 255, 255, 0.8);
+  color: #ffffff;
+}
+
+.costume-stage-snap-btn {
+  background: linear-gradient(135deg, var(--brand-pink), var(--brand-pink-light));
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+}
+
+.costume-stage-toast {
+  position: absolute;
+  top: 0.7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 14;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(18, 12, 28, 0.82);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ── 3. Favorites Band Filter & Backup Controls ── */
+.favorites-summary__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.favorites-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.favorites-backup-btn {
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-strong);
+  border-bottom: 2.5px solid color-mix(in srgb, var(--brand-pink) 42%, var(--glass-border-strong));
+  background: var(--glass-bg-strong);
+  color: var(--text-primary);
+  font-family: var(--font-subtitle-active);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.18s ease;
+}
+
+.favorites-backup-btn:hover {
+  background: var(--glass-hover);
+}
+
+.favorites-backup-btn:active {
+  transform: translateY(1.5px);
+}
+
+.favorites-backup-btn--primary {
+  background: linear-gradient(135deg, var(--brand-pink), var(--brand-pink-light));
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.favorites-backup-status {
+  margin: 0.65rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-pink);
+}
+
+.favorites-backup-box {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.favorites-backup-textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--museum-bg);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  resize: vertical;
+}
+
+.favorites-backup-box__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.favorites-band-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+
+.favorites-band-dot {
+  display: inline-block;
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 999px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+/* ── 4. Character Hero Archive Ribbon & Collection Progress ── */
+.character-hero-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.character-hero-ribbon-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  display: block;
+}
+
+.character-collection-progress {
+  margin-top: 0.65rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--progress-accent, var(--brand-pink)) 10%, rgba(255, 255, 255, 0.08));
+  border: 1px solid color-mix(in srgb, var(--progress-accent, var(--brand-pink)) 28%, transparent);
+}
+
+.character-collection-progress__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.32rem;
+}
+
+.character-collection-progress__head strong {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.character-collection-progress__track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(128, 110, 136, 0.24);
+}
+
+.character-collection-progress__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--progress-accent, var(--brand-pink)), var(--brand-pink-light));
+  transition: width 0.35s var(--ease-premium);
+}
+
+/* ── 5. Card Detail Split-Compare Slider & Action Row ── */
+.card-detail-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.card-detail-compare-btn.is-active {
+  background: linear-gradient(135deg, var(--brand-pink), var(--brand-pink-light)) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.card-detail-download-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-detail-compare {
+  width: 100%;
+}
+
+.card-detail-compare__frame {
+  position: relative;
+  user-select: none;
+  touch-action: none;
+}
+
+.card-detail-compare__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.card-detail-compare__layer--top {
+  z-index: 2;
+}
+
+.card-detail-compare__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 4;
+  width: 2.5px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #ffffff, var(--brand-pink), #ffffff);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+.card-detail-compare__handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--brand-pink), var(--brand-pink-light));
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 0.88rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+}
+
+.card-detail-compare__pill {
+  position: absolute;
+  bottom: 0.75rem;
+  z-index: 4;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(16, 10, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.card-detail-compare__pill--left {
+  left: 0.75rem;
+}
+
+.card-detail-compare__pill--right {
+  right: 0.75rem;
+}
+
+.card-detail-compare__range {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+/* ── 6. Gacha 10-Pull Simulator ── */
+.gacha-console {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.gacha-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.85rem;
+}
+
+.gacha-select-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 10.5rem;
+  flex: 1 1 11rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.gacha-select-field select {
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--museum-bg);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.gacha-mode-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.gacha-pull-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gacha-pull-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.86);
+  border-bottom-width: 4px;
+  color: #ffffff;
+  font-family: var(--font-subtitle-active);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s var(--ease-cute), box-shadow 0.2s ease;
+}
+
+.gacha-pull-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gacha-pull-btn:active:not(:disabled) {
+  transform: translateY(2px) scale(0.985);
+}
+
+.gacha-pull-btn--single {
+  background: linear-gradient(135deg, #4b8bff, #7ec4ff);
+  border-bottom-color: #2560cc;
+  box-shadow: 0 8px 22px rgba(75, 139, 255, 0.28);
+}
+
+.gacha-pull-btn--ten {
+  background: linear-gradient(135deg, var(--brand-pink), #ff8fab 55%, #ffb86c 100%);
+  border-bottom-color: color-mix(in srgb, var(--brand-pink) 72%, #2a0a18);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--brand-pink) 36%, transparent);
+}
+
+.gacha-pull-btn__main {
+  font-size: 0.92rem;
+}
+
+.gacha-pull-btn__cost {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gacha-reset-btn {
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-strong);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gacha-stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--glass-border);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.gacha-stats-strip strong {
+  color: var(--text-primary);
+}
+
+.gacha-stat-rainbow {
+  background: linear-gradient(135deg, #ff5a9d, #ffbe3d, #2fd6a6, #4b9cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.gacha-stat-gold {
+  color: #e69d12 !important;
+}
+
+@keyframes bd-penlight-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.gacha-penlight-banner {
+  margin-top: 1.25rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-family: var(--font-subtitle-active);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  animation: bd-penlight-reveal 0.36s var(--ease-cute);
+}
+
+.gacha-penlight-banner--white {
+  background: var(--glass-bg-strong);
+  border: 1.5px solid var(--glass-border-strong);
+  color: var(--text-primary);
+}
+
+.gacha-penlight-banner--gold {
+  background: linear-gradient(135deg, rgba(255, 208, 72, 0.24), rgba(255, 168, 52, 0.18));
+  border: 1.5px solid rgba(255, 196, 54, 0.7);
+  color: var(--text-primary);
+  box-shadow: 0 0 24px rgba(255, 196, 54, 0.28);
+}
+
+.gacha-penlight-banner--rainbow {
+  background: linear-gradient(
+    120deg,
+    rgba(255, 107, 157, 0.24) 0%,
+    rgba(255, 216, 111, 0.24) 28%,
+    rgba(104, 240, 200, 0.24) 56%,
+    rgba(107, 184, 255, 0.24) 80%,
+    rgba(199, 125, 255, 0.24) 100%
+  );
+  border: 1.5px solid rgba(255, 160, 210, 0.82);
+  color: var(--text-primary);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--brand-pink) 34%, transparent);
+}
+
+.gacha-penlight-sticks {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.gacha-penlight-sticks i {
+  display: block;
+  width: 5px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  transform: rotate(-16deg);
+  box-shadow: 0 0 8px currentColor;
+}
+
+.gacha-penlight-banner--gold .gacha-penlight-sticks i {
+  background: #ffd147;
+  color: #ffb800;
+}
+
+.gacha-penlight-banner--rainbow .gacha-penlight-sticks i:nth-child(1) {
+  background: #ff6b9d;
+  color: #ff6b9d;
+}
+
+.gacha-penlight-banner--rainbow .gacha-penlight-sticks i:nth-child(2) {
+  background: #68f0c8;
+  color: #68f0c8;
+  transform: rotate(0deg);
+}
+
+.gacha-penlight-banner--rainbow .gacha-penlight-sticks i:nth-child(3) {
+  background: #6bb8ff;
+  color: #6bb8ff;
+  transform: rotate(16deg);
+}
+
+@keyframes bd-gacha-flip-in {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.gacha-results-grid {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .gacha-results-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.gacha-result-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--glass-border-strong);
+  background: var(--glass-bg-strong);
+  box-shadow: var(--glass-shadow-soft);
+  opacity: 0;
+  animation: bd-gacha-flip-in 0.42s var(--ease-cute) forwards;
+}
+
+.gacha-result-card--s3 {
+  border-color: rgba(255, 204, 72, 0.78);
+  box-shadow: 0 8px 22px rgba(255, 188, 42, 0.2);
+}
+
+.gacha-result-card--s4,
+.gacha-result-card--s5 {
+  border-color: transparent;
+  background-image:
+    linear-gradient(var(--glass-bg-strong), var(--glass-bg-strong)),
+    linear-gradient(125deg, #ff6b9d 0%, #ffd86f 28%, #68f0c8 56%, #6bb8ff 82%, #c77dff 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--brand-pink) 30%, transparent);
+}
+
+.gacha-result-card__btn {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gacha-result-card__art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.gacha-result-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem 0.65rem 0.7rem;
+}
+
+.gacha-result-card__name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gacha-result-card__char {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}

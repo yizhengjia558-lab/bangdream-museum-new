@@ -7,6 +7,7 @@ import { AssetImage } from "@/components/ui/AssetImage";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { BandLogo } from "@/components/ui/BandLogo";
 import { CardNameSearch } from "@/components/cards/CardNameSearch";
+import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getBandName, getCharacterAltName, getCharacterName, getVoiceActorName } from "@/lib/i18n/display";
 import type { CardDisplayItem } from "@/lib/cards";
@@ -29,12 +30,23 @@ export function CharacterHero({
   onOpenFilters?: () => void;
 }) {
   const { t, locale } = useLocale();
+  const { favorites } = useFavorites();
   const accent = theme?.colors.primary ?? "#e9435e";
   const backdrop = getCharacterBackdrop(character);
   const portrait = getCharacterPortrait(character);
   const displayName = getCharacterName(character, locale);
   const altName = getCharacterAltName(character, locale);
   const cvName = character.voice_actor ? getVoiceActorName(character.voice_actor, locale) : null;
+  const collectedCards = (() => {
+    if (!favorites.length || !character.cards.length) return 0;
+    const favSet = new Set(favorites);
+    let hit = 0;
+    for (const c of character.cards) {
+      if (favSet.has(`${c.id}-untrained`) || favSet.has(`${c.id}-trained`)) hit += 1;
+    }
+    return hit;
+  })();
+  const collectPct = character.card_count > 0 ? Math.round((collectedCards / character.card_count) * 100) : 0;
 
   return (
     <section className="character-hero relative min-h-screen overflow-hidden">
@@ -71,6 +83,13 @@ export function CharacterHero({
 
         <div className="relative z-20 mt-8 w-full max-w-md lg:mt-0 lg:mb-12">
           <GlassPanel className="character-hero-panel" glow={`radial-gradient(circle, ${accent}40, transparent)`}>
+            <span
+              className="character-hero-ribbon-bar"
+              style={{
+                background: theme?.colors.gradient ?? `linear-gradient(90deg, ${accent}, #ff8fab)`,
+              }}
+              aria-hidden
+            />
             {theme && (
               <Link
                 href={`/bands/${theme.slug}/`}
@@ -95,6 +114,26 @@ export function CharacterHero({
                 <p className="character-hero-card-count">
                   {t("character.cards")} · {character.card_count}
                 </p>
+                <div className="character-collection-progress" style={{ ["--progress-accent" as string]: accent }}>
+                  <div className="character-collection-progress__head">
+                    <span>
+                      {locale === "en"
+                        ? "My Collection"
+                        : locale === "ja"
+                          ? "お気に入り収集"
+                          : "我的收藏进度"}
+                    </span>
+                    <strong>
+                      {collectedCards} / {character.card_count} ({collectPct}%)
+                    </strong>
+                  </div>
+                  <div className="character-collection-progress__track" role="progressbar" aria-valuenow={collectPct} aria-valuemin={0} aria-valuemax={100}>
+                    <span
+                      className="character-collection-progress__fill"
+                      style={{ width: `${collectPct}%` }}
+                    />
+                  </div>
+                </div>
               </div>
             </div>
 

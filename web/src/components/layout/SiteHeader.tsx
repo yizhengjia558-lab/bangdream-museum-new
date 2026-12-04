@@ -23,6 +23,7 @@ export function SiteHeader() {
     { href: "/music/", label: t("nav.music"), match: (p: string) => p.startsWith("/music") },
     { href: "/costumes/", label: t("nav.costumes"), match: (p: string) => p.startsWith("/costumes") },
     { href: "/events/", label: t("nav.events"), match: (p: string) => p.startsWith("/events") },
+    { href: "/gacha/", label: t("nav.gacha"), match: (p: string) => p.startsWith("/gacha") },
     {
       href: "/championship/",
       label: t("nav.championship"),

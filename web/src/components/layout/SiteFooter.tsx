@@ -13,6 +13,7 @@ export function SiteFooter() {
     { href: "/music/", label: t("nav.music") },
     { href: "/costumes/", label: t("nav.costumes") },
     { href: "/events/", label: t("nav.events") },
+    { href: "/gacha/", label: t("nav.gacha") },
     { href: "/championship/", label: t("nav.championship") },
     { href: "/favorites/", label: t("nav.favorites") },
   ];

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { AssetImage } from "@/components/ui/AssetImage";
@@ -10,6 +10,16 @@ import { getCardName, getCardRarityLabel } from "@/lib/i18n/display";
 import { costumePreviewSrc } from "@/lib/recent-cards";
 import type { CardData } from "@/lib/data-types";
 import { cn } from "@/lib/utils";
+
+const STAGE_BGS = [
+  { id: "default", labelZh: "默认", labelEn: "Default", labelJa: "標準" },
+  { id: "circle", labelZh: "CiRCLE 舞台", labelEn: "CiRCLE", labelJa: "CiRCLE" },
+  { id: "starry", labelZh: "星空夜景", labelEn: "Starry", labelJa: "星空" },
+  { id: "sakura", labelZh: "樱花粉", labelEn: "Sakura", labelJa: "桜" },
+  { id: "transparent", labelZh: "透明底", labelEn: "Clear", labelJa: "透過" },
+] as const;
+
+type StageBgId = (typeof STAGE_BGS)[number]["id"];
 
 export function CostumeDetailModal({
   card,
@@ -21,6 +31,9 @@ export function CostumeDetailModal({
   themeColor?: string;
 }) {
   const { t, locale } = useLocale();
+  const [stageBg, setStageBg] = useState<StageBgId>("default");
+  const [snapMsg, setSnapMsg] = useState("");
+  const live2dHostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!card) return;
@@ -54,6 +67,27 @@ export function CostumeDetailModal({
         ? card.character_name_en || card.character_name_jp || card.character_name_cn || ""
         : card.character_name_cn || card.character_name_jp || "";
   const characterHref = characterId ? `/characters/${characterId}/` : null;
+
+  const handleSnapshot = () => {
+    const canvas = live2dHostRef.current?.querySelector("canvas");
+    if (!canvas) {
+      setSnapMsg(locale === "en" ? "Live2D is still loading…" : locale === "ja" ? "読み込み中です…" : "Live2D 加载中，请稍候再试");
+      window.setTimeout(() => setSnapMsg(""), 2000);
+      return;
+    }
+    try {
+      const dataUrl = canvas.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = `${cardName || "live2d"}-costume.png`;
+      a.click();
+      setSnapMsg(locale === "en" ? "Saved PNG!" : locale === "ja" ? "PNGを保存しました" : "已保存 PNG 截图！");
+      window.setTimeout(() => setSnapMsg(""), 2000);
+    } catch {
+      setSnapMsg(locale === "en" ? "Snapshot failed" : locale === "ja" ? "保存に失敗しました" : "截图导出失败");
+      window.setTimeout(() => setSnapMsg(""), 2000);
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -93,15 +127,46 @@ export function CostumeDetailModal({
               ) : null}
             </div>
 
-            <div className="costume-detail-live2d">
+            <div
+              ref={live2dHostRef}
+              className="costume-detail-live2d"
+              data-stage-bg={stageBg}
+            >
               {card.live2d_asset_bundle_name && characterId ? (
-                <CardLive2DViewer
-                  characterId={characterId}
-                  live2dAssetBundleName={card.live2d_asset_bundle_name}
-                  sdResourceName={card.sd_resource_name}
-                  characterName={characterName}
-                  className="costume-detail-live2d__viewer"
-                />
+                <>
+                  <CardLive2DViewer
+                    characterId={characterId}
+                    live2dAssetBundleName={card.live2d_asset_bundle_name}
+                    sdResourceName={card.sd_resource_name}
+                    characterName={characterName}
+                    className="costume-detail-live2d__viewer"
+                  />
+                  <div className="costume-stage-toolbar">
+                    <div className="costume-stage-toolbar__bgs" role="group" aria-label="Stage background">
+                      {STAGE_BGS.map((bg) => (
+                        <button
+                          key={bg.id}
+                          type="button"
+                          className={cn(
+                            "costume-stage-bg-btn",
+                            stageBg === bg.id && "is-active"
+                          )}
+                          onClick={() => setStageBg(bg.id)}
+                        >
+                          {locale === "ja" ? bg.labelJa : locale === "en" ? bg.labelEn : bg.labelZh}
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      className="costume-stage-snap-btn"
+                      onClick={handleSnapshot}
+                    >
+                      📸 {locale === "en" ? "Snapshot" : locale === "ja" ? "撮影" : "拍照保存"}
+                    </button>
+                  </div>
+                  {snapMsg ? <span className="costume-stage-toast">{snapMsg}</span> : null}
+                </>
               ) : (
                 <p className="costume-detail-empty">{t("costumes.noLive2d")}</p>
               )}
