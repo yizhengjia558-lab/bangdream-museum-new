@@ -674,16 +674,6 @@
       "resource_set_name": "res011087"
     },
     {
-      "card_id": 2456,
-      "card_name": "朝著比賽前進！",
-      "rarity": "4-Star",
-      "event": "なんでも聞かせて♪きみのためのお手伝いガチャ",
-      "release_date": "2026-05-21",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res011093_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res011093_rip/card_after_training.png",
-      "resource_set_name": "res011093"
-    },
-    {
       "card_id": 2345,
       "card_name": "两张灿烂的笑脸",
       "rarity": "3-Star",
@@ -742,6 +732,16 @@
       "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res011092_rip/card_normal.png",
       "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res011092_rip/card_after_training.png",
       "resource_set_name": "res011092"
+    },
+    {
+      "card_id": 2456,
+      "card_name": "为比赛做准备！",
+      "rarity": "4-Star",
+      "event": "随时听候差遣♪为你效劳的家政小助手招募",
+      "release_date": "2026-12-04",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res011093_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res011093_rip/card_after_training.png",
+      "resource_set_name": "res011093"
     },
     {
       "card_id": 275,

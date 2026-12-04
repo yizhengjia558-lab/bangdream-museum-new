@@ -684,16 +684,6 @@
       "resource_set_name": "res012083"
     },
     {
-      "card_id": 2454,
-      "card_name": "交給瀨田薰吧！",
-      "rarity": "3-Star",
-      "event": "ハロー・スマイル♡なんでも屋さん★",
-      "release_date": "2026-05-21",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res012089_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res012089_rip/card_after_training.png",
-      "resource_set_name": "res012089"
-    },
-    {
       "card_id": 2315,
       "card_name": "通往新世界之门",
       "rarity": "5-Star",
@@ -762,6 +752,16 @@
       "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res012092_rip/card_normal.png",
       "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res012092_rip/card_after_training.png",
       "resource_set_name": "res012092"
+    },
+    {
+      "card_id": 2454,
+      "card_name": "交给我濑田薰吧！",
+      "rarity": "3-Star",
+      "event": "Hello Smile♡万能便利屋★",
+      "release_date": "2026-12-04",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res012089_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res012089_rip/card_after_training.png",
+      "resource_set_name": "res012089"
     },
     {
       "card_id": 5004,

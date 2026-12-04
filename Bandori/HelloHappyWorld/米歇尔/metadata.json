@@ -664,16 +664,6 @@
       "resource_set_name": "res015082"
     },
     {
-      "card_id": 2453,
-      "card_name": "兩個人的淚顏",
-      "rarity": "5-Star",
-      "event": "なんでも聞かせて♪きみのためのお手伝いガチャ",
-      "release_date": "2026-05-21",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res015088_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res015088_rip/card_after_training.png",
-      "resource_set_name": "res015088"
-    },
-    {
       "card_id": 2332,
       "card_name": "与你共度的放学后",
       "rarity": "5-Star",
@@ -742,6 +732,16 @@
       "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res015091_rip/card_normal.png",
       "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res015091_rip/card_after_training.png",
       "resource_set_name": "res015091"
+    },
+    {
+      "card_id": 2453,
+      "card_name": "两人份的哭脸",
+      "rarity": "5-Star",
+      "event": "随时听候差遣♪为你效劳的家政小助手招募",
+      "release_date": "2026-12-04",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res015088_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res015088_rip/card_after_training.png",
+      "resource_set_name": "res015088"
     },
     {
       "card_id": 90015,

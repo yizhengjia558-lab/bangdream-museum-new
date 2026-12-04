@@ -654,16 +654,6 @@
       "resource_set_name": "res013081"
     },
     {
-      "card_id": 2452,
-      "card_name": "成為萬事屋！",
-      "rarity": "5-Star",
-      "event": "なんでも聞かせて♪きみのためのお手伝いガチャ",
-      "release_date": "2026-05-21",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res013085_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res013085_rip/card_after_training.png",
-      "resource_set_name": "res013085"
-    },
-    {
       "card_id": 2349,
       "card_name": "解开心灵的枷锁",
       "rarity": "5-Star",
@@ -712,6 +702,16 @@
       "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res013088_rip/card_normal.png",
       "trained_image": "",
       "resource_set_name": "res013088"
+    },
+    {
+      "card_id": 2452,
+      "card_name": "成为万能便利屋！",
+      "rarity": "5-Star",
+      "event": "随时听候差遣♪为你效劳的家政小助手招募",
+      "release_date": "2026-12-04",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res013085_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res013085_rip/card_after_training.png",
+      "resource_set_name": "res013085"
     },
     {
       "card_id": 90013,
