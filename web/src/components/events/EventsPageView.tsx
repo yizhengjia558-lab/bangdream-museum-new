@@ -91,7 +91,7 @@ export function EventsPageView({ events }: { events: EventCatalogEntry[] }) {
             <ul className="events-page__grid">
               {list.map(({ event, sk, status }) => (
                 <li key={`${server}-${event.id}`}>
-                  <Link href={`/events/${event.id}/?server=${server}`} className="events-page__card">
+                  <Link href={`/events/${event.id}/?server=${server}`} className="events-page__card events-page__card--ticket">
                     <span className="events-page__banner">
                       {event.banner ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -107,7 +107,12 @@ export function EventsPageView({ events }: { events: EventCatalogEntry[] }) {
                             : t("events.status.ended")}
                       </span>
                     </span>
+                    <span className="events-page__ticket-tear" aria-hidden />
                     <span className="events-page__meta">
+                      <span className="events-page__ticket-stub">
+                        <span className="events-page__ticket-tag">★ LIVE PASS</span>
+                        <span className="events-page__ticket-no">#{String(event.id).padStart(3, "0")}</span>
+                      </span>
                       <span className="events-page__name">{localizeName(event.name, locale)}</span>
                       <span className="events-page__range">{formatRange(sk.startAt, sk.endAt, locale)}</span>
                     </span>

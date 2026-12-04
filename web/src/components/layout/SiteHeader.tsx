@@ -47,14 +47,26 @@ export function SiteHeader() {
       >
         <div className="global-header-top">
           <Link href="/" className="global-header-logo flex shrink-0 items-center gap-2.5 rounded-full px-2 py-1.5 transition hover:bg-[var(--glass-hover)] sm:gap-3 sm:px-3 sm:py-2">
-            <div
-              className="flex h-8 w-8 items-center justify-center rounded-full text-[10px] font-black text-white shadow-lg"
-              style={{
-                background: "linear-gradient(135deg, var(--brand-pink), var(--brand-pink-light))",
-              }}
-            >
-              BD
-            </div>
+            <span className="bd-pick-badge" aria-hidden>
+              <svg viewBox="0 0 36 36" className="bd-pick-badge__svg" fill="none">
+                <defs>
+                  <linearGradient id="bd-pick-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="var(--brand-pink)" />
+                    <stop offset="100%" stopColor="var(--brand-pink-light)" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M18 3.2C10.5 3.2 5.4 7.4 5.4 13.8C5.4 22.1 13.7 30.8 18 33C22.3 30.8 30.6 22.1 30.6 13.8C30.6 7.4 25.5 3.2 18 3.2Z"
+                  fill="url(#bd-pick-grad)"
+                  stroke="rgba(255,255,255,0.82)"
+                  strokeWidth="1.5"
+                />
+                <path
+                  d="M18 9.2L19.95 13.6L24.75 14.08L21.12 17.24L22.2 21.95L18 19.5L13.8 21.95L14.88 17.24L11.25 14.08L16.05 13.6L18 9.2Z"
+                  fill="#ffffff"
+                />
+              </svg>
+            </span>
             <span className="hidden font-[family-name:var(--font-subtitle-active)] text-xs font-bold tracking-[0.12em] text-[var(--text-primary)] md:inline">
               BanG Dream!
             </span>

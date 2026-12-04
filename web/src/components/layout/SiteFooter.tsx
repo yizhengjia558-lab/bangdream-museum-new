@@ -19,6 +19,9 @@ export function SiteFooter() {
 
   return (
     <footer className="site-footer">
+      <div className="site-footer__penlight-ribbon" aria-hidden>
+        <span className="site-footer__penlight-star">★</span>
+      </div>
       <div className="site-footer__inner page-container">
         <div className="site-footer__brand">
           <p className="site-footer__title">{t("footer.title")}</p>

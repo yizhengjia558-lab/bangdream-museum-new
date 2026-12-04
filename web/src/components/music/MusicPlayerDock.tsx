@@ -89,18 +89,27 @@ export function MusicPlayerDock() {
       >
         <button
           type="button"
-          className="music-player-mini__art"
+          className={cn("music-player-mini__art music-cd-disc", playing && "is-playing")}
           onClick={() => setExpanded(true)}
           aria-label={t("music.playerExpand")}
         >
           <SongJacketImage song={current} alt={title} />
+          <span className="music-cd-spindle" aria-hidden />
         </button>
         <button
           type="button"
           className="music-player-mini__meta"
           onClick={() => setExpanded(true)}
         >
-          <span className="music-player-mini__title">{title}</span>
+          <span className="music-player-mini__title-row">
+            <span className="music-player-mini__title">{title}</span>
+            <span className={cn("music-eq-bars", playing && "is-playing")} aria-hidden>
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          </span>
           <span className="music-player-mini__sub">
             {bandName || alt || t("music.playerNowPlaying")}
           </span>
@@ -202,8 +211,9 @@ export function MusicPlayerDock() {
 
             <div className="music-player-sheet__stage">
               <div className="music-player-sheet__stage-art">
-                <div className={cn("music-player-sheet__art", playing && "is-playing")}>
+                <div className={cn("music-player-sheet__art music-cd-disc music-cd-disc--lg", playing && "is-playing")}>
                   <SongJacketImage song={current} alt={title} priority />
+                  <span className="music-cd-spindle music-cd-spindle--lg" aria-hidden />
                 </div>
                 <div className="music-player-sheet__info">
                   <h2 className="music-player-sheet__title">{title}</h2>

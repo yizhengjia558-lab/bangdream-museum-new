@@ -12219,3 +12219,309 @@ html[data-oshi-band] .music-player-mini {
     background-position: 0 3.7rem, 0 0;
   }
 }
+
+
+/* ==========================================================================
+   BanG Dream! Worldview Polish:
+   1. Star Guitar Pick Logo
+   2. Spinning CD Music Dock + Live EQ Bars
+   3. CiRCLE Live Ticket Event Cards
+   4. All-Band Penlight Footer Ribbon
+   ========================================================================== */
+
+/* ── 1. Star Guitar Pick Logo ── */
+.bd-pick-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 8px color-mix(in srgb, var(--brand-pink) 42%, transparent));
+  transition: transform 0.28s var(--ease-cute), filter 0.28s ease;
+}
+
+.bd-pick-badge__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.global-header-logo:hover .bd-pick-badge {
+  transform: rotate(-10deg) scale(1.1);
+  filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--brand-pink) 60%, transparent));
+}
+
+/* ── 2. Spinning CD Music Dock + Live EQ Bars ── */
+@keyframes bd-cd-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.music-player-mini__art.music-cd-disc {
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--player-accent, var(--brand-pink)) 55%, rgba(255, 255, 255, 0.72));
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.24),
+    0 0 12px color-mix(in srgb, var(--player-accent, var(--brand-pink)) 35%, transparent);
+  animation: bd-cd-spin 11s linear infinite;
+  animation-play-state: paused;
+}
+
+.music-player-mini__art.music-cd-disc.is-playing {
+  animation-play-state: running;
+}
+
+.music-player-sheet__art.music-cd-disc--lg {
+  border-radius: 999px;
+  border: 3px solid color-mix(in srgb, var(--player-accent, var(--brand-pink)) 55%, rgba(255, 255, 255, 0.6));
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.42),
+    0 0 36px color-mix(in srgb, var(--player-accent, var(--brand-pink)) 30%, transparent);
+  animation: bd-cd-spin 18s linear infinite;
+  animation-play-state: paused;
+}
+
+.music-player-sheet__art.music-cd-disc--lg.is-playing {
+  transform: none;
+  animation-play-state: running;
+}
+
+.music-cd-spindle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(24, 16, 28, 0.92) 0 42%, rgba(255, 255, 255, 0.92) 45% 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.music-cd-spindle--lg {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-width: 2.5px;
+  background: radial-gradient(
+    circle,
+    rgba(20, 14, 28, 0.95) 0 36%,
+    color-mix(in srgb, var(--player-accent, var(--brand-pink)) 55%, #ffffff) 38% 62%,
+    rgba(255, 255, 255, 0.88) 64% 100%
+  );
+}
+
+.music-player-mini__title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@keyframes bd-eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.music-eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.75rem;
+  flex-shrink: 0;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.music-eq-bars i {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff, color-mix(in srgb, var(--player-accent, var(--brand-pink)) 75%, #ffffff));
+  transform-origin: bottom;
+  transform: scaleY(0.35);
+}
+
+.music-eq-bars.is-playing {
+  opacity: 1;
+}
+
+.music-eq-bars.is-playing i {
+  animation: bd-eq-bounce 0.85s ease-in-out infinite;
+}
+
+.music-eq-bars.is-playing i:nth-child(2) {
+  animation-delay: 0.16s;
+  animation-duration: 0.72s;
+}
+
+.music-eq-bars.is-playing i:nth-child(3) {
+  animation-delay: 0.34s;
+  animation-duration: 0.94s;
+}
+
+.music-eq-bars.is-playing i:nth-child(4) {
+  animation-delay: 0.08s;
+  animation-duration: 0.68s;
+}
+
+/* ── 3. CiRCLE Live Ticket Event Cards ── */
+.events-page__card--ticket {
+  position: relative;
+  overflow: visible;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-soft);
+}
+
+.events-page__card--ticket .events-page__banner {
+  border-radius: 1.05rem 1.05rem 0 0;
+}
+
+.events-page__card--ticket:hover {
+  border-color: color-mix(in srgb, var(--brand-pink) 58%, transparent);
+  box-shadow:
+    var(--glass-shadow),
+    0 0 22px color-mix(in srgb, var(--brand-pink) 18%, transparent);
+}
+
+.events-page__ticket-tear {
+  position: relative;
+  display: block;
+  height: 1px;
+  margin: 0 0.85rem;
+  border-top: 1.5px dashed color-mix(in srgb, var(--brand-pink) 34%, var(--glass-border-strong));
+}
+
+.events-page__ticket-tear::before,
+.events-page__ticket-tear::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.88rem;
+  height: 0.88rem;
+  border-radius: 999px;
+  background: var(--museum-bg);
+  border: 1px solid var(--glass-border-strong);
+  transform: translateY(-50%);
+}
+
+.events-page__ticket-tear::before {
+  left: -1.32rem;
+}
+
+.events-page__ticket-tear::after {
+  right: -1.32rem;
+}
+
+.events-page__ticket-stub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-subtitle-active);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.events-page__ticket-tag {
+  color: var(--brand-pink);
+}
+
+.events-page__ticket-no {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+@keyframes bd-live-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+}
+
+.events-page__status--active::before {
+  content: "";
+  display: inline-block;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-right: 0.35rem;
+  border-radius: 999px;
+  background: #ffffff;
+  vertical-align: middle;
+  animation: bd-live-dot 1.4s ease-in-out infinite;
+}
+
+/* ── 4. All-Band Penlight Footer Ribbon ── */
+.site-footer {
+  position: relative;
+  border-top: 0;
+}
+
+.site-footer__penlight-ribbon {
+  position: relative;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #ff5522 0%,
+    #e63946 14%,
+    #ff69b4 28%,
+    #7a46d4 43%,
+    #00ced1 57%,
+    #4ecdc4 71%,
+    #00bfd6 82%,
+    #3d8bff 91%,
+    #b52145 100%
+  );
+  box-shadow: 0 0 18px color-mix(in srgb, var(--brand-pink) 30%, transparent);
+}
+
+.site-footer__penlight-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: var(--museum-bg);
+  border: 1.5px solid color-mix(in srgb, var(--brand-pink) 55%, var(--glass-border-strong));
+  color: var(--brand-pink);
+  font-size: 0.72rem;
+  line-height: 1;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--brand-pink) 24%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-player-mini__art.music-cd-disc,
+  .music-player-sheet__art.music-cd-disc--lg,
+  .music-eq-bars.is-playing i,
+  .events-page__status--active::before {
+    animation: none !important;
+  }
+}
