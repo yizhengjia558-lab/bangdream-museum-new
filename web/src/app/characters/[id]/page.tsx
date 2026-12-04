@@ -17,7 +17,11 @@ export default async function CharacterPage({ params }: { params: Promise<{ id: 
   const bandMembers = theme ? getCharactersByBand(theme.folder) : [];
 
   return (
-    <div className="museum-page character-page min-h-screen">
+    <div
+      className="museum-page character-page band-skin-scope relative min-h-screen"
+      data-band-skin={theme?.slug}
+      style={{ ["--band-color" as string]: primary }}
+    >
       <CharacterPageView
         character={character}
         theme={theme}
