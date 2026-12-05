@@ -8,6 +8,7 @@ import { BandBackButton } from "@/components/bands/BandBackButton";
 import { CardCornerBadges } from "@/components/cards/CardCornerBadges";
 import { CardFavoriteButton } from "@/components/cards/CardFavoriteButton";
 import { CardDetailModal } from "@/components/cards/CardDetailModal";
+import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { fetchCardsCatalog, getCharacterSummaries } from "@/lib/data";
 import { getCardStarCount } from "@/lib/card-attrs";
@@ -93,8 +94,11 @@ function StarStoneIcon({ className }: { className?: string }) {
   );
 }
 
+const GACHA_STATS_KEY = "bd-gacha-stats-v1";
+
 export function GachaPageView() {
   const { t, locale } = useLocale();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const [catalog, setCatalog] = useState<CardData[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [bandSlug, setBandSlug] = useState<string>("all");
@@ -105,6 +109,28 @@ export function GachaPageView() {
   const [penlight, setPenlight] = useState<PenlightTier | null>(null);
   const [detail, setDetail] = useState<CardDisplayItem | null>(null);
   const [stats, setStats] = useState({ total: 0, s5: 0, s4: 0, s3: 0 });
+  const [favAllNote, setFavAllNote] = useState("");
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(GACHA_STATS_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Partial<{ total: number; s5: number; s4: number; s3: number }>;
+      if (typeof parsed.total === "number" && parsed.total > 0) {
+        const raf = window.requestAnimationFrame(() => {
+          setStats({
+            total: parsed.total ?? 0,
+            s5: parsed.s5 ?? 0,
+            s4: parsed.s4 ?? 0,
+            s3: parsed.s3 ?? 0,
+          });
+        });
+        return () => window.cancelAnimationFrame(raf);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   const allMembers = useMemo(() => getCharacterSummaries(), []);
 
@@ -183,18 +209,63 @@ export function GachaPageView() {
     setPenlight(tier);
     setPullBatchId(nextBatch);
     setResults(drawn);
-    setStats((prev) => ({
-      total: prev.total + drawn.length,
-      s5: prev.s5 + c5,
-      s4: prev.s4 + c4,
-      s3: prev.s3 + c3,
-    }));
+    setFavAllNote("");
+    setStats((prev) => {
+      const next = {
+        total: prev.total + drawn.length,
+        s5: prev.s5 + c5,
+        s4: prev.s4 + c4,
+        s3: prev.s3 + c3,
+      };
+      try {
+        localStorage.setItem(GACHA_STATS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
   };
 
   const resetStats = () => {
     setResults([]);
     setPenlight(null);
-    setStats({ total: 0, s5: 0, s4: 0, s3: 0 });
+    setFavAllNote("");
+    const empty = { total: 0, s5: 0, s4: 0, s3: 0 };
+    setStats(empty);
+    try {
+      localStorage.removeItem(GACHA_STATS_KEY);
+    } catch {
+      // ignore
+    }
+  };
+
+  const highStarResults = useMemo(() => results.filter((r) => r.stars >= 4), [results]);
+
+  const favoriteAllHighStars = () => {
+    let added = 0;
+    const seen = new Set<string>();
+    for (const entry of highStarResults) {
+      const key = entry.display.key;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (!isFavorite(key)) {
+        toggleFavorite(key, entry.display.card, entry.display.variant);
+        added += 1;
+      }
+    }
+    setFavAllNote(
+      added > 0
+        ? locale === "en"
+          ? `Saved +${added} 4★/5★ cards!`
+          : locale === "ja"
+            ? `★4・★5を ${added} 枚お気に入り登録しました`
+            : `已一键收藏 ${added} 张 4★/5★ 卡面！`
+        : locale === "en"
+          ? "All 4★/5★ cards already saved"
+          : locale === "ja"
+            ? "すべてお気に入り済みです"
+            : "本次高星卡已全部在收藏夹中"
+    );
   };
 
   const detailItems = useMemo(() => results.map((r) => r.display), [results]);
@@ -329,12 +400,19 @@ export function GachaPageView() {
                 </span>
               </button>
 
+              {highStarResults.length > 0 ? (
+                <button type="button" className="gacha-reset-btn" onClick={favoriteAllHighStars}>
+                  ♥ {locale === "en" ? `Save all 4★/5★ (${highStarResults.length})` : locale === "ja" ? `★4/5一括保存 (${highStarResults.length})` : `一键收藏 4★/5★ (${highStarResults.length})`}
+                </button>
+              ) : null}
+
               {stats.total > 0 ? (
                 <button type="button" className="gacha-reset-btn" onClick={resetStats}>
                   ↺ {locale === "en" ? "Reset" : locale === "ja" ? "リセット" : "重置记录"}
                 </button>
               ) : null}
             </div>
+            {favAllNote ? <p className="mt-2 text-xs font-bold text-[var(--brand-pink-ink)]">{favAllNote}</p> : null}
 
             <div className="gacha-stats-strip">
               <span>
