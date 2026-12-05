@@ -39,12 +39,17 @@ export function CostumeLiveStillPoster({
 
   useEffect(() => {
     if (!enabled || !inView) return;
+    let cancelled = false;
     const cached = getCostumeStill(assetBundleName);
     if (cached) {
-      setFrame(cached);
-      return;
+      const raf = window.requestAnimationFrame(() => {
+        if (!cancelled) setFrame(cached);
+      });
+      return () => {
+        cancelled = true;
+        window.cancelAnimationFrame(raf);
+      };
     }
-    let cancelled = false;
     void requestCostumeStill(assetBundleName).then((url) => {
       if (!cancelled && url) setFrame(url);
     });

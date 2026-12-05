@@ -43,7 +43,8 @@ export function CardNameSearch({
   const showDropdown = !isFilterMode && open && query.trim().length > 0;
 
   useEffect(() => {
-    setActiveIndex(0);
+    const raf = window.requestAnimationFrame(() => setActiveIndex(0));
+    return () => window.cancelAnimationFrame(raf);
   }, [query]);
 
   useEffect(() => {

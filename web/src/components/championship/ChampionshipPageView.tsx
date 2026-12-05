@@ -60,15 +60,17 @@ export function ChampionshipPageView() {
   }, []);
 
   useEffect(() => {
-    if (!isCommunityEnabled()) {
-      setLoading(false);
-      setError(t("championship.disabled"));
-      return;
-    }
     let cancelled = false;
-    setLoading(true);
-    setError("");
     void (async () => {
+      if (!isCommunityEnabled()) {
+        if (!cancelled) {
+          setLoading(false);
+          setError(t("championship.disabled"));
+        }
+        return;
+      }
+      setLoading(true);
+      setError("");
       try {
         const res = await fetchMonthlyChampionship(month);
         if (!cancelled) setData(res);

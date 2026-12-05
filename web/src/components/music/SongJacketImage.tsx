@@ -23,8 +23,11 @@ export function SongJacketImage({
   const src = !failed && candidates[index] ? candidates[index] : "";
 
   useEffect(() => {
-    setIndex(0);
-    setFailed(false);
+    const raf = window.requestAnimationFrame(() => {
+      setIndex(0);
+      setFailed(false);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [song.id, song.jacket_name, song.jacket_region]);
 
   if (!src) {

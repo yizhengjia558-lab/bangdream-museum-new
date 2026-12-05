@@ -29,8 +29,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const stored = localStorage.getItem("bd-locale") as Locale | null;
     const initial = stored && LOCALES.includes(stored) ? stored : "zh";
-    setLocaleState(initial);
     applyLocale(initial);
+    const raf = window.requestAnimationFrame(() => setLocaleState(initial));
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   const setLocale = useCallback((next: Locale) => {

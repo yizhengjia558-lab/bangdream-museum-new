@@ -106,13 +106,16 @@ export function CardDetailModal({
 
   useEffect(() => {
     if (!item) return;
-    if (availability.both) setVariant(item.variant);
-    else if (availability.trained) setVariant("trained");
-    else setVariant("untrained");
-    setKirafesMode(item.card.card_kind === "kirafes" ? "dynamic" : "static");
-    setFullscreen(false);
-    setCompareMode(false);
-    setComparePos(50);
+    const raf = window.requestAnimationFrame(() => {
+      if (availability.both) setVariant(item.variant);
+      else if (availability.trained) setVariant("trained");
+      else setVariant("untrained");
+      setKirafesMode(item.card.card_kind === "kirafes" ? "dynamic" : "static");
+      setFullscreen(false);
+      setCompareMode(false);
+      setComparePos(50);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [item, availability.both, availability.trained, availability.untrained]);
 
   useEffect(() => {

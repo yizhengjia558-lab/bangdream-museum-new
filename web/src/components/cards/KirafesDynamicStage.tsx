@@ -59,8 +59,11 @@ export function KirafesDynamicStage({
   const shot: Shot = CAMERA_SHOTS[shotIndex % CAMERA_SHOTS.length];
 
   useEffect(() => {
-    setShotIndex(0);
-    setPlaying(true);
+    const raf = window.requestAnimationFrame(() => {
+      setShotIndex(0);
+      setPlaying(true);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [cardSrc, videoSrc, bilibiliBvid]);
 
   useEffect(() => {

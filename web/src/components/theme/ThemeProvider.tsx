@@ -35,20 +35,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = localStorage.getItem("bd-theme") as Theme | null;
-    if (stored === "dark") {
-      setTheme("dark");
-      document.documentElement.setAttribute("data-theme", "dark");
-    } else {
-      document.documentElement.setAttribute("data-theme", "light");
-    }
+    const nextTheme: Theme = stored === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", nextTheme);
 
     const storedOshi = localStorage.getItem(OSHI_STORAGE_KEY);
-    if (isValidOshiBand(storedOshi)) {
-      setOshiBandState(storedOshi);
-      applyOshiAttribute(storedOshi);
-    } else {
-      applyOshiAttribute("default");
-    }
+    const nextOshi: OshiBandId = isValidOshiBand(storedOshi) ? storedOshi : "default";
+    applyOshiAttribute(nextOshi);
+
+    const raf = window.requestAnimationFrame(() => {
+      if (nextTheme === "dark") setTheme("dark");
+      if (nextOshi !== "default") setOshiBandState(nextOshi);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   const toggleTheme = () => {

@@ -38,12 +38,14 @@ export function AssetImage({
     const nextLq = cardImageUrl(src, "mobile");
 
     if (!progressive || variant === "mobile" || nextHq === nextLq) {
-      setResolvedSrc(nextHq);
-      return;
+      const raf = window.requestAnimationFrame(() => setResolvedSrc(nextHq));
+      return () => window.cancelAnimationFrame(raf);
     }
 
-    setResolvedSrc(nextLq);
     let cancelled = false;
+    const raf = window.requestAnimationFrame(() => {
+      if (!cancelled) setResolvedSrc(nextLq);
+    });
     const preload = new window.Image();
     preload.decoding = "async";
     preload.onload = () => {
@@ -56,6 +58,7 @@ export function AssetImage({
 
     return () => {
       cancelled = true;
+      window.cancelAnimationFrame(raf);
       preload.onload = null;
       preload.onerror = null;
     };

@@ -30,6 +30,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "BanG Dream! — Digital Character Museum",
   description: "An immersive digital museum for BanG Dream! Girls Band Party!",
+  manifest: "./manifest.webmanifest",
+  icons: {
+    icon: "./icon.svg",
+    apple: "./icon.svg",
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "邦邦博物馆",
+  },
 };
 
 const GOOGLE_FONTS_HREF =

@@ -26,12 +26,12 @@ export function CharacterHotCards({
   const cardMap = useMemo(() => new Map(cards.map((c) => [c.id, c])), [cards]);
 
   useEffect(() => {
-    if (!isCommunityEnabled()) {
-      setLoaded(true);
-      return;
-    }
     let cancelled = false;
     void (async () => {
+      if (!isCommunityEnabled()) {
+        if (!cancelled) setLoaded(true);
+        return;
+      }
       try {
         const res = await fetchCharacterTopCards(characterId, { limit: 3 });
         if (cancelled) return;

@@ -32,8 +32,11 @@ export function CharacterChibiAvatar({
   const [previewOpen, setPreviewOpen] = useState(false);
 
   useEffect(() => {
-    setUrlIndex(0);
-    setHidden(false);
+    const raf = window.requestAnimationFrame(() => {
+      setUrlIndex(0);
+      setHidden(false);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [characterId, urls]);
 
   if (hidden || urlIndex >= urls.length) return null;
@@ -94,8 +97,11 @@ export function CardSdFigurePreview({
   const [previewOpen, setPreviewOpen] = useState(false);
 
   useEffect(() => {
-    setUrlIndex(0);
-    setHidden(false);
+    const raf = window.requestAnimationFrame(() => {
+      setUrlIndex(0);
+      setHidden(false);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [characterId, sdResourceName, urls]);
 
   if (hidden || urlIndex >= urls.length) return null;

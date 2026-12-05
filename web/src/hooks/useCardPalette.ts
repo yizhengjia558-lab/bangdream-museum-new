@@ -11,14 +11,14 @@ export function useCardPalette(imageSrc: string, accent = "#e9435e"): CardPalett
 
   useEffect(() => {
     if (!imageSrc) {
-      setPalette(fallbackPalette(accent));
-      return;
+      const raf = window.requestAnimationFrame(() => setPalette(fallbackPalette(accent)));
+      return () => window.cancelAnimationFrame(raf);
     }
 
     const cached = getCachedPalette(imageSrc);
     if (cached) {
-      setPalette(cached);
-      return;
+      const raf = window.requestAnimationFrame(() => setPalette(cached));
+      return () => window.cancelAnimationFrame(raf);
     }
 
     let cancelled = false;

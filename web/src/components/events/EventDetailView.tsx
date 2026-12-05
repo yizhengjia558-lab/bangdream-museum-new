@@ -73,8 +73,11 @@ export function EventDetailView({ event }: { event: ResolvedEvent }) {
   const queryServer = search.get("server");
 
   useEffect(() => {
-    setServer(pickInitialServer(event, queryServer));
-  }, [event.id, queryServer]);
+    const raf = window.requestAnimationFrame(() => {
+      setServer(pickInitialServer(event, queryServer));
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [event, queryServer]);
 
   const switchServer = (next: "cn" | "jp") => {
     if (!event.schedules[next] || next === server) return;

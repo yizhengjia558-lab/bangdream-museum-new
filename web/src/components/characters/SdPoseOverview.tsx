@@ -54,24 +54,23 @@ export function SdPoseOverview({
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setError(null);
-    setPoses(null);
-
-    void extractAllSdPoses(src, SD_POSES, 640)
-      .then((result) => {
+    void (async () => {
+      setLoading(true);
+      setError(null);
+      setPoses(null);
+      try {
+        const result = await extractAllSdPoses(src, SD_POSES, 640);
         if (!cancelled) {
           setPoses(result);
           setLoading(false);
         }
-      })
-      .catch(() => {
+      } catch {
         if (!cancelled) {
           setError(t("card.sdExtractFailed"));
           setLoading(false);
         }
-      });
-
+      }
+    })();
     return () => {
       cancelled = true;
     };

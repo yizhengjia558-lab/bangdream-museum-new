@@ -296,11 +296,14 @@ export function Live2DViewer({
       }
     }
 
-    setStatus("loading");
+    const raf = window.requestAnimationFrame(() => {
+      if (!cancelled) setStatus("loading");
+    });
     void mount();
 
     return () => {
       cancelled = true;
+      window.cancelAnimationFrame(raf);
       detachViewport?.();
       refitRef.current = null;
       if (showcaseTimer != null) window.clearTimeout(showcaseTimer);

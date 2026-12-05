@@ -67,8 +67,11 @@ export function CostumesPageView() {
   useEffect(() => {
     const band = searchParams.get("band");
     const character = searchParams.get("character");
-    if (band) setBandSlug(band);
-    if (character) setCharacterId(character);
+    const raf = window.requestAnimationFrame(() => {
+      if (band) setBandSlug(band);
+      if (character) setCharacterId(character);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [searchParams]);
 
   useEffect(() => {
@@ -135,8 +138,11 @@ export function CostumesPageView() {
   }, [costumes, bandSlug, characterId, hasQuery, query]);
 
   useEffect(() => {
-    setVisible(PAGE_SIZE);
-    setPreviewKey(null);
+    const raf = window.requestAnimationFrame(() => {
+      setVisible(PAGE_SIZE);
+      setPreviewKey(null);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [bandSlug, characterId, query]);
 
   const characterOptions = useMemo(() => {

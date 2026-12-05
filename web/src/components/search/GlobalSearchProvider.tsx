@@ -17,7 +17,8 @@ export function GlobalSearchProvider({ children }: { children: ReactNode }) {
   const [query, setQueryState] = useState("");
 
   useEffect(() => {
-    setQueryState("");
+    const raf = window.requestAnimationFrame(() => setQueryState(""));
+    return () => window.cancelAnimationFrame(raf);
   }, [pathname]);
 
   const setQuery = useCallback((value: string) => {

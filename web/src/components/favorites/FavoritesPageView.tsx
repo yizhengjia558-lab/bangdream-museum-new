@@ -144,12 +144,16 @@ export function FavoritesPageView() {
   }, [favoriteSongs, hasQuery, query]);
 
   useEffect(() => {
-    setVisible(24);
+    const raf = window.requestAnimationFrame(() => setVisible(24));
+    return () => window.cancelAnimationFrame(raf);
   }, [query, tab]);
 
   // Prefer opening the tab that has content when landing.
   useEffect(() => {
-    if (cardCount === 0 && favoriteIds.length > 0) setTab("songs");
+    if (cardCount === 0 && favoriteIds.length > 0) {
+      const raf = window.requestAnimationFrame(() => setTab("songs"));
+      return () => window.cancelAnimationFrame(raf);
+    }
   }, [cardCount, favoriteIds.length]);
 
   const grouped = useMemo(() => {

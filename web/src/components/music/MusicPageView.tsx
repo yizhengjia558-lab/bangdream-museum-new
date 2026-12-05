@@ -151,9 +151,10 @@ export function MusicPageView() {
   }, []);
 
   useEffect(() => {
-    setVisible(PAGE_SIZE);
     // Filter/search changes should not steal scroll to the now-playing track.
     skipScrollRef.current = true;
+    const raf = window.requestAnimationFrame(() => setVisible(PAGE_SIZE));
+    return () => window.cancelAnimationFrame(raf);
   }, [activeSlug, yearFilter, tagFilter, expertFilter, sort, query, favoritesOnly, view]);
 
   const favoriteSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
@@ -194,7 +195,9 @@ export function MusicPageView() {
 
   // Keep year/tag/expert panel open when those filters are active (incl. deep links).
   useEffect(() => {
-    if (advancedActive) setFiltersOpen(true);
+    if (!advancedActive) return;
+    const raf = window.requestAnimationFrame(() => setFiltersOpen(true));
+    return () => window.cancelAnimationFrame(raf);
   }, [advancedActive]);
 
   // If the selected year disappears after switching band, clear it.
@@ -212,7 +215,8 @@ export function MusicPageView() {
     if (!current) return;
     const index = filtered.findIndex((song) => song.id === current.id);
     if (index >= 0 && index >= visible) {
-      setVisible(index + PAGE_SIZE);
+      const raf = window.requestAnimationFrame(() => setVisible(index + PAGE_SIZE));
+      return () => window.cancelAnimationFrame(raf);
     }
   }, [current, filtered, visible]);
 

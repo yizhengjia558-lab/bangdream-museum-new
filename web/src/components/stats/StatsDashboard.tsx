@@ -30,8 +30,11 @@ export function StatsDashboard() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const saved = sessionStorage.getItem(TOKEN_STORAGE_KEY) ?? "";
-    setToken(saved);
-    setTokenInput(saved);
+    const raf = window.requestAnimationFrame(() => {
+      setToken(saved);
+      setTokenInput(saved);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {
@@ -75,7 +78,10 @@ export function StatsDashboard() {
   }, [enabled]);
 
   useEffect(() => {
-    void loadStats(token);
+    const raf = window.requestAnimationFrame(() => {
+      void loadStats(token);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [loadStats, token]);
 
   const maxDayCount = useMemo(() => {

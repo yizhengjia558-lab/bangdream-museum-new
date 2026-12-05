@@ -16,7 +16,12 @@ import {
   saveSongFavorites,
   toggleSongFavoriteId,
 } from "@/lib/song-favorites";
-import { getSongAudioCandidates, getSongJacketCandidates, getSongTitle } from "@/lib/songs";
+import {
+  getSongAudioCandidates,
+  getSongJacketCandidates,
+  getSongTitle,
+  resolveSongBand,
+} from "@/lib/songs";
 
 export type MusicLoopMode = "off" | "one" | "all";
 
@@ -216,8 +221,11 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const payload = loadSongFavorites();
-    setFavoriteIds(payload.ids);
-    setReadyFavorites(true);
+    const raf = window.requestAnimationFrame(() => {
+      setFavoriteIds(payload.ids);
+      setReadyFavorites(true);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {
@@ -318,10 +326,11 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!current || typeof navigator === "undefined" || !("mediaSession" in navigator)) return;
     const jacket = getSongJacketCandidates(current)[0];
+    const band = resolveSongBand(current);
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: getSongTitle(current, "zh"),
-        artist: current.band_slug || "BanG Dream!",
+        artist: band?.name || current.band_slug || "BanG Dream!",
         album: "BanG Dream! Girls Band Party!",
         artwork: jacket
           ? [
@@ -331,8 +340,19 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
           : [],
       });
       navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+      if (
+        typeof navigator.mediaSession.setPositionState === "function" &&
+        Number.isFinite(duration) &&
+        duration > 0
+      ) {
+        navigator.mediaSession.setPositionState({
+          duration,
+          playbackRate: 1,
+          position: Math.min(Math.max(0, audioRef.current?.currentTime || 0), duration),
+        });
+      }
     } catch {
-      // unsupported artwork / metadata
+      // unsupported artwork / metadata / position state
     }
 
     const bind = (

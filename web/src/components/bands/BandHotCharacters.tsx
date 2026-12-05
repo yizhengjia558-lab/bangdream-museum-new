@@ -25,12 +25,12 @@ export function BandHotCharacters({
   const memberMap = useMemo(() => new Map(members.map((m) => [m.id, m])), [members]);
 
   useEffect(() => {
-    if (!isCommunityEnabled()) {
-      setLoaded(true);
-      return;
-    }
     let cancelled = false;
     void (async () => {
+      if (!isCommunityEnabled()) {
+        if (!cancelled) setLoaded(true);
+        return;
+      }
       try {
         const res = await fetchBandTopCharacters(bandFolder, { limit: 3 });
         if (cancelled) return;
