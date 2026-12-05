@@ -21,6 +21,19 @@ export function HeroBannerCarousel({
 }) {
   const { t, locale } = useLocale();
   const [index, setIndex] = useState(0);
+  const [randomCovers, setRandomCovers] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const picked: Record<string, string> = {};
+    for (const s of slides) {
+      const list = s.coverCandidates?.length ? s.coverCandidates : s.coverImage ? [s.coverImage] : [];
+      if (list.length) {
+        picked[s.band.slug] = list[Math.floor(Math.random() * list.length)] ?? list[0];
+      }
+    }
+    const raf = window.requestAnimationFrame(() => setRandomCovers(picked));
+    return () => window.cancelAnimationFrame(raf);
+  }, [slides]);
 
   useEffect(() => {
     if (slides.length <= 1) return;
@@ -33,6 +46,7 @@ export function HeroBannerCarousel({
   if (!slides.length) return null;
 
   const slide = slides[index];
+  const activeCover = randomCovers[slide.band.slug] || slide.coverImage;
 
   return (
     <section
@@ -42,12 +56,13 @@ export function HeroBannerCarousel({
     >
       <div key={slide.band.slug} className="stage-hero__slide">
         <div className="stage-hero__art-layer">
-          {slide.coverImage ? (
+          {activeCover ? (
             <AssetImage
-              src={slide.coverImage}
+              src={activeCover}
               alt=""
               fill
-              variant="mobile"
+              variant="full"
+              progressive
               className="stage-hero__art-img"
               priority={index === 0}
             />
