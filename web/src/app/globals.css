@@ -81,16 +81,24 @@
   --font-body: "Nunito";
   --font-jp: "M PLUS Rounded 1c";
   --font-zh-cute: "ZCOOL KuaiLe";
-  --font-zh: "M PLUS Rounded 1c", "YouYuan", "Hiragino Maru Gothic ProN", "Noto Sans SC";
+  --font-zh: "Noto Sans SC", "PingFang SC", "Microsoft YaHei";
   --font-title-active: var(--font-title), var(--font-jp), sans-serif;
   --font-subtitle-active: var(--font-subtitle), var(--font-jp), sans-serif;
   --font-body-active: var(--font-body), var(--font-jp), sans-serif;
 }
 
 html[data-locale="zh"] {
-  --font-title-active: var(--font-zh-cute), var(--font-title), var(--font-jp), "YouYuan", "Hiragino Maru Gothic ProN", "Noto Sans SC", sans-serif;
-  --font-subtitle-active: var(--font-title), var(--font-jp), "YouYuan", "Hiragino Maru Gothic ProN", "Noto Sans SC", sans-serif;
-  --font-body-active: var(--font-body), var(--font-jp), "YouYuan", "Hiragino Maru Gothic ProN", "Noto Sans SC", sans-serif;
+  --font-title-active: var(--font-title), var(--font-zh-cute), var(--font-zh), sans-serif;
+  --font-subtitle-active: var(--font-subtitle), var(--font-zh), sans-serif;
+  --font-body-active: var(--font-body), var(--font-zh), sans-serif;
+}
+
+html[data-locale="zh"] .stage-hero__title,
+html[data-locale="zh"] .section-display,
+html[data-locale="zh"] .home-pulse__title {
+  font-family: var(--font-title-active);
+  font-weight: 400 !important;
+  letter-spacing: 0.02em;
 }
 
 html[data-locale="en"] {
@@ -12559,13 +12567,16 @@ html[data-oshi-band] .music-player-mini {
 
 .card-corner-badges__stars--gbp {
   display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
   align-items: center;
   gap: 1px !important;
-  padding: 0.1rem 0.38rem;
-  border-radius: 999px;
-  background: rgba(18, 12, 26, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.14rem 0.42rem !important;
+  border-radius: 999px !important;
+  background: rgba(18, 12, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   line-height: 1;
+  white-space: nowrap;
 }
 
 .card-corner-badges__star-glyph {
@@ -13638,7 +13649,7 @@ html[data-oshi-band] .music-player-mini {
   --cd-line-depth: rgba(0, 0, 0, 0.45);
   --cd-sky-line: rgba(190, 214, 255, 0.14);
   --cd-ink: #fdf6fa;
-  --cd-ink-soft: #bfb1cb;
+  --cd-ink-soft: #d2c4de;
   --cd-dot-pink: rgba(255, 130, 170, 0.08);
   --cd-dot-sky: rgba(140, 185, 255, 0.08);
 
@@ -13983,8 +13994,26 @@ html[data-oshi-band] .music-player-mini {
   border: 2px solid var(--cd-sky-line) !important;
   border-bottom: 4px solid var(--cd-line-depth) !important;
   border-radius: 22px !important;
+  padding: 1.25rem 1.5rem !important;
+  align-items: center !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
+}
+
+.home-pulse--console .hero-eyebrow {
+  color: color-mix(in srgb, var(--brand-pink) 78%, var(--cd-ink)) !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  margin-bottom: 0.2rem !important;
+}
+
+.home-pulse--console .home-pulse__hint,
+.home-pulse--console .home-pulse__birthday-date,
+.home-pulse--console .home-pulse__card-date,
+.home-pulse--console .home-pulse__event-count {
+  color: var(--cd-ink-soft) !important;
+  opacity: 0.92;
 }
 
 .home-pulse--console .home-pulse__tabs {
@@ -13999,6 +14028,7 @@ html[data-oshi-band] .music-player-mini {
   border-radius: 12px !important;
   font-weight: 800 !important;
   min-height: 40px;
+  padding: 0.45rem 1.05rem !important;
   transition: background-color 0.14s ease, color 0.14s ease, transform 0.12s ease !important;
 }
 
@@ -14018,6 +14048,10 @@ html[data-oshi-band] .music-player-mini {
   transition: transform 0.16s ease, border-color 0.16s ease !important;
 }
 
+.home-pulse--console .home-pulse__event-meta {
+  padding: 0.9rem 1.1rem 1rem !important;
+}
+
 .home-pulse--console .home-pulse__event:hover {
   transform: translateY(-2px);
   border-color: var(--brand-pink) !important;
@@ -14029,19 +14063,21 @@ html[data-oshi-band] .music-player-mini {
   border: 2px solid var(--cd-sky-line) !important;
   border-bottom: 4px solid var(--cd-line-depth) !important;
   border-radius: 22px !important;
+  padding: 1.35rem 1.5rem 1.5rem !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
 }
 
 .home-pulse--console .home-pulse__birthday {
-  border-radius: 16px !important;
-  border: 1.5px solid var(--cd-line) !important;
-  background: var(--cd-cream) !important;
-  transition: transform 0.14s ease, border-color 0.14s ease !important;
+  border-radius: 14px !important;
+  border: 1.5px solid transparent !important;
+  background: color-mix(in srgb, var(--cd-cream) 82%, transparent) !important;
+  padding: 0.55rem 0.75rem !important;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease !important;
 }
 
 .home-pulse--console .home-pulse__birthday:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   border-color: var(--brand-pink) !important;
 }
 
