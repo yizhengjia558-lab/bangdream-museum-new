@@ -59,7 +59,10 @@ export function CharacterChibiAvatar({
           aria-label={alt ? `${alt} Q版总览` : "Q版总览"}
           onClick={() => setPreviewOpen(true)}
         >
-          🔍
+          <svg viewBox="0 0 20 20" className="ui-inline-svg" fill="none" aria-hidden>
+            <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.8" />
+            <path d="M13.2 13.2 17 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
         </button>
       </div>
 

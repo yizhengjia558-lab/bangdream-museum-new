@@ -164,8 +164,14 @@ export function ChampionshipPageView() {
                           } as CSSProperties
                         }
                       >
-                        <span className="championship-podium__medal" aria-hidden>
-                          {rank === 1 ? "🥇" : rank === 2 ? "🥈" : "🥉"}
+                        <span
+                          className={cn(
+                            "championship-podium__medal",
+                            `championship-podium__medal--r${rank}`
+                          )}
+                          aria-hidden
+                        >
+                          #{rank}
                         </span>
                         <div className="championship-podium__frame">
                           {src ? (

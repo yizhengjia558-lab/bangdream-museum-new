@@ -244,14 +244,21 @@ export function FavoritesPageView() {
                     );
                   }}
                 >
-                  📋 {locale === "en" ? "Copy Backup" : locale === "ja" ? "バックアップコピー" : "复制备份码"}
+                  <svg viewBox="0 0 20 20" className="ui-inline-svg" fill="none" aria-hidden>
+                    <rect x="6.5" y="6.5" width="9.5" height="10.5" rx="2" stroke="currentColor" strokeWidth="1.6" />
+                    <path d="M13.5 6.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1.5" stroke="currentColor" strokeWidth="1.6" />
+                  </svg>
+                  {locale === "en" ? "Copy Backup" : locale === "ja" ? "バックアップコピー" : "复制备份码"}
                 </button>
                 <button
                   type="button"
                   className="favorites-backup-btn"
                   onClick={() => setBackupOpen((v) => !v)}
                 >
-                  📥 {locale === "en" ? "Import" : locale === "ja" ? "インポート" : "导入恢复"}
+                  <svg viewBox="0 0 20 20" className="ui-inline-svg" fill="none" aria-hidden>
+                    <path d="M10 3.5v8.5m0 0-3-3m3 3 3-3M4 13.5v1.5a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 16 15v-1.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {locale === "en" ? "Import" : locale === "ja" ? "インポート" : "导入恢复"}
                 </button>
               </div>
             </div>

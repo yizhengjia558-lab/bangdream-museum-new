@@ -154,7 +154,7 @@ html.lenis body {
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ── BanG Dream page background (band formation style) ── */
@@ -663,7 +663,7 @@ body {
 
 .theme-toggle {
   color: var(--chrome-btn-text);
-  transition: all var(--theme-transition);
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease var(--theme-transition);
 }
 
 /* Fixed chrome controls (language / theme) */
@@ -2944,7 +2944,7 @@ button.glass-frame.card-tile:active {
   align-items: flex-start;
   justify-content: center;
   padding: clamp(0.75rem, 3vw, 1.5rem);
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: auto;
   background: rgba(8, 10, 18, 0.72);
 }
@@ -2999,7 +2999,7 @@ button.glass-frame.card-tile:active {
   max-height: min(94vh, 920px);
   margin-block: auto;
   padding: clamp(1rem, 2.5vw, 1.5rem);
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: auto;
   border-radius: 1.5rem;
   border: 1px solid color-mix(in srgb, var(--card-accent, #e9435e) 28%, var(--glass-border));
@@ -3190,7 +3190,7 @@ button.glass-frame.card-tile:active {
 
 .card-detail-sidebar__scroll {
   max-height: min(36vh, 280px);
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: auto;
   padding-right: 0.15rem;
   scrollbar-width: thin;
@@ -3456,7 +3456,7 @@ button.glass-frame.card-tile:active {
 }
 
 .card-live2d-phone__screen--pan {
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: scroll;
   touch-action: pan-y;
   overscroll-behavior: contain;
@@ -7024,7 +7024,7 @@ body.card-detail-open .mobile-bottom-nav {
   }
 
   .card-detail-panel {
-    overflow-x: hidden;
+    overflow-x: clip;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
@@ -7240,7 +7240,7 @@ body.card-detail-open .mobile-bottom-nav {
       max(0.35rem, env(safe-area-inset-bottom, 0px))
       max(0.65rem, env(safe-area-inset-left, 0px));
     border-radius: 14px;
-    overflow-x: hidden;
+    overflow-x: clip;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
@@ -14907,4 +14907,60 @@ html[data-oshi-band] .music-player-mini {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   FULL-SITE UI STANDARDS SWEEP: Inline SVG Icons, Medal Pills & Focus Ring
+   ========================================================================== */
+
+.ui-inline-svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  display: inline-block;
+  vertical-align: -0.15em;
+  margin-right: 0.28rem;
+  flex-shrink: 0;
+}
+
+.character-chibi__zoom .ui-inline-svg {
+  margin-right: 0;
+}
+
+.championship-podium__medal--r1,
+.championship-podium__medal--r2,
+.championship-podium__medal--r3 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  height: 1.7rem;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(43, 34, 51, 0.22);
+}
+
+.championship-podium__medal--r1 {
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+  color: #2b2233;
+}
+
+.championship-podium__medal--r2 {
+  background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
+}
+
+.championship-podium__medal--r3 {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+}
+
+/* Global accessible keyboard focus ring across all interactive elements */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2.5px solid var(--brand-pink) !important;
+  outline-offset: 2px;
 }

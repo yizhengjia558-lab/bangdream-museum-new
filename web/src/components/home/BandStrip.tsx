@@ -42,7 +42,7 @@ export function BandStrip() {
           >
             <div className="mb-6 flex items-center justify-between">
               <div>
-                <p className="text-sm font-bold text-[#999]">{band.nameJp}</p>
+                <p className="text-sm font-bold text-[#665965]">{band.nameJp}</p>
                 <p className="text-xl font-bold" style={{ color: band.colors.primary }}>
                   {band.tagline}
                 </p>

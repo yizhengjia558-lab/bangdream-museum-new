@@ -102,6 +102,9 @@ export function CostumeDetailModal({
       >
         <motion.div
           key="costume-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-label={cardName}
           initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -162,7 +165,16 @@ export function CostumeDetailModal({
                       className="costume-stage-snap-btn"
                       onClick={handleSnapshot}
                     >
-                      📸 {locale === "en" ? "Snapshot" : locale === "ja" ? "撮影" : "拍照保存"}
+                      <svg viewBox="0 0 20 20" className="ui-inline-svg" fill="none" aria-hidden>
+                        <path
+                          d="M3.5 6.5h2.2l1.2-1.8h6.2l1.2 1.8h2.2a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 2 15V8a1.5 1.5 0 0 1 1.5-1.5Z"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinejoin="round"
+                        />
+                        <circle cx="10" cy="11.2" r="2.6" stroke="currentColor" strokeWidth="1.6" />
+                      </svg>
+                      {locale === "en" ? "Snapshot" : locale === "ja" ? "撮影" : "拍照保存"}
                     </button>
                   </div>
                   {snapMsg ? <span className="costume-stage-toast">{snapMsg}</span> : null}

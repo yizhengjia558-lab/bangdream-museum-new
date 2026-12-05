@@ -212,19 +212,19 @@ export function GachaPageView() {
         ? "RAINBOW PENLIGHT!! 4★ / 5★ HIT!"
         : locale === "ja"
           ? "虹サイリウム！！★4・★5確定演出！"
-          : "🌈 彩虹荧光棒闪耀！！出货 4★ / 5★！"
+          : "✦ 彩虹荧光棒闪耀！出货 4★ / 5★"
       : penlight === "gold"
         ? locale === "en"
           ? "GOLD PENLIGHT! 3★ Guaranteed"
           : locale === "ja"
             ? "金サイリウム！★3以上確定"
-            : "✨ 金色荧光棒！3★ 以上出货"
+            : "★ 金色荧光棒！3★ 以上出货"
         : penlight === "white"
           ? locale === "en"
             ? "WHITE PENLIGHT"
             : locale === "ja"
               ? "白サイリウム"
-              : "🤍 白色荧光棒"
+              : "☆ 白色荧光棒"
           : "";
 
   return (

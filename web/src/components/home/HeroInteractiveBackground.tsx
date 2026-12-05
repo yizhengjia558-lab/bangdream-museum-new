@@ -53,7 +53,7 @@ export function HeroInteractiveBackground({ slides }: { slides: HeroSlide[] }) {
           className="absolute inset-0"
         >
           <div
-            className="absolute inset-[-8%] transition-all duration-700 ease-out"
+            className="absolute inset-[-8%] transition-[transform,filter] duration-700 ease-out"
             style={{
               transform: `translate3d(${parallaxX}px, ${parallaxY}px, 0) scale(${focused ? 1.04 : 1.02})`,
               filter: `blur(${blurPx}px) brightness(${brightness}) saturate(1.1)`,
@@ -80,7 +80,7 @@ export function HeroInteractiveBackground({ slides }: { slides: HeroSlide[] }) {
         aria-hidden
       >
         <div
-          className="absolute h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300"
+          className="absolute h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-[left,top,opacity] duration-300"
           style={{
             left: `${mouse.x * 100}%`,
             top: `${mouse.y * 100}%`,

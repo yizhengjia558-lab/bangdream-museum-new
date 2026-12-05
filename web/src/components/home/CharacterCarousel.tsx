@@ -61,7 +61,7 @@ export function CharacterCarousel({ characters }: { characters: CharacterSummary
             key={c.id}
             aria-label={c.name_cn}
             onClick={() => setIndex(i)}
-            className={`h-2 rounded-full transition-all ${i === index ? "w-8 bg-white" : "w-2 bg-white/30"}`}
+            className={`h-2 rounded-full transition-[width,background-color] duration-300 ${i === index ? "w-8 bg-white" : "w-2 bg-white/30"}`}
           />
         ))}
       </div>
