@@ -69,7 +69,7 @@ export function BandStrip() {
                   </div>
                   <div className="border-t border-[#f0e0e4] p-3 text-center">
                     <p className="text-sm font-bold text-[#2d2d2d]">{m.name_cn}</p>
-                    <p className="mt-0.5 text-[10px] text-[#999]">{m.name_jp}</p>
+                    <p className="mt-0.5 text-xs text-[#665965]">{m.name_jp}</p>
                   </div>
                 </Link>
               ))}

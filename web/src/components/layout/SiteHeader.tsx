@@ -12,10 +12,22 @@ import { GlobalSearchBar } from "@/components/search/GlobalSearchBar";
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const { t } = useLocale();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { t, locale } = useLocale();
   const { count: cardFavoriteCount } = useFavorites();
   const { favoriteIds } = useMusicPlayer();
   const favoriteCount = cardFavoriteCount + favoriteIds.length;
+
+  const MOBILE_EXTRA = [
+    { href: "/gacha/", label: t("nav.gacha"), match: (p: string) => p.startsWith("/gacha") },
+    { href: "/events/", label: t("nav.events"), match: (p: string) => p.startsWith("/events") },
+    {
+      href: "/championship/",
+      label: t("nav.championship"),
+      match: (p: string) => p.startsWith("/championship"),
+    },
+  ];
+  const mobileExtraActive = MOBILE_EXTRA.some((item) => item.match(pathname));
 
   const NAV = [
     { href: "/", label: t("nav.home"), match: (p: string) => p === "/" || p === "" },
@@ -76,6 +88,39 @@ export function SiteHeader() {
           </Link>
 
           <GlobalSearchBar className="global-search--header" />
+
+          <div className="mobile-more-wrap md:hidden">
+            <button
+              type="button"
+              className={cn("mobile-more-btn", (mobileMenuOpen || mobileExtraActive) && "is-active")}
+              aria-expanded={mobileMenuOpen}
+              aria-haspopup="menu"
+              aria-label={locale === "en" ? "More pages" : locale === "ja" ? "その他のページ" : "更多页面入口"}
+              onClick={() => setMobileMenuOpen((v) => !v)}
+            >
+              <span>{locale === "en" ? "More" : locale === "ja" ? "その他" : "更多"}</span>
+              <span aria-hidden>{mobileMenuOpen ? "▴" : "▾"}</span>
+            </button>
+            {mobileMenuOpen ? (
+              <div className="mobile-more-sheet" role="menu">
+                {MOBILE_EXTRA.map((item) => {
+                  const active = item.match(pathname);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      role="menuitem"
+                      className={cn("mobile-more-sheet__link", active && "is-active")}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            ) : null}
+          </div>
 
           <nav className="global-header-nav global-header-nav--desktop flex shrink-0 items-center gap-1">
             {NAV.map((item) => {
