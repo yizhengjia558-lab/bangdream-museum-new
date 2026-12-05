@@ -14325,3 +14325,330 @@ html[data-oshi-band] .music-player-mini {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   FULL-SITE CUTE POLISH PACK (6 Visual Upgrades)
+   1. Gacha Star Stone & Burst  2. Ita-Bag Pin Wall  3. Music CD Obi-Strip & EQ
+   4. Character Artbook Polish  5. Floating Controls 6. Footer & Soft Skeletons
+   ========================================================================== */
+
+/* ── 1. Gacha Star Stone Icon, Glowstick Burst & 4★/5★ Holo Sheen ── */
+.gacha-star-svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  display: inline-block;
+  vertical-align: -0.15em;
+  margin-right: 0.3rem;
+  color: #ffe26a;
+  filter: drop-shadow(0 1px 2px rgba(43, 34, 51, 0.35));
+}
+
+.gacha-star-svg--sm {
+  width: 0.82rem;
+  height: 0.82rem;
+  margin-right: 0.12rem;
+}
+
+.gacha-penlight-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.gacha-stage-burst {
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, transparent 58%);
+  pointer-events: none;
+  animation: bd-gacha-burst 0.72s ease-out forwards;
+}
+
+@keyframes bd-gacha-burst {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.gacha-result-card__holo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.36) 44%,
+    rgba(255, 232, 165, 0.25) 50%,
+    transparent 68%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gacha-result-card:hover .gacha-result-card__holo {
+  transform: translateX(120%);
+}
+
+/* ── 2. Favorites Ita-Bag / Can Badge Pin Wall ("痛包吧唧墙") ── */
+.favorites-tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.favorites-tabs-row .favorites-tabs {
+  margin-bottom: 0;
+}
+
+.favorites-view-toggle {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 16px;
+  background: var(--cd-card);
+  border: 2px solid var(--cd-line);
+  border-bottom: 3px solid var(--cd-line-depth);
+}
+
+.favorites-view-toggle__btn {
+  border: 0;
+  background: transparent;
+  color: var(--cd-ink-soft);
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.42rem 0.95rem;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+
+.favorites-view-toggle__btn:hover {
+  color: var(--cd-ink);
+}
+
+.favorites-view-toggle__btn:active {
+  transform: translateY(1px);
+}
+
+.favorites-view-toggle__btn.is-active {
+  background: var(--brand-pink);
+  color: #ffffff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3);
+}
+
+.ita-bag-board {
+  padding: 1.5rem 1.25rem;
+  border-radius: 24px;
+  background-color: var(--cd-cream);
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--fav-accent, var(--brand-pink)) 16%, transparent) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  border: 2px dashed color-mix(in srgb, var(--fav-accent, var(--brand-pink)) 38%, var(--cd-line));
+}
+
+.ita-bag-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+.ita-bag-cell {
+  display: flex;
+  justify-content: center;
+}
+
+.ita-bag-pin-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 132px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+}
+
+.ita-bag-pin {
+  position: relative;
+  display: block;
+  width: 106px;
+  height: 106px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--fav-accent, var(--brand-pink)) 42%, var(--cd-line)),
+    0 8px 18px rgba(43, 34, 51, 0.18);
+  transition: transform 0.18s cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow 0.18s ease;
+}
+
+.ita-bag-pin-btn:hover .ita-bag-pin {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow:
+    0 0 0 2.5px var(--fav-accent, var(--brand-pink)),
+    0 12px 24px rgba(43, 34, 51, 0.24);
+}
+
+.ita-bag-pin__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, transparent 46%, rgba(0, 0, 0, 0.14) 100%);
+  pointer-events: none;
+}
+
+.ita-bag-pin__label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--cd-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+/* ── 3. Music Library CD Jewel Case Spine, Obi-Strip & Playing EQ ── */
+.music-jacket__art {
+  position: relative;
+  overflow: hidden;
+}
+
+.music-jacket__cd-spine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 10px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.1) 45%,
+    rgba(0, 0, 0, 0.28) 100%
+  );
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.music-jacket__obi {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px;
+  width: 6px;
+  background: var(--jacket-color, var(--brand-pink));
+  opacity: 0.9;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.music-row-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  height: 13px;
+  width: 14px;
+}
+
+.music-row-eq i {
+  display: block;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--jacket-color, var(--brand-pink));
+  animation: bd-row-eq 0.78s ease-in-out infinite alternate;
+}
+
+.music-row-eq i:nth-child(1) {
+  height: 55%;
+  animation-delay: 0s;
+}
+
+.music-row-eq i:nth-child(2) {
+  height: 100%;
+  animation-delay: 0.22s;
+}
+
+.music-row-eq i:nth-child(3) {
+  height: 70%;
+  animation-delay: 0.44s;
+}
+
+@keyframes bd-row-eq {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ── 4. Character Detail Artbook Unification ── */
+.character-page .glass-panel {
+  border-radius: 22px;
+  border: 2px solid var(--cd-line);
+  border-bottom: 4px solid var(--cd-line-depth);
+}
+
+/* ── 5. Floating Top Controls (Language / Oshi / Theme) Unified Candy Style ── */
+.lang-toggle-fixed,
+.theme-toggle-fixed .chrome-sticker-btn,
+.theme-toggle-fixed button {
+  border-radius: 14px !important;
+  border: 2px solid var(--cd-header-border) !important;
+  border-bottom: 4px solid var(--cd-line-depth) !important;
+  box-shadow: 0 6px 14px rgba(43, 34, 51, 0.1) !important;
+}
+
+.lang-toggle-fixed:active,
+.theme-toggle-fixed button:active {
+  transform: translateY(2px) !important;
+}
+
+/* ── 6. CiRCLE Booklet Footer & Soft Image Loading Skeletons ── */
+.site-footer {
+  background: var(--cd-cream);
+  border-top: 2px solid var(--cd-line);
+}
+
+.site-footer__link {
+  border-radius: 10px;
+  padding: 0.28rem 0.65rem;
+  font-weight: 700;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.site-footer__link:hover {
+  background: color-mix(in srgb, var(--brand-pink) 10%, transparent);
+  color: var(--brand-pink);
+}
+
+.home-new-cards__image-wrap,
+.home-pulse__card-art,
+.gacha-result-card__art,
+.music-jacket__art {
+  background-color: color-mix(in srgb, var(--brand-pink) 8%, var(--cd-cream));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gacha-stage-burst,
+  .music-row-eq i {
+    animation: none !important;
+  }
+  .gacha-result-card__holo,
+  .ita-bag-pin {
+    transition: none !important;
+  }
+}

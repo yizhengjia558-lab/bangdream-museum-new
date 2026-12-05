@@ -525,7 +525,15 @@ export function MusicPageView() {
                         aria-label={`${isPlaying ? t("music.pause") : t("music.play")} ${title}`}
                       >
                         <span className="music-song-row__index">
-                          {isPlaying ? "♪" : index + 1}
+                          {isPlaying ? (
+                            <span className="music-row-eq" aria-hidden>
+                              <i />
+                              <i />
+                              <i />
+                            </span>
+                          ) : (
+                            index + 1
+                          )}
                         </span>
                         <span className="music-song-row__art">
                           <SongJacketImage song={song} alt={title} priority={index < 6} />
@@ -600,6 +608,8 @@ export function MusicPageView() {
                         aria-label={`${isPlaying ? t("music.pause") : t("music.play")} ${title}`}
                       >
                         <SongJacketImage song={song} alt={title} priority={index < 8} />
+                        <span className="music-jacket__cd-spine" aria-hidden />
+                        <span className="music-jacket__obi" aria-hidden />
                         {band ? (
                           <span className="music-jacket__band">{getBandName(band, locale)}</span>
                         ) : null}

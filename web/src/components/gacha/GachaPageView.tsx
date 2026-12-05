@@ -79,6 +79,20 @@ function rollOneCard(
   return pickRandom(fallbackPool);
 }
 
+function StarStoneIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={cn("gacha-star-svg", className)} fill="none" aria-hidden>
+      <path
+        d="M12 2.2l2.85 6.1 6.65.85-4.9 4.55 1.25 6.6L12 17.1l-5.85 3.2 1.25-6.6-4.9-4.55 6.65-.85L12 2.2Z"
+        fill="currentColor"
+        stroke="rgba(255,255,255,0.85)"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function GachaPageView() {
   const { t, locale } = useLocale();
   const [catalog, setCatalog] = useState<CardData[] | null>(null);
@@ -292,9 +306,12 @@ export function GachaPageView() {
                 onClick={() => doPull(1)}
               >
                 <span className="gacha-pull-btn__main">
-                  ★ {locale === "en" ? "1× Pull" : locale === "ja" ? "1回ガチャ" : "单抽 1 次"}
+                  <StarStoneIcon />
+                  {locale === "en" ? "1× Pull" : locale === "ja" ? "1回ガチャ" : "单抽 1 次"}
                 </span>
-                <span className="gacha-pull-btn__cost">250 ★</span>
+                <span className="gacha-pull-btn__cost">
+                  <StarStoneIcon className="gacha-star-svg--sm" /> 250
+                </span>
               </button>
 
               <button
@@ -304,9 +321,12 @@ export function GachaPageView() {
                 onClick={() => doPull(10)}
               >
                 <span className="gacha-pull-btn__main">
-                  ✦ {locale === "en" ? "10× Pull (3★+ Guaranteed)" : locale === "ja" ? "10回ガチャ (★3以上確定)" : "十连抽卡（保底 3★+）"}
+                  <StarStoneIcon />
+                  {locale === "en" ? "10× Pull (3★+ Guaranteed)" : locale === "ja" ? "10回ガチャ (★3以上確定)" : "十连抽卡（保底 3★+）"}
                 </span>
-                <span className="gacha-pull-btn__cost">2,500 ★</span>
+                <span className="gacha-pull-btn__cost">
+                  <StarStoneIcon className="gacha-star-svg--sm" /> 2,500
+                </span>
               </button>
 
               {stats.total > 0 ? (
@@ -344,6 +364,7 @@ export function GachaPageView() {
               className={cn("gacha-penlight-banner", `gacha-penlight-banner--${penlight}`)}
               role="status"
             >
+              <span className="gacha-stage-burst" aria-hidden />
               <span className="gacha-penlight-sticks" aria-hidden>
                 <i />
                 <i />
@@ -415,6 +436,7 @@ export function GachaPageView() {
                           variant={entry.display.variant}
                           compact
                         />
+                        {entry.stars >= 4 ? <span className="gacha-result-card__holo" aria-hidden /> : null}
                       </span>
                       <span className="gacha-result-card__meta">
                         <span className="gacha-result-card__name">{name}</span>

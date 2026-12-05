@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { AssetImage } from "@/components/ui/AssetImage";
 import { CardGalleryItem } from "@/components/cards/CardGalleryItem";
 import { CardDetailModal } from "@/components/cards/CardDetailModal";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
@@ -18,7 +19,7 @@ import { buildMemberMap, filterCardsBySearch } from "@/lib/card-search";
 import { fetchCardsCatalog, fetchSongsCatalog } from "@/lib/data";
 import type { CardData, SongData } from "@/lib/data-types";
 import { resolveFavoriteDisplays } from "@/lib/favorites";
-import { getBandName } from "@/lib/i18n/display";
+import { getBandName, getCardName } from "@/lib/i18n/display";
 import {
   filterSongsByQuery,
   formatSongTime,
@@ -51,6 +52,7 @@ export function FavoritesPageView() {
   } = useMusicPlayer();
   const { query, hasQuery } = useGlobalSearch();
   const [tab, setTab] = useState<FavTab>("cards");
+  const [cardViewMode, setCardViewMode] = useState<"gallery" | "badges">("gallery");
   const [bandFilter, setBandFilter] = useState<string>("all");
   const [backupOpen, setBackupOpen] = useState(false);
   const [backupInput, setBackupInput] = useState("");
@@ -367,27 +369,48 @@ export function FavoritesPageView() {
             </div>
           ) : null}
 
-          <div className="favorites-tabs" role="tablist" aria-label={t("favorites.title")}>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "cards"}
-              className={cn("favorites-tabs__btn", tab === "cards" && "is-active")}
-              onClick={() => setTab("cards")}
-            >
-              {t("favorites.tabCards")}
-              <span>{favoriteDisplays.length || cardCount}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "songs"}
-              className={cn("favorites-tabs__btn", tab === "songs" && "is-active")}
-              onClick={() => setTab("songs")}
-            >
-              {t("favorites.tabSongs")}
-              <span>{favoriteIds.length}</span>
-            </button>
+          <div className="favorites-tabs-row">
+            <div className="favorites-tabs" role="tablist" aria-label={t("favorites.title")}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "cards"}
+                className={cn("favorites-tabs__btn", tab === "cards" && "is-active")}
+                onClick={() => setTab("cards")}
+              >
+                {t("favorites.tabCards")}
+                <span>{favoriteDisplays.length || cardCount}</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "songs"}
+                className={cn("favorites-tabs__btn", tab === "songs" && "is-active")}
+                onClick={() => setTab("songs")}
+              >
+                {t("favorites.tabSongs")}
+                <span>{favoriteIds.length}</span>
+              </button>
+            </div>
+
+            {tab === "cards" && filteredCards.length > 0 ? (
+              <div className="favorites-view-toggle" role="group" aria-label="Display mode">
+                <button
+                  type="button"
+                  className={cn("favorites-view-toggle__btn", cardViewMode === "gallery" && "is-active")}
+                  onClick={() => setCardViewMode("gallery")}
+                >
+                  {locale === "en" ? "Gallery" : locale === "ja" ? "ギャラリー" : "画廊视图"}
+                </button>
+                <button
+                  type="button"
+                  className={cn("favorites-view-toggle__btn", cardViewMode === "badges" && "is-active")}
+                  onClick={() => setCardViewMode("badges")}
+                >
+                  {locale === "en" ? "Pin Wall" : locale === "ja" ? "痛バ缶バッジ" : "吧唧痛包墙"}
+                </button>
+              </div>
+            ) : null}
           </div>
 
           {totalCount === 0 ? (
@@ -454,18 +477,50 @@ export function FavoritesPageView() {
                           )}
                           <span className="favorites-group__count">{group.items.length}</span>
                         </header>
-                        <ul className="card-gallery-grid">
-                          {group.items.map((item, i) => (
-                            <CardGalleryItem
-                              key={item.key}
-                              item={item}
-                              index={i}
-                              themeColor={accent}
-                              highlight={false}
-                              onClick={() => setLightbox(item)}
-                            />
-                          ))}
-                        </ul>
+                        {cardViewMode === "badges" ? (
+                          <div className="ita-bag-board">
+                            <ul className="ita-bag-grid">
+                              {group.items.map((item) => {
+                                const name = getCardName(item.card, locale);
+                                return (
+                                  <li key={item.key} className="ita-bag-cell">
+                                    <button
+                                      type="button"
+                                      className="ita-bag-pin-btn"
+                                      onClick={() => setLightbox(item)}
+                                      title={name}
+                                    >
+                                      <span className="ita-bag-pin">
+                                        <AssetImage
+                                          src={item.src}
+                                          alt={name}
+                                          fill
+                                          variant="thumb"
+                                          className="object-cover"
+                                        />
+                                        <span className="ita-bag-pin__sheen" aria-hidden />
+                                      </span>
+                                      <span className="ita-bag-pin__label">{name}</span>
+                                    </button>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        ) : (
+                          <ul className="card-gallery-grid">
+                            {group.items.map((item, i) => (
+                              <CardGalleryItem
+                                key={item.key}
+                                item={item}
+                                index={i}
+                                themeColor={accent}
+                                highlight={false}
+                                onClick={() => setLightbox(item)}
+                              />
+                            ))}
+                          </ul>
+                        )}
                       </section>
                     );
                   })}
