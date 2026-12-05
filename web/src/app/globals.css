@@ -15291,3 +15291,223 @@ textarea:focus-visible {
   display: block;
   padding: 0.45rem 0.6rem 0;
 }
+
+/* ==========================================================================
+   PORTRAIT & LANDSCAPE MOBILE DUAL-ORIENTATION ADAPTATION
+   Zero overlap between Header, Bottom Nav, Music Dock, and Scroll-to-Top;
+   100% feature parity on wide landscape phones (844x390 / 915x412).
+   ========================================================================== */
+
+/* Desktop default: hide mobile-only "More" button (matches .global-header-nav--desktop) */
+.mobile-more-wrap {
+  display: none;
+}
+
+@media (max-width: 767px), (orientation: landscape) and (max-height: 520px) {
+  .mobile-more-wrap {
+    display: block;
+  }
+
+  /* Prevent MusicPlayerDock & ScrollToTopButton from overlapping MobileBottomNav */
+  .music-player-mini {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: min(calc(100% - 1rem), 28rem) !important;
+    bottom: calc(4.45rem + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 58 !important;
+  }
+
+  .scroll-top-btn {
+    right: max(0.65rem, env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(8.45rem + env(safe-area-inset-bottom, 0px)) !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 0.45rem !important;
+    z-index: 55 !important;
+  }
+
+  .scroll-top-btn .chrome-sticker-btn__label {
+    display: none !important;
+  }
+}
+
+/* ── Dedicated Landscape Phone Optimization (wide & short, e.g. 844x390) ── */
+@media (orientation: landscape) and (max-height: 520px) {
+  .global-site-header {
+    padding-left: max(0.85rem, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(0.85rem, env(safe-area-inset-right, 0px)) !important;
+    padding-top: max(0.25rem, env(safe-area-inset-top, 0px)) !important;
+  }
+
+  .global-header-dock.console-dock {
+    padding: 0.22rem 0.5rem !important;
+    border-radius: 14px !important;
+  }
+
+  .mobile-more-btn,
+  .display-settings-trigger {
+    min-height: 34px !important;
+    padding: 0.25rem 0.55rem !important;
+  }
+
+  /* Compact single-row horizontal bottom nav in landscape (saves ~18px height) */
+  .mobile-bottom-nav {
+    width: min(calc(100% - 2rem), 36rem) !important;
+    padding: 0.2rem 0.28rem !important;
+    border-radius: 16px !important;
+    bottom: max(0.35rem, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .mobile-bottom-nav__item {
+    flex-direction: row !important;
+    min-height: 36px !important;
+    gap: 0.3rem !important;
+    padding: 0.2rem 0.4rem !important;
+  }
+
+  .music-player-mini {
+    width: min(calc(100% - 2rem), 32rem) !important;
+    bottom: calc(3.35rem + env(safe-area-inset-bottom, 0px)) !important;
+    padding-top: 0.3rem !important;
+    padding-bottom: 0.3rem !important;
+  }
+
+  .scroll-top-btn {
+    bottom: calc(3.45rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .site-footer {
+    padding-bottom: calc(4.2rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Landscape Hero — fit title + 3 CTAs + channel bar cleanly above the fold */
+  .stage-hero {
+    min-height: clamp(290px, 84svh, 420px);
+  }
+
+  .stage-hero__slide {
+    min-height: clamp(245px, 72svh, 360px);
+    padding-top: 3.5rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .stage-hero__scrim {
+    background:
+      linear-gradient(90deg, rgba(35, 24, 42, 0.86) 0%, rgba(35, 24, 42, 0.54) 48%, rgba(35, 24, 42, 0.08) 80%, transparent 100%),
+      linear-gradient(180deg, rgba(35, 24, 42, 0.25) 0%, transparent 30%, rgba(35, 24, 42, 0.65) 100%);
+  }
+
+  .stage-hero__editorial {
+    max-width: 56%;
+    gap: 0.45rem;
+  }
+
+  .stage-hero__logo-plate {
+    padding: 0.28rem 0.65rem;
+    border-radius: 12px;
+  }
+
+  .stage-hero__title {
+    font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+  }
+
+  .stage-hero__slogan {
+    font-size: 0.82rem;
+    -webkit-line-clamp: 1;
+  }
+
+  .stage-hero__actions {
+    display: flex !important;
+    flex-wrap: nowrap;
+    width: auto;
+    gap: 0.45rem;
+  }
+
+  .stage-hero__cta {
+    width: auto;
+    min-height: 36px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .stage-hero__deck-inner {
+    padding: 0.4rem 0.9rem;
+  }
+
+  .stage-hero__channel {
+    min-height: 34px;
+    padding: 0.28rem 0.65rem;
+  }
+
+  /* Landscape Multi-Column Grids (use horizontal space comfortably) */
+  .home-pulse__event-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .home-pulse__card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .stage-chapter-card__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
+  }
+
+  .gacha-pull-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .gacha-results-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+
+  .ita-bag-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+
+  .ita-bag-pin {
+    width: 76px;
+    height: 76px;
+  }
+
+  .music-jacket-wall {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  /* Landscape Popover & Modals — Side-by-Side instead of squeezed vertical sheet */
+  .display-settings-popover {
+    width: min(460px, calc(100vw - 2rem));
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 0.75rem;
+    max-height: 76dvh;
+  }
+
+  .display-settings-popover .display-settings-section:last-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .display-settings-oshi-grid {
+    max-height: 165px;
+  }
+
+  .card-detail-backdrop,
+  .costume-detail-backdrop {
+    align-items: center !important;
+    padding: 0.5rem !important;
+  }
+
+  .card-detail-panel,
+  .costume-detail-panel {
+    width: min(94vw, 820px) !important;
+    max-height: 92dvh !important;
+    border-radius: 16px !important;
+    padding-bottom: 1rem !important;
+  }
+
+  .costume-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}

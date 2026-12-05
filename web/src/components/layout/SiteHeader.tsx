@@ -90,7 +90,7 @@ export function SiteHeader() {
 
           <GlobalSearchBar className="global-search--header" />
 
-          <div className="mobile-more-wrap md:hidden">
+          <div className="mobile-more-wrap">
             <button
               type="button"
               className={cn("mobile-more-btn", (mobileMenuOpen || mobileExtraActive) && "is-active")}
