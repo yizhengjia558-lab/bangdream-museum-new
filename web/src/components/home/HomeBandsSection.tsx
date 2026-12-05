@@ -17,15 +17,14 @@ export function HomeBandsSection({ bands }: { bands: HomeBandEntry[] }) {
   const otherEntries = OTHER_BAND_THEMES.map((b) => bySlug.get(b.slug)).filter(Boolean) as HomeBandEntry[];
 
   return (
-    <section className="home-bands-section relative page-section pt-10 pb-16 lg:pt-12 lg:pb-24">
+    <section className="home-bands-section home-bands-section--console relative page-section pt-10 pb-16 lg:pt-12 lg:pb-24">
       <div className="relative page-container">
-        <header className="mb-12 text-center sm:mb-14">
-          <p className="hero-eyebrow text-[var(--text-muted)]">{t("home.collection")}</p>
-          <h2 className="section-display mt-5">{t("home.sectionTitle")}</h2>
-          <p className="hero-tagline mx-auto mt-4 max-w-lg">{t("home.sectionTagline")}</p>
+        <header className="stage-chapter-header">
+          <h2 className="section-display">{t("home.sectionTitle")}</h2>
+          <p className="hero-tagline max-w-2xl">{t("home.sectionTagline")}</p>
         </header>
 
-        <div className="flex flex-col gap-14 lg:gap-20">
+        <div className="flex flex-col gap-10 lg:gap-14">
           {mainEntries.map((entry, i) => {
             const band = BAND_THEMES.find((theme) => theme.slug === entry.slug);
             if (!band) return null;
@@ -44,14 +43,13 @@ export function HomeBandsSection({ bands }: { bands: HomeBandEntry[] }) {
         </div>
 
         {otherEntries.length > 0 ? (
-          <div className="mt-20 lg:mt-28">
-            <header className="mb-12 text-center sm:mb-14">
-              <p className="hero-eyebrow text-[var(--text-muted)]">{t("home.otherCollection")}</p>
-              <h2 className="section-display mt-5">{t("home.otherSectionTitle")}</h2>
-              <p className="hero-tagline mx-auto mt-4 max-w-lg">{t("home.otherSectionTagline")}</p>
+          <div className="mt-16 lg:mt-24">
+            <header className="stage-chapter-header">
+              <h2 className="section-display">{t("home.otherSectionTitle")}</h2>
+              <p className="hero-tagline max-w-2xl">{t("home.otherSectionTagline")}</p>
             </header>
 
-            <div className="flex flex-col gap-14 lg:gap-20">
+            <div className="flex flex-col gap-10 lg:gap-14">
               {otherEntries.map((entry, i) => {
                 const band = BAND_THEMES.find((theme) => theme.slug === entry.slug);
                 if (!band) return null;
@@ -94,20 +92,21 @@ function HomeBandCard({
   const { t, locale } = useLocale();
   const bandName = getBandName(band, locale);
   const slogan = getBandSlogan(band, locale);
+  const isFlipped = index % 2 === 1;
 
   return (
     <Link href={href} className="group block">
       <article
-        className="band-showcase-card relative min-h-[clamp(520px,85vh,700px)] cursor-pointer overflow-hidden rounded-[36px]"
+        className={`stage-chapter-card${isFlipped ? " stage-chapter-card--flip" : ""}`}
         style={
           {
             "--band-color": band.colors.primary,
             contentVisibility: index > 0 ? "auto" : undefined,
-            containIntrinsicSize: index > 0 ? "auto 640px" : undefined,
+            containIntrinsicSize: index > 0 ? "auto 560px" : undefined,
           } as CSSProperties
         }
       >
-        <div className="band-showcase-bg absolute inset-0 overflow-hidden">
+        <div className="band-showcase-bg absolute inset-0 overflow-hidden opacity-25">
           {coverImage ? (
             <AssetImage
               src={coverImage}
@@ -122,12 +121,12 @@ function HomeBandCard({
           )}
         </div>
 
-        <div className="band-showcase-gradient pointer-events-none absolute inset-0" />
+        <div className="stage-chapter-card__bg-scrim" aria-hidden />
 
-        <div className="relative z-10 grid h-full min-h-[clamp(520px,85vh,700px)] grid-cols-1 items-center lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="band-showcase-character-col relative flex items-center justify-center self-center px-6 py-8 sm:px-8 lg:h-full lg:px-12 lg:py-0">
+        <div className="stage-chapter-card__grid">
+          <div className="stage-chapter-card__art-col">
             {representative?.portrait || representative?.standing ? (
-              <div className="band-showcase-character relative aspect-[16/10] w-full max-w-[560px] lg:max-w-[640px]">
+              <div className="stage-chapter-card__frame">
                 <AssetImage
                   src={representative.portrait || representative.standing}
                   alt={band.name}
@@ -141,40 +140,28 @@ function HomeBandCard({
             ) : null}
           </div>
 
-          <div className="band-showcase-panel-col relative z-20 flex items-center">
-            <div className="glass-panel band-showcase-panel relative w-full">
-              <div className="band-showcase-panel-inner">
-                <div className="band-logo-float">
-                  <BandLogo band={band} size="lg" showPattern />
+          <div className="stage-chapter-card__spec-col">
+            <div className="stage-chapter-card__spec-inner">
+              <div className="stage-chapter-card__logo-badge">
+                <BandLogo band={band} size="md" showPattern />
+              </div>
+
+              <h2 className="sr-only">{bandName}</h2>
+
+              <p className="stage-chapter-card__slogan">&ldquo;{slogan}&rdquo;</p>
+
+              <div className="stage-chapter-card__metrics">
+                <div className="stage-chapter-card__metric">
+                  <p className="stage-chapter-card__metric-label">{t("common.members")}</p>
+                  <p className="stage-chapter-card__metric-val">{memberCount}</p>
                 </div>
-
-                <h2 className="sr-only">{bandName}</h2>
-
-                <p className="band-showcase-slogan mt-6">&ldquo;{slogan}&rdquo;</p>
-
-                <div className="band-showcase-stats mt-10 flex gap-8 border-t border-[var(--glass-border)] pt-8 sm:gap-10">
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-[0.2em] text-[var(--text-muted)] uppercase">
-                      {t("common.members")}
-                    </p>
-                    <p className="mt-1 font-[family-name:var(--font-title)] text-2xl font-extrabold text-[var(--text-primary)]">
-                      {memberCount}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-[0.2em] text-[var(--text-muted)] uppercase">
-                      {t("common.cards")}
-                    </p>
-                    <p className="mt-1 font-[family-name:var(--font-title)] text-2xl font-extrabold text-[var(--text-primary)]">
-                      {cardCount}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="band-showcase-cta-row">
-                  <span className="glass-button band-showcase-cta pointer-events-none">{t("bands.enterBand")} →</span>
+                <div className="stage-chapter-card__metric">
+                  <p className="stage-chapter-card__metric-label">{t("common.cards")}</p>
+                  <p className="stage-chapter-card__metric-val">{cardCount}</p>
                 </div>
               </div>
+
+              <span className="stage-chapter-card__cta pointer-events-none">{t("bands.enterBand")}</span>
             </div>
           </div>
         </div>

@@ -35,66 +35,76 @@ export function HeroBannerCarousel({
   const slide = slides[index];
 
   return (
-    <section className="hero-banner hero-banner--unified" aria-label={t("hero.featuredCards")}>
-      <div
-        key={slide.band.slug}
-        className="hero-banner-slide hero-banner-slide--enter"
-        style={{ "--band-color": slide.band.colors.primary } as CSSProperties}
-      >
-        <div className="hero-banner-bg-wrap">
+    <section
+      className="stage-hero"
+      aria-label={t("hero.featuredCards")}
+      style={{ "--band-color": slide.band.colors.primary } as CSSProperties}
+    >
+      <div key={slide.band.slug} className="stage-hero__slide">
+        <div className="stage-hero__art-layer">
           {slide.coverImage ? (
             <AssetImage
               src={slide.coverImage}
               alt=""
               fill
               variant="mobile"
-              className="hero-banner-bg object-cover"
+              className="stage-hero__art-img"
               priority={index === 0}
             />
           ) : (
-            <div className="hero-banner-bg-fallback" style={{ background: slide.band.colors.gradient }} />
+            <div className="h-full w-full" style={{ background: slide.band.colors.gradient }} />
           )}
         </div>
-        <div className="hero-banner-overlay" />
-        <div className="hero-banner-content hero-banner-content--unified">
-          {museumTitle ? (
-            <div className="hero-banner-museum">
-              <p className="hero-banner-eyebrow">{t("hero.eyebrow")}</p>
-              <h1 className="hero-banner-museum-title">{museumTitle}</h1>
-              {museumSubtitle ? <p className="hero-banner-museum-sub">{museumSubtitle}</p> : null}
-            </div>
-          ) : null}
+        <div className="stage-hero__scrim" aria-hidden />
 
-          <div className="hero-banner-band-block">
-            <div className="hero-banner-logo-float">
-              <BandLogo band={slide.band} size="lg" showPattern />
+        <div className="stage-hero__inner">
+          <div className="stage-hero__editorial">
+            <div className="stage-hero__logo-plate">
+              <BandLogo band={slide.band} size="md" showPattern />
             </div>
             <h2 className="sr-only">{getBandName(slide.band, locale)}</h2>
-            <p className="hero-banner-slogan">&ldquo;{getBandSlogan(slide.band, locale)}&rdquo;</p>
-            <div className="hero-banner-cta-row">
-              <Link href="/bands/" className="hero-banner-link hero-banner-link--museum">
-                {t("hero.explore")}
+
+            {museumTitle ? <h1 className="stage-hero__title">{museumTitle}</h1> : null}
+
+            <p className="stage-hero__slogan">
+              {museumSubtitle || getBandSlogan(slide.band, locale)}
+            </p>
+
+            <div className="stage-hero__actions">
+              <Link href={slide.href} className="stage-hero__cta stage-hero__cta--primary">
+                <span>{t("bands.enterBand")}</span>
               </Link>
-              <Link href={slide.href} className="hero-banner-link hero-banner-link--band">
-                {t("bands.enterBand")}
+              <Link href="/gacha/" className="stage-hero__cta stage-hero__cta--hardware">
+                <span>{t("nav.gacha")}</span>
+              </Link>
+              <Link href="/bands/" className="stage-hero__cta stage-hero__cta--hardware">
+                <span>{t("hero.explore")}</span>
               </Link>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="hero-banner-dots" role="tablist" aria-label={t("hero.featuredCards")}>
-        {slides.map((s, i) => (
-          <button
-            key={s.band.slug}
-            type="button"
-            role="tab"
-            aria-selected={i === index}
-            className={`hero-banner-dot${i === index ? " hero-banner-dot--active" : ""}`}
-            aria-label={getBandName(s.band, locale)}
-            onClick={() => setIndex(i)}
-          />
-        ))}
+      <div className="stage-hero__deck" role="tablist" aria-label={t("hero.featuredCards")}>
+        <div className="stage-hero__deck-inner">
+          {slides.map((s, i) => {
+            const active = i === index;
+            return (
+              <button
+                key={s.band.slug}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                style={{ "--channel-color": s.band.colors.primary } as CSSProperties}
+                className={`stage-hero__channel${active ? " stage-hero__channel--active" : ""}`}
+                onClick={() => setIndex(i)}
+              >
+                <span className="stage-hero__channel-dot" aria-hidden />
+                <span className="stage-hero__channel-name">{getBandName(s.band, locale)}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

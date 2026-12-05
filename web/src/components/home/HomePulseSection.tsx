@@ -75,7 +75,7 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
   }
 
   return (
-    <section className="home-pulse page-section relative pt-2 pb-6 lg:pt-4 lg:pb-8">
+    <section className="home-pulse home-pulse--console page-section relative pt-2 pb-6 lg:pt-4 lg:pb-8">
       <div className="relative page-container">
         <div className="home-pulse__server-bar">
           <div className="home-pulse__server-copy">

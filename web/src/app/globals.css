@@ -80,16 +80,17 @@
   --font-subtitle: "Nunito";
   --font-body: "Nunito";
   --font-jp: "M PLUS Rounded 1c";
-  --font-zh: "Noto Sans SC";
-  --font-title-active: var(--font-title), sans-serif;
-  --font-subtitle-active: var(--font-subtitle), sans-serif;
-  --font-body-active: var(--font-body), sans-serif;
+  --font-zh-cute: "ZCOOL KuaiLe";
+  --font-zh: "M PLUS Rounded 1c", "YouYuan", "Hiragino Maru Gothic ProN", "Noto Sans SC";
+  --font-title-active: var(--font-title), var(--font-jp), sans-serif;
+  --font-subtitle-active: var(--font-subtitle), var(--font-jp), sans-serif;
+  --font-body-active: var(--font-body), var(--font-jp), sans-serif;
 }
 
 html[data-locale="zh"] {
-  --font-title-active: var(--font-zh), var(--font-title), sans-serif;
-  --font-subtitle-active: var(--font-zh), var(--font-subtitle), sans-serif;
-  --font-body-active: var(--font-zh), var(--font-body), sans-serif;
+  --font-title-active: var(--font-zh-cute), var(--font-title), var(--font-jp), "YouYuan", "Hiragino Maru Gothic ProN", "Noto Sans SC", sans-serif;
+  --font-subtitle-active: var(--font-title), var(--font-jp), "YouYuan", "Hiragino Maru Gothic ProN", "Noto Sans SC", sans-serif;
+  --font-body-active: var(--font-body), var(--font-jp), "YouYuan", "Hiragino Maru Gothic ProN", "Noto Sans SC", sans-serif;
 }
 
 html[data-locale="en"] {
@@ -13599,4 +13600,692 @@ html[data-oshi-band] .music-player-mini {
 .gacha-result-card__char {
   font-size: 0.68rem;
   color: var(--text-muted);
+}
+
+/* ==========================================================================
+   CUTE STAGE BOOKLET (C + D HYBRID) — Bright Full-Bleed Chapters x Tactile Merch UI
+   ========================================================================== */
+
+:root {
+  --cd-cream: #fff9fb;
+  --cd-sky: #f2f7ff;
+  --cd-card: #ffffff;
+  --cd-line: #eadce5;
+  --cd-line-depth: #decbd8;
+  --cd-sky-line: #dbe6f7;
+  --cd-ink: #2b2233;
+  --cd-ink-soft: #6b5e77;
+  --cd-dot-pink: rgba(255, 79, 123, 0.11);
+  --cd-dot-sky: rgba(82, 136, 232, 0.11);
+
+  --cd-header-bg: rgba(255, 251, 253, 0.96);
+  --cd-header-border: #eadce5;
+  --cd-header-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.95),
+    0 4px 0 rgba(218, 196, 212, 0.65),
+    0 12px 24px rgba(43, 34, 51, 0.08);
+  --cd-key-text: #5f526b;
+  --cd-key-hover-bg: #fff0f5;
+  --cd-key-active-bg: var(--brand-pink);
+  --cd-key-active-text: #ffffff;
+}
+
+[data-theme="dark"] {
+  --cd-cream: #191524;
+  --cd-sky: #1e192c;
+  --cd-card: #241e33;
+  --cd-line: rgba(255, 224, 240, 0.14);
+  --cd-line-depth: rgba(0, 0, 0, 0.45);
+  --cd-sky-line: rgba(190, 214, 255, 0.14);
+  --cd-ink: #fdf6fa;
+  --cd-ink-soft: #bfb1cb;
+  --cd-dot-pink: rgba(255, 130, 170, 0.08);
+  --cd-dot-sky: rgba(140, 185, 255, 0.08);
+
+  --cd-header-bg: rgba(34, 28, 48, 0.95);
+  --cd-header-border: rgba(255, 224, 240, 0.16);
+  --cd-header-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 4px 0 rgba(0, 0, 0, 0.42),
+    0 12px 28px rgba(0, 0, 0, 0.35);
+  --cd-key-text: #d5c8e0;
+  --cd-key-hover-bg: rgba(255, 255, 255, 0.08);
+  --cd-key-active-bg: var(--brand-pink);
+  --cd-key-active-text: #ffffff;
+}
+
+/* ── 1. Cute Tactile Top Header ── */
+.global-header-dock.console-dock {
+  background: var(--cd-header-bg) !important;
+  border: 2px solid var(--cd-header-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--cd-header-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.console-dock__brand {
+  border-radius: 12px !important;
+  transition: background-color 0.15s ease;
+}
+
+.console-dock__brand:hover {
+  background: var(--cd-key-hover-bg) !important;
+}
+
+.console-dock__key {
+  border-radius: 12px !important;
+  color: var(--cd-key-text) !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  font-weight: 700 !important;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.12s ease !important;
+}
+
+.console-dock__key:hover {
+  background: var(--cd-key-hover-bg) !important;
+  color: var(--cd-ink) !important;
+}
+
+.console-dock__key:active {
+  transform: translateY(1px);
+}
+
+.console-dock__key--active {
+  background: var(--cd-key-active-bg) !important;
+  color: var(--cd-key-active-text) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.32),
+    0 3px 0 color-mix(in srgb, var(--brand-pink) 68%, #2b2233) !important;
+}
+
+.console-dock__key--active:hover {
+  color: var(--cd-key-active-text) !important;
+}
+
+.console-dock__key:focus-visible,
+.stage-hero__cta:focus-visible,
+.stage-hero__channel:focus-visible,
+.stage-chapter-card:focus-visible {
+  outline: 2.5px solid var(--brand-pink);
+  outline-offset: 2px;
+}
+
+/* ── 2. Chapter 01: Bright Full-Bleed Hero + Cute Band Switcher ── */
+.hero-block--stage-console {
+  background: var(--cd-cream);
+  color: var(--cd-ink);
+  position: relative;
+  overflow: hidden;
+}
+
+.stage-hero {
+  position: relative;
+  min-height: clamp(560px, 84vh, 780px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.stage-hero__slide {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(490px, 74vh, 690px);
+  padding-top: 6rem;
+  padding-bottom: 2.25rem;
+}
+
+.stage-hero__art-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #2b2233;
+}
+
+.stage-hero__art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  animation: cd-stage-soft-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cd-stage-soft-in {
+  from {
+    opacity: 0.5;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Soft warm readable scrim so art stays bright and vivid */
+.stage-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(35, 24, 42, 0.84) 0%, rgba(35, 24, 42, 0.52) 42%, rgba(35, 24, 42, 0.08) 76%, transparent 100%),
+    linear-gradient(180deg, rgba(35, 24, 42, 0.25) 0%, transparent 25%, transparent 66%, rgba(35, 24, 42, 0.72) 100%);
+  pointer-events: none;
+}
+
+.stage-hero__inner {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .stage-hero__inner {
+    padding: 0 2.5rem;
+  }
+}
+
+.stage-hero__editorial {
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.95rem;
+}
+
+.stage-hero__logo-plate {
+  padding: 0.45rem 0.95rem;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 16px;
+  border-bottom: 4px solid var(--band-color, var(--brand-pink));
+  box-shadow: 0 8px 20px rgba(35, 24, 42, 0.24);
+}
+
+.stage-hero__title {
+  margin: 0;
+  font-family: var(--font-title-active);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #ffffff;
+  text-shadow: 0 3px 14px rgba(35, 24, 42, 0.45);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.stage-hero__slogan {
+  margin: 0;
+  max-width: 42ch;
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  line-height: 1.55;
+  color: rgba(255, 250, 253, 0.94);
+  text-shadow: 0 2px 10px rgba(35, 24, 42, 0.42);
+}
+
+.stage-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.stage-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 14px;
+  transition: transform 0.12s ease, filter 0.15s ease, background-color 0.15s ease;
+}
+
+.stage-hero__cta:active {
+  transform: translateY(2px);
+}
+
+.stage-hero__cta--primary {
+  background: var(--band-color, var(--brand-pink));
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 4px solid color-mix(in srgb, var(--band-color, var(--brand-pink)) 64%, #2b2233);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.32), 0 8px 18px rgba(35, 24, 42, 0.28);
+}
+
+.stage-hero__cta--primary:hover {
+  filter: brightness(1.06);
+}
+
+.stage-hero__cta--hardware {
+  background: rgba(255, 255, 255, 0.95);
+  color: #2b2233;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 4px solid #d9c8d5;
+  box-shadow: 0 6px 16px rgba(35, 24, 42, 0.22);
+}
+
+.stage-hero__cta--hardware:hover {
+  background: #fff2f6;
+}
+
+/* Cute Band Pill Switcher Bar */
+.stage-hero__deck {
+  position: relative;
+  z-index: 15;
+  width: 100%;
+  background: var(--cd-cream);
+  border-top: 2px solid var(--cd-line);
+  border-bottom: 2px solid var(--cd-line);
+}
+
+.stage-hero__deck-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.stage-hero__deck-inner::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .stage-hero__deck-inner {
+    padding: 0.8rem 2.5rem;
+  }
+}
+
+.stage-hero__channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1 0 auto;
+  min-height: 42px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 14px;
+  border: 2px solid var(--cd-line);
+  border-bottom: 3px solid var(--cd-line-depth);
+  background: var(--cd-card);
+  color: var(--cd-ink-soft);
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+
+.stage-hero__channel:hover {
+  color: var(--cd-ink);
+  border-color: var(--channel-color, var(--brand-pink));
+}
+
+.stage-hero__channel:active {
+  transform: translateY(1px);
+}
+
+.stage-hero__channel--active {
+  background: var(--channel-color, var(--brand-pink));
+  color: #ffffff;
+  border-color: rgba(43, 34, 51, 0.12);
+  border-bottom-color: color-mix(in srgb, var(--channel-color, var(--brand-pink)) 64%, #2b2233);
+}
+
+.stage-hero__channel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--channel-color, var(--brand-pink));
+  flex-shrink: 0;
+}
+
+.stage-hero__channel--active .stage-hero__channel-dot {
+  background: #ffffff;
+}
+
+.stage-hero__channel-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Soft Cream Card River Rail */
+.hero-river-strip--console {
+  background: var(--cd-cream);
+  background-image: radial-gradient(var(--cd-dot-pink) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  border-bottom: 2px solid var(--cd-line);
+  padding: 0.9rem 0;
+}
+
+/* ── 3. Chapter 02: Soft Sky Activity & Birthday Pins ── */
+.home-pulse--console {
+  background-color: var(--cd-sky);
+  background-image: radial-gradient(var(--cd-dot-sky) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  color: var(--cd-ink);
+  border-bottom: 2px solid var(--cd-sky-line);
+  padding-top: 3rem !important;
+  padding-bottom: 3.5rem !important;
+}
+
+.home-pulse--console .home-pulse__server-bar {
+  background: var(--cd-card) !important;
+  border: 2px solid var(--cd-sky-line) !important;
+  border-bottom: 4px solid var(--cd-line-depth) !important;
+  border-radius: 22px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.home-pulse--console .home-pulse__tabs {
+  background: var(--cd-sky) !important;
+  border: 2px solid var(--cd-sky-line) !important;
+  border-radius: 16px !important;
+  padding: 4px !important;
+  gap: 4px !important;
+}
+
+.home-pulse--console .home-pulse__tab {
+  border-radius: 12px !important;
+  font-weight: 800 !important;
+  min-height: 40px;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.12s ease !important;
+}
+
+.home-pulse--console .home-pulse__tab--active {
+  background: var(--brand-pink) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 2px 0 color-mix(in srgb, var(--brand-pink) 64%, #2b2233) !important;
+}
+
+.home-pulse--console .home-pulse__event {
+  background: var(--cd-card) !important;
+  border: 2px solid var(--cd-sky-line) !important;
+  border-bottom: 4px solid var(--cd-line-depth) !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  transition: transform 0.16s ease, border-color 0.16s ease !important;
+}
+
+.home-pulse--console .home-pulse__event:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-pink) !important;
+}
+
+.home-pulse--console .home-pulse__birthdays,
+.home-pulse--console .home-pulse__servers {
+  background: var(--cd-card) !important;
+  border: 2px solid var(--cd-sky-line) !important;
+  border-bottom: 4px solid var(--cd-line-depth) !important;
+  border-radius: 22px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.home-pulse--console .home-pulse__birthday {
+  border-radius: 16px !important;
+  border: 1.5px solid var(--cd-line) !important;
+  background: var(--cd-cream) !important;
+  transition: transform 0.14s ease, border-color 0.14s ease !important;
+}
+
+.home-pulse--console .home-pulse__birthday:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-pink) !important;
+}
+
+/* Cute Glossy Round Pin Badge ("吧唧") */
+.home-pulse--console .home-pulse__birthday-avatar {
+  position: relative;
+  border-radius: 999px !important;
+  border: 3px solid #ffffff !important;
+  box-shadow:
+    0 0 0 2px var(--cd-line),
+    0 5px 12px rgba(43, 34, 51, 0.14) !important;
+  overflow: hidden;
+}
+
+.home-pulse--console .home-pulse__birthday-avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* ── 4. Chapter 03: Warm Cream New Cards Showcase ── */
+.home-new-cards--console {
+  background: var(--cd-cream);
+  background-image: radial-gradient(var(--cd-dot-pink) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  color: var(--cd-ink);
+  padding-top: 3.5rem !important;
+  padding-bottom: 3.5rem !important;
+  border-bottom: 2px solid var(--cd-line);
+}
+
+.home-new-cards--console .home-new-cards__cta {
+  background: var(--brand-pink) !important;
+  color: #ffffff !important;
+  border-radius: 14px !important;
+  border: 2px solid rgba(255, 255, 255, 0.25) !important;
+  border-bottom: 4px solid color-mix(in srgb, var(--brand-pink) 64%, #2b2233) !important;
+}
+
+.home-new-cards--console .home-new-cards__card {
+  border-radius: 20px !important;
+  background: var(--cd-card) !important;
+  border: 2px solid var(--cd-line) !important;
+  border-bottom: 4px solid var(--cd-line-depth) !important;
+  box-shadow: 0 8px 20px rgba(43, 34, 51, 0.08) !important;
+}
+
+/* ── 5. Chapter 04: Alternating Bright Band Booklet Chapters ── */
+.home-bands-section--console {
+  background: var(--cd-card);
+  color: var(--cd-ink);
+  padding-top: 4rem !important;
+  padding-bottom: 5rem !important;
+}
+
+.stage-chapter-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-bottom: 2rem;
+}
+
+.stage-chapter-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 2px solid var(--cd-line);
+  border-bottom: 5px solid var(--band-color, var(--brand-pink));
+  background: var(--cd-cream);
+  color: var(--cd-ink);
+  box-shadow: 0 10px 26px rgba(43, 34, 51, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.stage-chapter-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--band-color, var(--brand-pink));
+  box-shadow: 0 16px 34px rgba(43, 34, 51, 0.12);
+}
+
+.stage-chapter-card__bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--band-color, var(--brand-pink)) 14%, var(--cd-cream)) 0%, var(--cd-card) 100%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.stage-chapter-card__grid {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: clamp(380px, 56vh, 500px);
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .stage-chapter-card__grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+  }
+
+  .stage-chapter-card--flip .stage-chapter-card__grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+  }
+
+  .stage-chapter-card--flip .stage-chapter-card__art-col {
+    order: 2;
+  }
+
+  .stage-chapter-card--flip .stage-chapter-card__spec-col {
+    order: 1;
+  }
+}
+
+.stage-chapter-card__art-col {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .stage-chapter-card__art-col {
+    padding: 2rem 2.5rem;
+  }
+}
+
+.stage-chapter-card__frame {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  box-shadow: 0 10px 26px rgba(43, 34, 51, 0.16);
+}
+
+.stage-chapter-card__spec-col {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem;
+  background: var(--cd-card);
+  border-top: 2px solid var(--cd-line);
+}
+
+@media (min-width: 1024px) {
+  .stage-chapter-card__spec-col {
+    padding: 2.25rem;
+    border-top: 0;
+    border-left: 2px solid var(--cd-line);
+  }
+
+  .stage-chapter-card--flip .stage-chapter-card__spec-col {
+    border-left: 0;
+    border-right: 2px solid var(--cd-line);
+  }
+}
+
+.stage-chapter-card__spec-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.stage-chapter-card__logo-badge {
+  padding: 0.45rem 0.9rem;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 2px solid var(--cd-line);
+  border-bottom: 3px solid var(--band-color, var(--brand-pink));
+}
+
+.stage-chapter-card__slogan {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--cd-ink-soft);
+}
+
+.stage-chapter-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  padding-top: 0.85rem;
+  border-top: 1.5px solid var(--cd-line);
+}
+
+.stage-chapter-card__metric {
+  padding: 0.65rem 0.85rem;
+  border-radius: 14px;
+  background: var(--cd-cream);
+  border: 1.5px solid var(--cd-line);
+}
+
+.stage-chapter-card__metric-label {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--cd-ink-soft);
+}
+
+.stage-chapter-card__metric-val {
+  margin: 0.15rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--cd-ink);
+}
+
+.stage-chapter-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.35rem;
+  border-radius: 14px;
+  background: var(--band-color, var(--brand-pink));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  border-bottom: 4px solid color-mix(in srgb, var(--band-color, var(--brand-pink)) 64%, #2b2233);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-hero__art-img {
+    animation: none !important;
+    transform: none !important;
+  }
+  .stage-chapter-card,
+  .stage-hero__cta,
+  .stage-hero__channel,
+  .console-dock__key {
+    transition: none !important;
+  }
 }

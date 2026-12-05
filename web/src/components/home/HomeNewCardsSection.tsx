@@ -56,7 +56,7 @@ export function HomeNewCardsSection({ recent }: { recent: RecentCardsResult }) {
   const durationSec = Math.max(14, uniqueDisplays.length * 2.25);
 
   return (
-    <section className="home-new-cards page-section relative pt-6 pb-4 lg:pt-8 lg:pb-6">
+    <section className="home-new-cards home-new-cards--console page-section relative pt-6 pb-4 lg:pt-8 lg:pb-6">
       <div className="relative page-container">
         <header className="home-new-cards__header">
           <div className="home-new-cards__heading">

@@ -42,12 +42,12 @@ export function SiteHeader() {
     <header className="global-site-header pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-2.5 pt-2 pl-[4.75rem] pr-[4.75rem] sm:px-6 sm:pt-3 sm:pl-32 sm:pr-32">
       <div
         className={cn(
-          "glass-dock global-header-dock pointer-events-auto w-full max-w-5xl",
+          "glass-dock global-header-dock console-dock pointer-events-auto w-full max-w-5xl",
           scrolled && "glass-dock-scrolled"
         )}
       >
         <div className="global-header-top">
-          <Link href="/" className="global-header-logo flex shrink-0 items-center gap-2.5 rounded-full px-2 py-1.5 transition hover:bg-[var(--glass-hover)] sm:gap-3 sm:px-3 sm:py-2">
+          <Link href="/" className="global-header-logo console-dock__brand flex shrink-0 items-center gap-2 px-2 py-1.5 sm:gap-2.5 sm:px-3 sm:py-1.5">
             <span className="bd-pick-badge" aria-hidden>
               <svg viewBox="0 0 36 36" className="bd-pick-badge__svg" fill="none">
                 <defs>
@@ -68,14 +68,16 @@ export function SiteHeader() {
                 />
               </svg>
             </span>
-            <span className="hidden font-[family-name:var(--font-subtitle-active)] text-xs font-bold tracking-[0.12em] text-[var(--text-primary)] md:inline">
-              BanG Dream!
+            <span className="hidden items-center gap-1.5 md:inline-flex">
+              <span className="font-[family-name:var(--font-subtitle-active)] text-xs font-extrabold tracking-[0.02em] text-[var(--text-primary)]">
+                BanG Dream!
+              </span>
             </span>
           </Link>
 
           <GlobalSearchBar className="global-search--header" />
 
-          <nav className="global-header-nav global-header-nav--desktop flex shrink-0 items-center gap-0.5 sm:gap-1">
+          <nav className="global-header-nav global-header-nav--desktop flex shrink-0 items-center gap-1">
             {NAV.map((item) => {
               const active = item.match(pathname);
               const isFavorites = item.href === "/favorites/";
@@ -84,10 +86,8 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "global-header-link relative rounded-full px-2.5 py-2 font-[family-name:var(--font-subtitle-active)] text-[9px] font-semibold tracking-[0.06em] uppercase transition-all duration-300 sm:px-3.5 sm:text-[10px] sm:tracking-[0.08em] lg:px-4 lg:text-[11px]",
-                    active
-                      ? "global-header-link--active bg-[var(--glass-active)] text-[var(--text-primary)] shadow-inner"
-                      : "text-[var(--text-secondary)] hover:bg-[var(--glass-hover)] hover:text-[var(--text-primary)]"
+                    "global-header-link console-dock__key relative px-2.5 py-2 font-[family-name:var(--font-subtitle-active)] text-[11px] sm:px-3 sm:text-[12px]",
+                    active && "global-header-link--active console-dock__key--active"
                   )}
                   aria-current={active ? "page" : undefined}
                 >

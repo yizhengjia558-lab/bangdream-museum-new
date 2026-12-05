@@ -16,10 +16,10 @@ export function HeroMainVisual({
   const { t } = useLocale();
 
   return (
-    <div className="hero-block hero-block--unified">
+    <div className="hero-block hero-block--unified hero-block--stage-console">
       <HeroBannerCarousel slides={bannerSlides} museumTitle={t("hero.title")} museumSubtitle={t("hero.subtitle")} />
 
-      <section className="hero-river-strip" aria-label={t("hero.featuredCards")}>
+      <section className="hero-river-strip hero-river-strip--console" aria-label={t("hero.featuredCards")}>
         <CardRiver cards={riverCards} variant="strip" />
       </section>
     </div>

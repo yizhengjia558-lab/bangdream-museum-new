@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 const GOOGLE_FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Nunito:wght@500;600;700;800&family=ZCOOL+KuaiLe&display=swap";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
