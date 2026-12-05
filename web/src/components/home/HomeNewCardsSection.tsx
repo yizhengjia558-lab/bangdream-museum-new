@@ -160,10 +160,10 @@ function NewCardTile({
             priority={index < 2}
             className="home-new-cards__image object-cover"
           />
-          <CardCornerBadges card={item.card} compact />
           <span className="home-new-cards__shine" aria-hidden />
         </div>
         <div className="home-new-cards__meta">
+          <CardCornerBadges card={item.card} variant={item.variant} compact />
           <p className="home-new-cards__rarity">{rarityLabel}</p>
           <p className="home-new-cards__name">{cardName}</p>
           <p className="home-new-cards__sub">

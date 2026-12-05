@@ -15231,3 +15231,63 @@ textarea:focus-visible {
     min-height: 44px !important;
   }
 }
+
+/* ==========================================================================
+   CARD METADATA BADGE STRIP — Below Artwork (Zero Overlap on Illustrations)
+   ========================================================================== */
+
+.card-corner-badges {
+  position: static !important;
+  inset: auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.3rem !important;
+  margin-bottom: 0.3rem;
+  pointer-events: auto;
+  z-index: auto !important;
+}
+
+.card-corner-badges__attr--gbp {
+  width: 1.15rem !important;
+  height: 1.15rem !important;
+  box-shadow: 0 1px 3px rgba(43, 34, 51, 0.25) !important;
+  border-width: 1.5px !important;
+}
+
+.card-corner-badges__attr-svg {
+  width: 0.72rem !important;
+  height: 0.72rem !important;
+}
+
+.card-corner-badges__stars--gbp {
+  padding: 0.12rem 0.36rem !important;
+  background: color-mix(in srgb, var(--cd-ink) 88%, transparent) !important;
+  border: 1px solid var(--cd-line) !important;
+}
+
+[data-theme="dark"] .card-corner-badges__stars--gbp {
+  background: rgba(14, 11, 22, 0.86) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.card-corner-badges__star-glyph {
+  font-size: 0.68rem !important;
+}
+
+.card-corner-badges__kind {
+  padding: 0.1rem 0.42rem !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--brand-pink) 16%, var(--cd-card)) !important;
+  border: 1px solid color-mix(in srgb, var(--brand-pink) 42%, transparent) !important;
+  color: var(--brand-pink-ink) !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+}
+
+.event-detail__reward-badges {
+  display: block;
+  padding: 0.45rem 0.6rem 0;
+}

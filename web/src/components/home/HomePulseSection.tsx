@@ -199,9 +199,9 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
                           variant="mobile"
                           className="home-pulse__card-img"
                         />
-                        <CardCornerBadges card={item.card} compact />
                       </span>
                       <span className="home-pulse__card-meta">
+                        <CardCornerBadges card={item.card} variant={item.variant} compact />
                         <span className="home-pulse__card-name">{getCardName(item.card, locale)}</span>
                         <span className="home-pulse__card-date">{item.date}</span>
                       </span>

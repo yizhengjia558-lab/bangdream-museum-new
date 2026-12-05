@@ -69,10 +69,10 @@ export function CardGalleryItem({
             variant="mobile"
             className="card-image object-cover"
           />
-          <CardCornerBadges card={item.card} variant={item.variant} />
         </div>
 
         <div className="card-caption card-caption--uniform">
+          <CardCornerBadges card={item.card} variant={item.variant} compact />
           <p className="card-caption-rarity" style={{ color: themeColor }}>
             {rarityLabel}
           </p>

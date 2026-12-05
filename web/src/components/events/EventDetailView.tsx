@@ -253,7 +253,9 @@ export function EventDetailView({ event }: { event: ResolvedEvent }) {
                   <button type="button" className="event-detail__reward" onClick={() => setLightbox(item)}>
                     <span className="event-detail__reward-art">
                       <AssetImage src={item.src} alt="" variant="mobile" className="event-detail__reward-img" />
-                      <CardCornerBadges card={item.card} compact />
+                    </span>
+                    <span className="event-detail__reward-badges">
+                      <CardCornerBadges card={item.card} variant={item.variant} compact />
                     </span>
                     <span className="event-detail__reward-name">{getCardName(item.card, locale)}</span>
                   </button>

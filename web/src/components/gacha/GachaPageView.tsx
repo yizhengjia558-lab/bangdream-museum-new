@@ -431,14 +431,14 @@ export function GachaPageView() {
                           variant="mobile"
                           className="object-cover"
                         />
+                        {entry.stars >= 4 ? <span className="gacha-result-card__holo" aria-hidden /> : null}
+                      </span>
+                      <span className="gacha-result-card__meta">
                         <CardCornerBadges
                           card={entry.display.card}
                           variant={entry.display.variant}
                           compact
                         />
-                        {entry.stars >= 4 ? <span className="gacha-result-card__holo" aria-hidden /> : null}
-                      </span>
-                      <span className="gacha-result-card__meta">
                         <span className="gacha-result-card__name">{name}</span>
                         <span className="gacha-result-card__char">
                           {entry.display.card.character_name_cn || entry.display.card.character_name_jp}
