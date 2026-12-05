@@ -8,6 +8,7 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { useMusicPlayer } from "@/components/music/MusicPlayerProvider";
 import { GlobalSearchBar } from "@/components/search/GlobalSearchBar";
+import { DisplaySettingsPopover } from "@/components/layout/DisplaySettingsPopover";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -51,10 +52,10 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="global-site-header pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-2.5 pt-2 pl-[4.75rem] pr-[4.75rem] sm:px-6 sm:pt-3 sm:pl-32 sm:pr-32">
+    <header className="global-site-header pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-2 sm:px-6 sm:pt-3">
       <div
         className={cn(
-          "glass-dock global-header-dock console-dock pointer-events-auto w-full max-w-5xl",
+          "glass-dock global-header-dock console-dock pointer-events-auto w-full max-w-6xl",
           scrolled && "glass-dock-scrolled"
         )}
       >
@@ -144,6 +145,8 @@ export function SiteHeader() {
               );
             })}
           </nav>
+
+          <DisplaySettingsPopover />
         </div>
       </div>
     </header>

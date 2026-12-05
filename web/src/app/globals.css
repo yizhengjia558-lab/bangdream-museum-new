@@ -14739,3 +14739,172 @@ html[data-oshi-band] .music-player-mini {
   background: var(--brand-pink-cta);
   color: #ffffff;
 }
+
+/* ==========================================================================
+   APPLE-DESIGN BATCH 2: Unified Appearance & Language Popover
+   ========================================================================== */
+
+.display-settings-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.display-settings-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0.35rem 0.6rem;
+  border-radius: 12px;
+  border: 2px solid var(--cd-line);
+  border-bottom: 3px solid var(--cd-line-depth);
+  background: var(--cd-card);
+  color: var(--cd-ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.display-settings-trigger:hover,
+.display-settings-trigger.is-open {
+  border-color: var(--brand-pink);
+  background: var(--cd-key-hover-bg);
+}
+
+.display-settings-trigger:active {
+  transform: translateY(1px);
+}
+
+.display-settings-trigger:focus-visible {
+  outline: 2.5px solid var(--brand-pink);
+  outline-offset: 2px;
+}
+
+.display-settings-trigger__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(43, 34, 51, 0.22);
+  flex-shrink: 0;
+}
+
+.display-settings-trigger__icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.display-settings-popover {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  width: min(308px, calc(100vw - 1.5rem));
+  padding: 0.95rem;
+  border-radius: 20px;
+  background: var(--cd-card);
+  border: 2px solid var(--cd-line);
+  border-bottom: 4px solid var(--cd-line-depth);
+  box-shadow: 0 18px 40px rgba(43, 34, 51, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  z-index: 65;
+}
+
+.display-settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.display-settings-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--cd-ink-soft);
+}
+
+.display-settings-segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--cd-cream);
+  border: 1.5px solid var(--cd-line);
+}
+
+.display-settings-segmented--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.display-settings-seg-btn {
+  min-height: 36px;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--cd-ink-soft);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.display-settings-seg-btn:hover {
+  color: var(--cd-ink);
+}
+
+.display-settings-seg-btn.is-active {
+  background: var(--brand-pink-cta);
+  color: #ffffff;
+}
+
+.display-settings-oshi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.display-settings-oshi-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  padding: 0.35rem 0.55rem;
+  border-radius: 11px;
+  border: 1.5px solid var(--cd-line);
+  background: var(--cd-cream);
+  color: var(--cd-ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.display-settings-oshi-btn:hover {
+  border-color: var(--brand-pink);
+}
+
+.display-settings-oshi-btn.is-active {
+  border-color: var(--brand-pink-cta);
+  background: color-mix(in srgb, var(--brand-pink) 14%, var(--cd-card));
+}
+
+.display-settings-oshi-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.display-settings-oshi-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

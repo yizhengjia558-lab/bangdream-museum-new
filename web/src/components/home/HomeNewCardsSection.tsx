@@ -60,8 +60,7 @@ export function HomeNewCardsSection({ recent }: { recent: RecentCardsResult }) {
       <div className="relative page-container">
         <header className="home-new-cards__header">
           <div className="home-new-cards__heading">
-            <p className="hero-eyebrow">{t("newCards.eyebrow")}</p>
-            <h2 className="section-display mt-2">{title}</h2>
+            <h2 className="section-display">{title}</h2>
             <p className="hero-tagline mt-2 max-w-lg">{subtitle}</p>
           </div>
           <div className="home-new-cards__actions">

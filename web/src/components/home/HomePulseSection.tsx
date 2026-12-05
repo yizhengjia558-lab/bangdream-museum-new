@@ -79,7 +79,6 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
       <div className="relative page-container">
         <div className="home-pulse__server-bar">
           <div className="home-pulse__server-copy">
-            <p className="hero-eyebrow">{t("pulse.serverEyebrow")}</p>
             <h2 className="home-pulse__title">{t("pulse.serverSwitchTitle")}</h2>
             <p className="home-pulse__hint">{t("pulse.serverLagHint")}</p>
           </div>
@@ -108,7 +107,6 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
         <div className="home-pulse__events">
           <div className="home-pulse__head home-pulse__head--split">
             <div>
-              <p className="hero-eyebrow">{t("pulse.eventsEyebrow")}</p>
               <h2 className="home-pulse__title">{t("pulse.eventsTitle")}</h2>
             </div>
             <Link href={`/events/?server=${server}`} className="home-pulse__more">
@@ -149,7 +147,6 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
           {pulse.birthdays.length > 0 ? (
             <div className="home-pulse__birthdays">
               <div className="home-pulse__head">
-                <p className="hero-eyebrow">{t("pulse.birthdayEyebrow")}</p>
                 <h2 className="home-pulse__title">{t("pulse.birthdayTitle")}</h2>
               </div>
               <ul className="home-pulse__birthday-list">
@@ -181,7 +178,6 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
 
           <div className="home-pulse__servers">
             <div className="home-pulse__head">
-              <p className="hero-eyebrow">{t("pulse.serverEyebrow")}</p>
               <h2 className="home-pulse__title">{t("pulse.serverTitle")}</h2>
             </div>
 
