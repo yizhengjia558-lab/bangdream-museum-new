@@ -2,6 +2,8 @@ import type { CardData, CharacterData } from "./data-types";
 
 export type CardAttribute = "power" | "cool" | "pure" | "happy";
 export type CardKind = "normal" | "limited" | "birthday" | "collab" | "kirafes";
+export type CardSortKey = "default" | "newest" | "oldest" | "rarity-desc" | "rarity-asc";
+export type CardVariantFilter = "all" | "trained" | "untrained";
 
 export const CARD_ATTRIBUTES: CardAttribute[] = ["power", "cool", "pure", "happy"];
 export const CARD_KINDS: CardKind[] = ["normal", "limited", "kirafes", "birthday", "collab"];
@@ -114,4 +116,41 @@ export function attachCharacterContext(cards: CardData[], member: CharacterData)
 
 export function flattenBandCards(members: CharacterData[]): CardData[] {
   return members.flatMap((member) => attachCharacterContext(member.cards, member));
+}
+
+function cardDateScore(card: CardData): number {
+  if (card.release_date) {
+    const ms = Date.parse(card.release_date);
+    if (Number.isFinite(ms)) return ms;
+  }
+  if (card.release_year) {
+    return Date.UTC(card.release_year, 0, 1);
+  }
+  return 0;
+}
+
+function cardIdScore(card: CardData): number {
+  const n = Number(card.id);
+  return Number.isFinite(n) ? n : 0;
+}
+
+export function sortCards(cards: CardData[], sortKey: CardSortKey): CardData[] {
+  if (sortKey === "default") return cards;
+  const copy = [...cards];
+  copy.sort((a, b) => {
+    if (sortKey === "newest") {
+      return cardDateScore(b) - cardDateScore(a) || cardIdScore(b) - cardIdScore(a);
+    }
+    if (sortKey === "oldest") {
+      return cardDateScore(a) - cardDateScore(b) || cardIdScore(a) - cardIdScore(b);
+    }
+    if (sortKey === "rarity-desc") {
+      return (b.stars ?? 0) - (a.stars ?? 0) || cardDateScore(b) - cardDateScore(a);
+    }
+    if (sortKey === "rarity-asc") {
+      return (a.stars ?? 0) - (b.stars ?? 0) || cardDateScore(b) - cardDateScore(a);
+    }
+    return 0;
+  });
+  return copy;
 }

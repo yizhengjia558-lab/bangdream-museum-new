@@ -64,7 +64,15 @@ function CardDetailNavButton({
       disabled={disabled}
       aria-label={label}
     >
-      <span aria-hidden>{direction === "prev" ? "‹" : "›"}</span>
+      <svg viewBox="0 0 20 20" className="card-detail-nav-btn__icon" fill="none" aria-hidden>
+        <path
+          d={direction === "prev" ? "M12.5 4.5 7 10l5.5 5.5" : "M7.5 4.5 13 10l-5.5 5.5"}
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
     </button>
   );
 }
@@ -164,6 +172,26 @@ export function CardDetailModal({
         return;
       }
 
+      if ((e.key === "t" || e.key === "T") && availability.both && !showKirafesDynamic) {
+        e.preventDefault();
+        setCompareMode(false);
+        setVariant((prev) => (prev === "trained" ? "untrained" : "trained"));
+        setTrainingFlash((n) => n + 1);
+        return;
+      }
+
+      if ((e.key === "c" || e.key === "C") && availability.both && !showKirafesDynamic && !fullscreen) {
+        e.preventDefault();
+        setCompareMode((v) => !v);
+        return;
+      }
+
+      if ((e.key === "z" || e.key === "Z") && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        setFullscreen((v) => !v);
+        return;
+      }
+
       if (!canNavigate || !onSelectItem) return;
 
       if (e.key === "ArrowLeft" && navIndex > 0) {
@@ -179,7 +207,7 @@ export function CardDetailModal({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [item, fullscreen, onClose, canNavigate, navIndex, items, onSelectItem]);
+  }, [item, fullscreen, onClose, canNavigate, navIndex, items, onSelectItem, availability.both, showKirafesDynamic]);
 
   // Allow opening from costume gallery even when image paths are missing but Live2D exists.
   if (!item) return null;
@@ -221,7 +249,9 @@ export function CardDetailModal({
               onClick={(e) => e.stopPropagation()}
             >
               <button type="button" className="card-detail-close" onClick={onClose} aria-label={t("common.close")}>
-                ×
+                <svg viewBox="0 0 20 20" className="card-detail-close__icon" fill="none" aria-hidden>
+                  <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+                </svg>
               </button>
 
               <div className="card-detail-header">
@@ -447,22 +477,42 @@ export function CardDetailModal({
                           )}
                           onClick={() => setCompareMode((v) => !v)}
                         >
-                          ⇄ {compareMode
-                            ? locale === "en"
-                              ? "Exit Compare"
-                              : locale === "ja"
-                                ? "比較を終了"
-                                : "退出对比"
-                            : locale === "en"
-                              ? "Split Compare"
-                              : locale === "ja"
-                                ? "特訓前後比較"
-                                : "特训分屏对比"}
+                          <svg viewBox="0 0 18 18" className="card-detail-btn-icon" fill="none" aria-hidden>
+                            <path
+                              d="M9 2.5v13M5.5 6 2.5 9l3 3M12.5 6l3 3-3 3"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          <span>
+                            {compareMode
+                              ? locale === "en"
+                                ? "Exit Compare"
+                                : locale === "ja"
+                                  ? "比較を終了"
+                                  : "退出对比"
+                              : locale === "en"
+                                ? "Split Compare"
+                                : locale === "ja"
+                                  ? "特訓前後比較"
+                                  : "特训分屏对比"}
+                          </span>
                         </button>
                       ) : null}
 
                       <button type="button" className="card-detail-fullscreen-btn" onClick={() => setFullscreen(true)}>
-                        {t("card.fullscreenPreview")}
+                        <svg viewBox="0 0 18 18" className="card-detail-btn-icon" fill="none" aria-hidden>
+                          <path
+                            d="M3 6.5V3h3.5M15 6.5V3h-3.5M3 11.5V15h3.5M15 11.5V15h-3.5"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <span>{t("card.fullscreenPreview")}</span>
                       </button>
 
                       {activeSrc ? (
@@ -473,9 +523,48 @@ export function CardDetailModal({
                           rel="noopener noreferrer"
                           className="card-detail-fullscreen-btn card-detail-download-btn"
                         >
-                          ⬇ {locale === "en" ? "Download HD" : locale === "ja" ? "高画質保存" : "下载原图"}
+                          <svg viewBox="0 0 18 18" className="card-detail-btn-icon" fill="none" aria-hidden>
+                            <path
+                              d="M9 3v8.5M5.75 8.5 9 11.75 12.25 8.5M3.5 14.5h11"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          <span>{locale === "en" ? "Download HD" : locale === "ja" ? "高画質保存" : "下载原图"}</span>
                         </a>
                       ) : null}
+                    </div>
+
+                    <div className="card-detail-shortcuts" aria-hidden>
+                      {canNavigate ? (
+                        <span className="card-detail-shortcut">
+                          <kbd>←</kbd>
+                          <kbd>→</kbd>
+                          <span>{locale === "ja" ? "切替" : locale === "en" ? "Prev/Next" : "切卡"}</span>
+                        </span>
+                      ) : null}
+                      {availability.both && !showKirafesDynamic ? (
+                        <>
+                          <span className="card-detail-shortcut">
+                            <kbd>T</kbd>
+                            <span>{locale === "ja" ? "特訓切替" : locale === "en" ? "Training" : "特训切换"}</span>
+                          </span>
+                          <span className="card-detail-shortcut">
+                            <kbd>C</kbd>
+                            <span>{locale === "ja" ? "比較" : locale === "en" ? "Compare" : "分屏对比"}</span>
+                          </span>
+                        </>
+                      ) : null}
+                      <span className="card-detail-shortcut">
+                        <kbd>Z</kbd>
+                        <span>{locale === "ja" ? "全画面" : locale === "en" ? "Zoom" : "全屏"}</span>
+                      </span>
+                      <span className="card-detail-shortcut">
+                        <kbd>Esc</kbd>
+                        <span>{locale === "ja" ? "閉じる" : locale === "en" ? "Close" : "关闭"}</span>
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -520,7 +609,9 @@ export function CardDetailModal({
               onClick={() => setFullscreen(false)}
               aria-label={t("common.close")}
             >
-              ×
+              <svg viewBox="0 0 20 20" className="card-detail-close__icon" fill="none" aria-hidden>
+                <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+              </svg>
             </button>
 
             <motion.div

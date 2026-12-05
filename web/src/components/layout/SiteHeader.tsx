@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
@@ -14,6 +14,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
   const { t, locale } = useLocale();
   const { count: cardFavoriteCount } = useFavorites();
   const { favoriteIds } = useMusicPlayer();
@@ -47,15 +48,33 @@ export function SiteHeader() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (!mobileMenuRef.current?.contains(event.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <header className="global-site-header pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-2 sm:px-6 sm:pt-3">
       <div
         className={cn(
-          "glass-dock global-header-dock console-dock pointer-events-auto w-full max-w-6xl",
+          "glass-dock global-header-dock console-dock pointer-events-auto w-full max-w-7xl",
           scrolled && "glass-dock-scrolled"
         )}
       >
@@ -90,7 +109,7 @@ export function SiteHeader() {
 
           <GlobalSearchBar className="global-search--header" />
 
-          <div className="mobile-more-wrap">
+          <div ref={mobileMenuRef} className="mobile-more-wrap">
             <button
               type="button"
               className={cn("mobile-more-btn", (mobileMenuOpen || mobileExtraActive) && "is-active")}
@@ -100,7 +119,20 @@ export function SiteHeader() {
               onClick={() => setMobileMenuOpen((v) => !v)}
             >
               <span>{locale === "en" ? "More" : locale === "ja" ? "その他" : "更多"}</span>
-              <span aria-hidden>{mobileMenuOpen ? "▴" : "▾"}</span>
+              <svg
+                viewBox="0 0 16 16"
+                className={cn("mobile-more-chevron", mobileMenuOpen && "is-open")}
+                fill="none"
+                aria-hidden
+              >
+                <path
+                  d="M4 6.25 8 10.25 12 6.25"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </button>
             {mobileMenuOpen ? (
               <div className="mobile-more-sheet" role="menu">

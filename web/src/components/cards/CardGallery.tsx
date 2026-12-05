@@ -8,7 +8,14 @@ import { CardGalleryItem } from "@/components/cards/CardGalleryItem";
 import { CardDetailModal } from "@/components/cards/CardDetailModal";
 import { useGlobalSearch } from "@/components/search/GlobalSearchProvider";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { EMPTY_CARD_FILTERS, filterCards, type CardFilterState } from "@/lib/card-filters";
+import {
+  EMPTY_CARD_FILTERS,
+  filterCards,
+  sortCards,
+  type CardFilterState,
+  type CardSortKey,
+  type CardVariantFilter,
+} from "@/lib/card-filters";
 import { buildMemberMap, filterCardsBySearch } from "@/lib/card-search";
 import { expandCardDisplays, type CardDisplayItem } from "@/lib/cards";
 import type { CardData, CharacterSummary } from "@/lib/data-types";
@@ -32,9 +39,11 @@ export function CardGallery({
   members = [],
   showFilters = true,
 }: CardGalleryProps) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const { query, hasQuery } = useGlobalSearch();
   const [filters, setFilters] = useState<CardFilterState>(EMPTY_CARD_FILTERS);
+  const [sortKey, setSortKey] = useState<CardSortKey>("default");
+  const [variantFilter, setVariantFilter] = useState<CardVariantFilter>("all");
   const [internalVisible, setInternalVisible] = useState(16);
   const [lightbox, setLightbox] = useState<CardDisplayItem | null>(null);
 
@@ -45,15 +54,28 @@ export function CardGallery({
 
   const filteredCards = useMemo(() => {
     const facetFiltered = filterCards(cards, filters);
-    return filterCardsBySearch(facetFiltered, query, memberMap);
-  }, [cards, filters, query, memberMap]);
-  const displays = useMemo(() => expandCardDisplays(filteredCards), [filteredCards]);
+    const searched = filterCardsBySearch(facetFiltered, query, memberMap);
+    return sortCards(searched, sortKey);
+  }, [cards, filters, query, memberMap, sortKey]);
+
+  const displays = useMemo(() => {
+    const expanded = expandCardDisplays(filteredCards);
+    if (variantFilter === "all") return expanded;
+    return expanded.filter((item) => item.variant === variantFilter);
+  }, [filteredCards, variantFilter]);
 
   useEffect(() => {
     setVisible(16);
-  }, [filters, query, setVisible]);
+  }, [filters, query, sortKey, variantFilter, setVisible]);
 
   const shown = displays.slice(0, visible);
+  const remaining = Math.max(0, displays.length - visible);
+  const loadMoreLabel =
+    locale === "ja"
+      ? `${t("card.loadMore")}（残り ${remaining} 枚）`
+      : locale === "en"
+        ? `${t("card.loadMore")} (${remaining} left)`
+        : `${t("card.loadMore")}（剩余 ${remaining} 张）`;
 
   return (
     <>
@@ -66,6 +88,10 @@ export function CardGallery({
           themeColor={themeColor}
           resultCount={filteredCards.length}
           totalCount={cards.length}
+          sortKey={sortKey}
+          onSortChange={setSortKey}
+          variantFilter={variantFilter}
+          onVariantFilterChange={setVariantFilter}
         />
       )}
 
@@ -93,7 +119,7 @@ export function CardGallery({
       {visible < displays.length && (
         <div className="mt-12 flex justify-center">
           <GlassButton variant="ghost" onClick={() => setVisible(visible + 16)}>
-            {t("card.loadMore")}
+            {loadMoreLabel}
           </GlassButton>
         </div>
       )}

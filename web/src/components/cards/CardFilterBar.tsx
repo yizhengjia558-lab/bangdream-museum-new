@@ -18,6 +18,8 @@ import {
   type CardAttribute,
   type CardFilterState,
   type CardKind,
+  type CardSortKey,
+  type CardVariantFilter,
 } from "@/lib/card-filters";
 import { ATTR_COLORS } from "@/lib/card-attrs";
 import type { CardData, CharacterSummary } from "@/lib/data-types";
@@ -52,9 +54,8 @@ function FilterChip({
           "--chip-accent": accent,
           ...(active
             ? {
-                borderColor: `${accent}88`,
-                background: `${accent}22`,
-                boxShadow: `0 0 20px ${accent}25`,
+                borderColor: `${accent}80`,
+                background: `${accent}1a`,
               }
             : undefined),
         } as CSSProperties
@@ -87,6 +88,10 @@ export function CardFilterBar({
   themeColor = "#e9435e",
   resultCount,
   totalCount,
+  sortKey = "default",
+  onSortChange,
+  variantFilter = "all",
+  onVariantFilterChange,
 }: {
   cards: CardData[];
   filters: CardFilterState;
@@ -95,6 +100,10 @@ export function CardFilterBar({
   themeColor?: string;
   resultCount: number;
   totalCount: number;
+  sortKey?: CardSortKey;
+  onSortChange?: (sort: CardSortKey) => void;
+  variantFilter?: CardVariantFilter;
+  onVariantFilterChange?: (variant: CardVariantFilter) => void;
 }) {
   const { t, locale } = useLocale();
   const [expanded, setExpanded] = useState(false);
@@ -131,8 +140,89 @@ export function CardFilterBar({
     filters.kinds.length +
     filters.years.length;
 
+  const variantLabels: Record<CardVariantFilter, string> =
+    locale === "ja"
+      ? { all: "すべて", trained: "特訓後", untrained: "特訓前" }
+      : locale === "en"
+        ? { all: "All", trained: "Trained", untrained: "Untrained" }
+        : { all: "全部状态", trained: "仅特训后", untrained: "仅特训前" };
+
+  const sortLabels: Record<CardSortKey, string> =
+    locale === "ja"
+      ? {
+          default: "デフォルト順",
+          newest: "新しい順",
+          oldest: "古い順",
+          "rarity-desc": "レア度 高い順",
+          "rarity-asc": "レア度 低い順",
+        }
+      : locale === "en"
+        ? {
+            default: "Default order",
+            newest: "Newest first",
+            oldest: "Oldest first",
+            "rarity-desc": "Rarity: High → Low",
+            "rarity-asc": "Rarity: Low → High",
+          }
+        : {
+            default: "默认排序",
+            newest: "最新实装",
+            oldest: "最早实装",
+            "rarity-desc": "稀有度 高→低",
+            "rarity-asc": "稀有度 低→高",
+          };
+
+  const activeTags = useMemo(() => {
+    const tags: Array<{ key: string; label: string; onRemove: () => void }> = [];
+    for (const b of filters.bands) {
+      const theme = bandTheme(b);
+      tags.push({
+        key: `band-${b}`,
+        label: theme ? getBandName(theme, locale) : b,
+        onRemove: () => onChange({ ...filters, bands: filters.bands.filter((v) => v !== b) }),
+      });
+    }
+    for (const mId of filters.members) {
+      const member = membersInCards.find((m) => m.id === mId);
+      tags.push({
+        key: `member-${mId}`,
+        label: member ? getCharacterName(member, locale) : `#${mId}`,
+        onRemove: () => onChange({ ...filters, members: filters.members.filter((v) => v !== mId) }),
+      });
+    }
+    for (const s of filters.stars) {
+      tags.push({
+        key: `star-${s}`,
+        label: `${s}★`,
+        onRemove: () => onChange({ ...filters, stars: filters.stars.filter((v) => v !== s) }),
+      });
+    }
+    for (const a of filters.attributes) {
+      tags.push({
+        key: `attr-${a}`,
+        label: t(`filter.attr.${a}`),
+        onRemove: () => onChange({ ...filters, attributes: filters.attributes.filter((v) => v !== a) }),
+      });
+    }
+    for (const k of filters.kinds) {
+      tags.push({
+        key: `kind-${k}`,
+        label: t(`filter.kind.${k}`),
+        onRemove: () => onChange({ ...filters, kinds: filters.kinds.filter((v) => v !== k) }),
+      });
+    }
+    for (const y of filters.years) {
+      tags.push({
+        key: `year-${y}`,
+        label: String(y),
+        onRemove: () => onChange({ ...filters, years: filters.years.filter((v) => v !== y) }),
+      });
+    }
+    return tags;
+  }, [filters, locale, membersInCards, onChange, t]);
+
   return (
-    <GlassPanel className="card-filter-bar mb-10" glow={`radial-gradient(circle, ${themeColor}25, transparent)`}>
+    <GlassPanel className="card-filter-bar mb-10">
       <div className="card-filter-bar-head">
         <div>
           <p className="card-filter-bar-eyebrow">{t("filter.title")}</p>
@@ -143,6 +233,45 @@ export function CardFilterBar({
           </p>
         </div>
         <div className="card-filter-bar-actions">
+          {onVariantFilterChange ? (
+            <div
+              className="card-filter-segmented"
+              role="group"
+              aria-label={locale === "ja" ? "特訓状態" : locale === "en" ? "Training state" : "特训状态"}
+            >
+              {(["all", "trained", "untrained"] as CardVariantFilter[]).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  className={cn("card-filter-segmented__btn", variantFilter === mode && "is-active")}
+                  aria-pressed={variantFilter === mode}
+                  onClick={() => onVariantFilterChange(mode)}
+                >
+                  {variantLabels[mode]}
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          {onSortChange ? (
+            <label className="card-filter-sort-wrap">
+              <span className="sr-only">
+                {locale === "ja" ? "並び替え" : locale === "en" ? "Sort cards" : "排序方式"}
+              </span>
+              <select
+                className="card-filter-sort-select"
+                value={sortKey}
+                onChange={(e) => onSortChange(e.target.value as CardSortKey)}
+              >
+                {(Object.keys(sortLabels) as CardSortKey[]).map((key) => (
+                  <option key={key} value={key}>
+                    {sortLabels[key]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+
           <button
             type="button"
             className="card-filter-toggle"
@@ -152,13 +281,40 @@ export function CardFilterBar({
             {expanded ? t("filter.collapse") : t("filter.expand")}
             {activeCount > 0 ? <span className="card-filter-toggle__count">{activeCount}</span> : null}
           </button>
-          {!isEmptyFilters(filters) && (
-            <GlassButton variant="ghost" className="card-filter-clear" onClick={() => onChange(EMPTY_CARD_FILTERS)}>
+          {(!isEmptyFilters(filters) || variantFilter !== "all" || sortKey !== "default") && (
+            <GlassButton
+              variant="ghost"
+              className="card-filter-clear"
+              onClick={() => {
+                onChange(EMPTY_CARD_FILTERS);
+                onVariantFilterChange?.("all");
+                onSortChange?.("default");
+              }}
+            >
               {t("filter.clearAll")}
             </GlassButton>
           )}
         </div>
       </div>
+
+      {activeTags.length > 0 ? (
+        <div className="card-filter-active-strip" aria-label={t("filter.title")}>
+          {activeTags.map((tag) => (
+            <button
+              key={tag.key}
+              type="button"
+              className="card-filter-active-tag"
+              onClick={tag.onRemove}
+              aria-label={`${t("search.clear")} ${tag.label}`}
+            >
+              <span>{tag.label}</span>
+              <svg viewBox="0 0 16 16" className="card-filter-active-tag__x" fill="none" aria-hidden>
+                <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       <div className={cn("card-filter-groups", expanded && "card-filter-groups--expanded")}>
         {showBand && (

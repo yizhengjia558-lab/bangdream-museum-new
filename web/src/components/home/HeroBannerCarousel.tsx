@@ -21,6 +21,7 @@ export function HeroBannerCarousel({
 }) {
   const { t, locale } = useLocale();
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [randomCovers, setRandomCovers] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -36,12 +37,12 @@ export function HeroBannerCarousel({
   }, [slides]);
 
   useEffect(() => {
-    if (slides.length <= 1) return;
+    if (slides.length <= 1 || paused) return;
     const timer = window.setInterval(() => {
       setIndex((i) => (i + 1) % slides.length);
     }, INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [slides.length]);
+  }, [slides.length, paused]);
 
   if (!slides.length) return null;
 
@@ -50,9 +51,22 @@ export function HeroBannerCarousel({
 
   return (
     <section
-      className="stage-hero"
+      className={`stage-hero${paused ? " stage-hero--paused" : ""}`}
       aria-label={t("hero.featuredCards")}
-      style={{ "--band-color": slide.band.colors.primary } as CSSProperties}
+      style={
+        {
+          "--band-color": slide.band.colors.primary,
+          "--hero-interval": `${INTERVAL_MS}ms`,
+        } as CSSProperties
+      }
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setPaused(false);
+        }
+      }}
     >
       <div key={slide.band.slug} className="stage-hero__slide">
         <div className="stage-hero__art-layer">
@@ -89,9 +103,6 @@ export function HeroBannerCarousel({
               <Link href={slide.href} className="stage-hero__cta stage-hero__cta--primary">
                 <span>{t("bands.enterBand")}</span>
               </Link>
-              <Link href="/gacha/" className="stage-hero__cta stage-hero__cta--hardware">
-                <span>{t("nav.gacha")}</span>
-              </Link>
               <Link href="/bands/" className="stage-hero__cta stage-hero__cta--hardware">
                 <span>{t("hero.explore")}</span>
               </Link>
@@ -100,7 +111,20 @@ export function HeroBannerCarousel({
         </div>
       </div>
 
-      <div className="stage-hero__deck" role="tablist" aria-label={t("hero.featuredCards")}>
+      <div
+        className="stage-hero__deck"
+        role="tablist"
+        aria-label={t("hero.featuredCards")}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            setIndex((i) => (i + 1) % slides.length);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            setIndex((i) => (i - 1 + slides.length) % slides.length);
+          }
+        }}
+      >
         <div className="stage-hero__deck-inner">
           {slides.map((s, i) => {
             const active = i === index;
@@ -116,6 +140,7 @@ export function HeroBannerCarousel({
               >
                 <span className="stage-hero__channel-dot" aria-hidden />
                 <span className="stage-hero__channel-name">{getBandName(s.band, locale)}</span>
+                {active ? <span key={index} className="stage-hero__channel-progress" aria-hidden /> : null}
               </button>
             );
           })}

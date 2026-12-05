@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { CardCornerBadges } from "@/components/cards/CardCornerBadges";
@@ -18,8 +18,9 @@ function localizeName(name: { zh: string; ja: string; en: string }, locale: Loca
   return name.en;
 }
 
-function formatCountdown(endAt: string, locale: Locale) {
-  const ms = Date.parse(endAt) - Date.now();
+function formatCountdown(endAt: string, locale: Locale, nowMs: number | null) {
+  if (nowMs === null) return "\u00A0";
+  const ms = Date.parse(endAt) - nowMs;
   if (!Number.isFinite(ms) || ms <= 0) {
     return locale === "ja" ? "終了" : locale === "en" ? "Ended" : "已结束";
   }
@@ -28,6 +29,13 @@ function formatCountdown(endAt: string, locale: Locale) {
   if (locale === "ja") return `残り ${days}日 ${hours}時間`;
   if (locale === "en") return `${days}d ${hours}h left`;
   return `剩余 ${days} 天 ${hours} 小时`;
+}
+
+function isTodayBirthday(md: string, nowMs: number | null) {
+  if (nowMs === null) return false;
+  const [mm, dd] = md.split("-").map(Number);
+  const d = new Date(nowMs);
+  return d.getMonth() + 1 === mm && d.getDate() === dd;
 }
 
 function formatBirthday(md: string, locale: Locale) {
@@ -50,6 +58,17 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
   const { t, locale } = useLocale();
   const [server, setServer] = useState<"cn" | "jp">("cn");
   const [lightbox, setLightbox] = useState<CardDisplayItem | null>(null);
+  const [nowMs, setNowMs] = useState<number | null>(null);
+
+  useEffect(() => {
+    const tick = () => setNowMs(Date.now());
+    const raf = window.requestAnimationFrame(tick);
+    const id = window.setInterval(tick, 60_000);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearInterval(id);
+    };
+  }, []);
 
   const events = pulse.eventsByServer[server] || [];
 
@@ -135,7 +154,7 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
                   </span>
                   <span className="home-pulse__event-meta">
                     <span className="home-pulse__event-name">{localizeName(event.name, locale)}</span>
-                    <span className="home-pulse__event-count">{formatCountdown(event.endAt, locale)}</span>
+                    <span className="home-pulse__event-count">{formatCountdown(event.endAt, locale, nowMs)}</span>
                   </span>
                 </Link>
               ))}
@@ -150,28 +169,39 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
                 <h2 className="home-pulse__title">{t("pulse.birthdayTitle")}</h2>
               </div>
               <ul className="home-pulse__birthday-list">
-                {pulse.birthdays.map((entry) => (
-                  <li key={entry.id}>
-                    <Link href={`/characters/${entry.member.slug}/`} className="home-pulse__birthday">
-                      <span className="home-pulse__birthday-avatar">
-                        <AssetImage
-                          src={entry.member.portrait || entry.member.standing}
-                          alt=""
-                          variant="thumb"
-                          className="home-pulse__birthday-img"
-                        />
-                      </span>
-                      <span className="home-pulse__birthday-copy">
-                        <span className="home-pulse__birthday-name">
-                          {getCharacterName(entry.member, locale)}
+                {pulse.birthdays.map((entry) => {
+                  const isToday = isTodayBirthday(entry.birthday, nowMs);
+                  return (
+                    <li key={entry.id}>
+                      <Link
+                        href={`/characters/${entry.member.slug}/`}
+                        className={cn("home-pulse__birthday", isToday && "home-pulse__birthday--today")}
+                      >
+                        <span className="home-pulse__birthday-avatar">
+                          <AssetImage
+                            src={entry.member.portrait || entry.member.standing}
+                            alt=""
+                            variant="thumb"
+                            className="home-pulse__birthday-img"
+                          />
                         </span>
-                        <span className="home-pulse__birthday-date">
-                          {formatBirthday(entry.birthday, locale)}
+                        <span className="home-pulse__birthday-copy">
+                          <span className="home-pulse__birthday-name">
+                            {getCharacterName(entry.member, locale)}
+                            {isToday ? (
+                              <span className="home-pulse__birthday-today-badge">
+                                {locale === "ja" ? "今日" : locale === "en" ? "Today" : "今日生日"}
+                              </span>
+                            ) : null}
+                          </span>
+                          <span className="home-pulse__birthday-date">
+                            {formatBirthday(entry.birthday, locale)}
+                          </span>
                         </span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ) : null}

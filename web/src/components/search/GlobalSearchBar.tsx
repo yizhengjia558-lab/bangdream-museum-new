@@ -2,8 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { useGlobalSearch } from "@/components/search/GlobalSearchProvider";
 import { AssetImage } from "@/components/ui/AssetImage";
@@ -61,10 +60,12 @@ export function GlobalSearchBar({ className }: { className?: string }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const pathname = usePathname();
+  const router = useRouter();
   const { t, locale } = useLocale();
   const { query, setQuery, clearQuery, hasQuery } = useGlobalSearch();
   const [focused, setFocused] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
 
   const onCardPage = isCardListPath(pathname);
   const navHits = useMemo(
@@ -79,20 +80,45 @@ export function GlobalSearchBar({ className }: { className?: string }) {
         setOpen(false);
       }
     };
+    const onGlobalKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const isTyping =
+        target &&
+        (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+
+      if ((event.key === "k" || event.key === "K") && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        inputRef.current?.focus();
+        inputRef.current?.select();
+        return;
+      }
+
+      if (event.key === "/" && !isTyping && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        event.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
     document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onGlobalKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onGlobalKeyDown);
+    };
   }, []);
+
+  const safeActiveIndex =
+    showDropdown && navHits.length > 0 && activeIndex >= 0 && activeIndex < navHits.length
+      ? activeIndex
+      : -1;
 
   const typeLabel = (type: "band" | "character" | "page") =>
     type === "band" ? t("search.typeBand") : type === "character" ? t("search.typeMember") : t("search.typePage");
 
   return (
     <div ref={rootRef} className={cn("global-search", className)}>
-      <motion.label
+      <label
         htmlFor={inputId}
         className={cn("global-search-field", focused && "global-search-field--focused", hasQuery && "global-search-field--filled")}
-        animate={focused ? { scale: 1.01 } : { scale: 1 }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       >
         <SearchIcon />
         <input
@@ -102,6 +128,7 @@ export function GlobalSearchBar({ className }: { className?: string }) {
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
+            setActiveIndex(0);
             setOpen(true);
           }}
           onFocus={() => {
@@ -109,13 +136,43 @@ export function GlobalSearchBar({ className }: { className?: string }) {
             if (hasQuery) setOpen(true);
           }}
           onBlur={() => setFocused(false)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              setOpen(false);
+              setActiveIndex(-1);
+              inputRef.current?.blur();
+              return;
+            }
+            if (!showDropdown || navHits.length === 0) return;
+            if (event.key === "ArrowDown") {
+              event.preventDefault();
+              setActiveIndex((prev) => (prev + 1) % navHits.length);
+            } else if (event.key === "ArrowUp") {
+              event.preventDefault();
+              setActiveIndex((prev) => (prev <= 0 ? navHits.length - 1 : prev - 1));
+            } else if (event.key === "Enter" && safeActiveIndex >= 0) {
+              event.preventDefault();
+              const chosen = navHits[safeActiveIndex];
+              if (chosen) {
+                setOpen(false);
+                setActiveIndex(-1);
+                router.push(chosen.href);
+              }
+            }
+          }}
           placeholder={t("search.placeholder")}
           className="global-search-input"
           autoComplete="off"
           role="combobox"
           aria-expanded={showDropdown}
           aria-controls={`${inputId}-results`}
+          aria-activedescendant={safeActiveIndex >= 0 ? `${inputId}-opt-${safeActiveIndex}` : undefined}
         />
+        {!hasQuery && !focused && (
+          <kbd className="global-search-kbd" aria-hidden>
+            /
+          </kbd>
+        )}
         {hasQuery && (
           <button
             type="button"
@@ -124,13 +181,14 @@ export function GlobalSearchBar({ className }: { className?: string }) {
             onClick={() => {
               clearQuery();
               setOpen(false);
+              setActiveIndex(-1);
               inputRef.current?.focus();
             }}
           >
             <ClearIcon />
           </button>
         )}
-      </motion.label>
+      </label>
 
       {showDropdown && (
         <ul id={`${inputId}-results`} className="global-search-results" role="listbox">
@@ -140,13 +198,20 @@ export function GlobalSearchBar({ className }: { className?: string }) {
               <span className="cute-empty__title">{t("search.noResults")}</span>
             </li>
           ) : (
-            navHits.map((hit) => (
-              <li key={`${hit.type}-${hit.href}`} role="option" aria-selected={false}>
+            navHits.map((hit, idx) => (
+              <li
+                key={`${hit.type}-${hit.href}`}
+                id={`${inputId}-opt-${idx}`}
+                role="option"
+                aria-selected={idx === safeActiveIndex}
+              >
                 <Link
                   href={hit.href}
-                  className="global-search-result"
+                  className={cn("global-search-result", idx === safeActiveIndex && "global-search-result--active")}
+                  onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => {
                     setOpen(false);
+                    setActiveIndex(-1);
                   }}
                 >
                   <SearchHitThumb hit={hit} />
