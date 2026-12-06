@@ -1246,11 +1246,30 @@ export function FormationPageView() {
                   >
                     <span className="gbp-form-stage__pedestal-surface">
                       <span className="gbp-form-stage__pedestal-pattern" />
-                      {bandTheme ? <span className="gbp-form-stage__pedestal-emblem" /> : null}
+                      {bandTheme ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={assetUrl(`/icons/bands/${bandTheme.slug}.svg`)}
+                          alt=""
+                          className="gbp-form-stage__pedestal-watermark"
+                          draggable={false}
+                        />
+                      ) : null}
                       <span className="gbp-form-stage__pedestal-sheen" />
                     </span>
                     <span className="gbp-form-stage__pedestal-ring" />
                     {isLeader ? <span className="gbp-form-stage__pedestal-crown-ring" /> : null}
+                    {bandTheme ? (
+                      <span className="gbp-form-stage__pedestal-badge">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={assetUrl(`/icons/bands/${bandTheme.slug}.svg`)}
+                          alt=""
+                          className="gbp-form-stage__pedestal-badge-img"
+                          draggable={false}
+                        />
+                      </span>
+                    ) : null}
                   </div>
                 </div>
               );
