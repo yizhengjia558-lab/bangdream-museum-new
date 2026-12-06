@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BandBackButton } from "@/components/bands/BandBackButton";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { fetchCardsCatalog, fetchSongsCatalog, getCharacterSummaries } from "@/lib/data";
@@ -10,12 +10,14 @@ import { cardImageUrl } from "@/lib/card-image";
 import { getCharacterSdCandidates } from "@/lib/bestdori-assets";
 import { extractStageChibiPose } from "@/lib/sd-sheet";
 import { getSongTitle } from "@/lib/songs";
-import { BAND_THEMES } from "@/lib/themes";
+import { BAND_THEMES, getBandByFolder } from "@/lib/themes";
 import type { CardData, SongData } from "@/lib/data-types";
-import { cn } from "@/lib/utils";
+import { assetUrl, cn } from "@/lib/utils";
 
 const STORAGE_KEY = "bd-formations-v1";
-const DECK_COUNT = 5;
+const DECK_COUNT = 40;
+const DECKS_PER_PAGE = 5;
+const DECK_PAGE_COUNT = Math.ceil(DECK_COUNT / DECKS_PER_PAGE);
 
 type RecommendPriority = "total" | "bonus" | "perf" | "tech" | "vis";
 type RecommendMinStar = "all" | "5" | "4" | "3";
@@ -424,10 +426,11 @@ export function FormationPageView() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<StoredFormations>;
-        if (Array.isArray(parsed.decks) && parsed.decks.length === DECK_COUNT) {
+        if (Array.isArray(parsed.decks) && parsed.decks.length > 0) {
           const fallbackDecks = makeDefaultDecks();
-          nextDecks = parsed.decks.map((d, idx) => {
-            const fb = fallbackDecks[idx];
+          nextDecks = fallbackDecks.map((fb, idx) => {
+            const d = parsed.decks?.[idx];
+            if (!d) return fb;
             const rawIds = Array.isArray(d?.cardIds) ? d.cardIds : fb.cardIds;
             const cardIds = Array.from({ length: 5 }, (_, slot) =>
               typeof rawIds[slot] === "string" && rawIds[slot] ? rawIds[slot] : null
@@ -934,34 +937,80 @@ export function FormationPageView() {
             </div>
 
             <div className="gbp-form-deck-bar" role="tablist" aria-label="Band decks">
-              <button
-                type="button"
-                className="gbp-form-deck-arrow"
-                aria-label="Previous deck"
-                onClick={() => setActiveDeckIdx((i) => (i + DECK_COUNT - 1) % DECK_COUNT)}
-              >
-                «
-              </button>
-              {decks.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeDeckIdx === i}
-                  className={cn("gbp-form-deck-pill", activeDeckIdx === i && "is-active")}
-                  onClick={() => setActiveDeckIdx(i)}
-                >
-                  {locale === "en" ? `Band ${i + 1}` : locale === "ja" ? `バンド${i + 1}` : `乐队 ${i + 1}`}
-                </button>
-              ))}
-              <button
-                type="button"
-                className="gbp-form-deck-arrow"
-                aria-label="Next deck"
-                onClick={() => setActiveDeckIdx((i) => (i + 1) % DECK_COUNT)}
-              >
-                »
-              </button>
+              {(() => {
+                const deckPage = Math.floor(activeDeckIdx / DECKS_PER_PAGE);
+                const pageStart = deckPage * DECKS_PER_PAGE;
+                const pageIndices = Array.from(
+                  { length: Math.min(DECKS_PER_PAGE, DECK_COUNT - pageStart) },
+                  (_, offset) => pageStart + offset
+                );
+                const jumpToPage = (nextPage: number) => {
+                  const wrapped = (nextPage + DECK_PAGE_COUNT) % DECK_PAGE_COUNT;
+                  const offsetInPage = activeDeckIdx % DECKS_PER_PAGE;
+                  setActiveDeckIdx(Math.min(DECK_COUNT - 1, wrapped * DECKS_PER_PAGE + offsetInPage));
+                };
+                return (
+                  <>
+                    <button
+                      type="button"
+                      className="gbp-form-deck-arrow"
+                      aria-label="Previous deck page"
+                      title="上一组乐队"
+                      onClick={() => jumpToPage(deckPage - 1)}
+                    >
+                      «
+                    </button>
+                    {pageIndices.map((i) => {
+                      const hasCards = decks[i]?.cardIds.some(Boolean);
+                      const isMain = mainDeckIdx === i;
+                      return (
+                        <button
+                          key={i}
+                          type="button"
+                          role="tab"
+                          aria-selected={activeDeckIdx === i}
+                          className={cn(
+                            "gbp-form-deck-pill",
+                            activeDeckIdx === i && "is-active",
+                            hasCards && "has-cards"
+                          )}
+                          onClick={() => setActiveDeckIdx(i)}
+                        >
+                          {isMain ? <span className="gbp-form-deck-pill__star" aria-hidden>★</span> : null}
+                          <span>
+                            {locale === "en" ? `Band ${i + 1}` : locale === "ja" ? `バンド${i + 1}` : `乐队 ${i + 1}`}
+                          </span>
+                        </button>
+                      );
+                    })}
+                    <button
+                      type="button"
+                      className="gbp-form-deck-arrow"
+                      aria-label="Next deck page"
+                      title="下一组乐队"
+                      onClick={() => jumpToPage(deckPage + 1)}
+                    >
+                      »
+                    </button>
+                    <select
+                      aria-label="Jump to deck group"
+                      className="gbp-form-deck-page-select"
+                      value={deckPage}
+                      onChange={(e) => jumpToPage(Number(e.target.value))}
+                    >
+                      {Array.from({ length: DECK_PAGE_COUNT }, (_, p) => {
+                        const from = p * DECKS_PER_PAGE + 1;
+                        const to = Math.min(DECK_COUNT, (p + 1) * DECKS_PER_PAGE);
+                        return (
+                          <option key={p} value={p}>
+                            {from}–{to}
+                          </option>
+                        );
+                      })}
+                    </select>
+                  </>
+                );
+              })()}
             </div>
           </div>
 
@@ -1146,26 +1195,66 @@ export function FormationPageView() {
             {toast ? <p className="formation-toast">{toast}</p> : null}
           </div>
 
-          {/* Frameless Live Stage Floor: 5 Standing SD Chibis on 3D Pink-White Discs */}
+          {/* Band-Themed Acrylic Stand + Live Stage Spotlight Pedestals */}
           <div className="gbp-form-stage" aria-label="Standing band members">
-            {slotCards.map((card, i) => (
-              <div key={i} className="gbp-form-stage__spot">
-                <div className="gbp-form-stage__chibi">
-                  {card?.character_id ? (
-                    <StageChibiStand
-                      characterId={card.character_id}
-                      sdResourceName={card.sd_resource_name}
-                      alt={card.character_name_cn || card.character_name_jp || ""}
-                    />
-                  ) : (
-                    <span className="gbp-form-stage__empty" aria-hidden>
-                      ★
-                    </span>
+            {slotCards.map((card, i) => {
+              const isLeader = i === 2;
+              const bandTheme = card?.band_folder ? getBandByFolder(card.band_folder) : undefined;
+              const bandSlug = bandTheme?.slug ?? "empty";
+              const pedestalStyle = {
+                "--pedestal-primary": bandTheme?.colors.primary ?? "var(--brand-pink)",
+                "--pedestal-secondary": bandTheme?.colors.secondary ?? "var(--brand-pink-light)",
+                "--pedestal-accent": bandTheme?.colors.accent ?? "var(--brand-peach)",
+                "--pedestal-glow": bandTheme?.colors.glow ?? "rgba(255, 90, 122, 0.35)",
+                ...(bandTheme
+                  ? { "--pedestal-emblem": `url("${assetUrl(`/icons/bands/${bandTheme.slug}.svg`)}")` }
+                  : {}),
+              } as CSSProperties;
+
+              return (
+                <div
+                  key={i}
+                  className={cn(
+                    "gbp-form-stage__spot",
+                    isLeader && "gbp-form-stage__spot--leader",
+                    bandTheme && "has-band"
                   )}
+                  data-band={bandSlug}
+                  style={pedestalStyle}
+                >
+                  <span className="gbp-form-stage__beam" aria-hidden />
+                  <div className="gbp-form-stage__chibi">
+                    {card?.character_id ? (
+                      <StageChibiStand
+                        characterId={card.character_id}
+                        sdResourceName={card.sd_resource_name}
+                        alt={card.character_name_cn || card.character_name_jp || ""}
+                      />
+                    ) : (
+                      <span className="gbp-form-stage__empty" aria-hidden>
+                        ★
+                      </span>
+                    )}
+                  </div>
+                  <div
+                    className={cn(
+                      "gbp-form-stage__pedestal",
+                      isLeader && "gbp-form-stage__pedestal--leader"
+                    )}
+                    data-band={bandSlug}
+                    aria-hidden
+                  >
+                    <span className="gbp-form-stage__pedestal-surface">
+                      <span className="gbp-form-stage__pedestal-pattern" />
+                      {bandTheme ? <span className="gbp-form-stage__pedestal-emblem" /> : null}
+                      <span className="gbp-form-stage__pedestal-sheen" />
+                    </span>
+                    <span className="gbp-form-stage__pedestal-ring" />
+                    {isLeader ? <span className="gbp-form-stage__pedestal-crown-ring" /> : null}
+                  </div>
                 </div>
-                <div className="gbp-form-stage__pedestal" aria-hidden />
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

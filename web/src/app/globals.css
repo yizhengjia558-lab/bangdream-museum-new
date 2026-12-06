@@ -17479,6 +17479,319 @@ textarea:focus-visible {
   filter: brightness(1.06);
 }
 
+/* ==========================================================================
+   BAND-THEMED ACRYLIC STAND + LIVE STAGE SPOTLIGHT PEDESTALS (A + B)
+   ========================================================================== */
+
+.gbp-form-stage__spot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  isolation: isolate;
+}
+
+/* Soft upward stage spotlight beam */
+.gbp-form-stage__beam {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(146px, 94%);
+  height: 158px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+  background: radial-gradient(
+    ellipse 62% 78% at 50% 100%,
+    color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 42%, transparent) 0%,
+    color-mix(in srgb, var(--pedestal-secondary, var(--brand-pink-light)) 16%, transparent) 48%,
+    transparent 78%
+  );
+  clip-path: polygon(16% 0%, 84% 0%, 100% 100%, 0% 100%);
+  transition: opacity 0.25s ease;
+}
+
+[data-theme="dark"] .gbp-form-stage__beam {
+  opacity: 0.56;
+}
+
+.gbp-form-stage__spot--leader .gbp-form-stage__beam {
+  opacity: 0.65;
+  height: 172px;
+}
+
+.gbp-form-stage__spot:hover .gbp-form-stage__beam {
+  opacity: 0.78;
+}
+
+/* Sleek translucent acrylic stand disc */
+.gbp-form-stage__pedestal {
+  position: relative;
+  z-index: 1;
+  width: min(146px, 94%);
+  height: 32px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 16%, rgba(255, 255, 255, 0.72)) 0%,
+    color-mix(in srgb, var(--pedestal-secondary, var(--brand-pink-light)) 22%, rgba(255, 255, 255, 0.48)) 100%
+  ) !important;
+  border: 1.5px solid color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 62%, rgba(255, 255, 255, 0.85));
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -3px 8px color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 26%, transparent),
+    0 3px 0 color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 44%, rgba(255, 255, 255, 0.45)),
+    0 10px 22px color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 28%, rgba(28, 12, 34, 0.24)) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="dark"] .gbp-form-stage__pedestal {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 22%, rgba(36, 26, 52, 0.76)) 0%,
+    color-mix(in srgb, var(--pedestal-secondary, var(--brand-pink-light)) 14%, rgba(20, 14, 32, 0.88)) 100%
+  ) !important;
+  border-color: color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 72%, rgba(255, 255, 255, 0.38));
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -4px 10px color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 30%, transparent),
+    0 3px 0 color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 52%, #120b1c),
+    0 12px 26px color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 32%, rgba(0, 0, 0, 0.58)) !important;
+}
+
+.gbp-form-stage__pedestal--leader {
+  width: min(158px, 98%);
+  height: 35px;
+  border-width: 1.75px;
+}
+
+.gbp-form-stage__pedestal-surface {
+  position: absolute;
+  inset: 2px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Band-specific micro-patterns on the acrylic top surface */
+.gbp-form-stage__pedestal-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Poppin'Party: warm sparkling star dots */
+.gbp-form-stage__pedestal[data-band="poppin-party"] .gbp-form-stage__pedestal-pattern {
+  background-image:
+    radial-gradient(circle at 22% 45%, #ffe066 0 2px, transparent 2.5px),
+    radial-gradient(circle at 78% 42%, #ffb347 0 2.2px, transparent 2.8px),
+    radial-gradient(circle at 36% 72%, #ffffff 0 1.4px, transparent 2px),
+    radial-gradient(circle at 66% 68%, #ffe066 0 1.5px, transparent 2px);
+}
+
+/* Afterglow: crimson sunset diagonal stripes */
+.gbp-form-stage__pedestal[data-band="afterglow"] .gbp-form-stage__pedestal-pattern {
+  background-image: repeating-linear-gradient(
+    -32deg,
+    color-mix(in srgb, var(--pedestal-primary) 26%, transparent) 0 4px,
+    transparent 4px 11px
+  );
+}
+
+/* Pastel*Palettes: pastel pearl double rings */
+.gbp-form-stage__pedestal[data-band="pastel-palettes"] .gbp-form-stage__pedestal-pattern {
+  background-image:
+    radial-gradient(ellipse 76% 68% at 50% 50%, transparent 56%, rgba(255, 182, 193, 0.5) 60%, transparent 66%),
+    radial-gradient(ellipse 92% 84% at 50% 50%, transparent 68%, rgba(224, 187, 255, 0.45) 73%, transparent 78%);
+}
+
+/* Roselia: gothic violet diamond lattice */
+.gbp-form-stage__pedestal[data-band="roselia"] .gbp-form-stage__pedestal-pattern {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(168, 128, 255, 0.22) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(-45deg, rgba(168, 128, 255, 0.22) 0 1px, transparent 1px 10px);
+}
+
+/* Hello, Happy World!: festive golden polka confetti */
+.gbp-form-stage__pedestal[data-band="hello-happy-world"] .gbp-form-stage__pedestal-pattern {
+  background-image:
+    radial-gradient(circle at 18% 55%, #ffd93d 0 2.4px, transparent 3px),
+    radial-gradient(circle at 82% 52%, #ff6b6b 0 2.2px, transparent 2.8px),
+    radial-gradient(circle at 30% 35%, #6bcb77 0 1.8px, transparent 2.4px),
+    radial-gradient(circle at 70% 34%, #4d96ff 0 1.8px, transparent 2.4px);
+}
+
+/* Morfonica: icy silver-blue butterfly wing shimmer */
+.gbp-form-stage__pedestal[data-band="morfonica"] .gbp-form-stage__pedestal-pattern {
+  background-image:
+    radial-gradient(ellipse 36% 70% at 24% 52%, rgba(160, 224, 255, 0.45), transparent 70%),
+    radial-gradient(ellipse 36% 70% at 76% 52%, rgba(160, 224, 255, 0.45), transparent 70%);
+}
+
+/* RAISE A SUILEN: cyber neon tech grid */
+.gbp-form-stage__pedestal[data-band="raise-a-suilen"] .gbp-form-stage__pedestal-pattern {
+  background-image:
+    linear-gradient(90deg, rgba(56, 232, 255, 0.26) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(56, 232, 255, 0.2) 1px, transparent 1px);
+  background-size: 12px 8px;
+}
+
+/* MyGO!!!!!: deep ocean teal ripples */
+.gbp-form-stage__pedestal[data-band="mygo"] .gbp-form-stage__pedestal-pattern {
+  background-image:
+    radial-gradient(ellipse 56% 54% at 50% 50%, transparent 50%, rgba(110, 231, 214, 0.42) 55%, transparent 62%),
+    radial-gradient(ellipse 84% 78% at 50% 50%, transparent 65%, rgba(110, 231, 214, 0.3) 70%, transparent 76%);
+}
+
+/* Band SVG emblem embossed on the acrylic disc */
+.gbp-form-stage__pedestal-emblem {
+  position: relative;
+  z-index: 1;
+  width: 64%;
+  height: 76%;
+  background: color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 85%, #ffffff);
+  opacity: 0.34;
+  -webkit-mask-image: var(--pedestal-emblem);
+  mask-image: var(--pedestal-emblem);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transform: scaleY(0.56);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .gbp-form-stage__pedestal-emblem {
+  background: color-mix(in srgb, var(--pedestal-accent, var(--pedestal-primary)) 75%, #ffffff);
+  opacity: 0.44;
+}
+
+/* Diagonal acrylic glass sheen */
+.gbp-form-stage__pedestal-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.46) 36%,
+    rgba(255, 255, 255, 0.08) 48%,
+    transparent 62%
+  );
+  pointer-events: none;
+}
+
+[data-theme="dark"] .gbp-form-stage__pedestal-sheen {
+  background: linear-gradient(
+    118deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.22) 36%,
+    rgba(255, 255, 255, 0.04) 48%,
+    transparent 62%
+  );
+}
+
+/* Luminous inner edge ring */
+.gbp-form-stage__pedestal-ring {
+  position: absolute;
+  inset: 3px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--pedestal-accent, #ffffff) 58%, transparent);
+  pointer-events: none;
+}
+
+/* Extra outer starlight halo ring for the center leader slot */
+.gbp-form-stage__pedestal-crown-ring {
+  position: absolute;
+  inset: -5px -6px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 68%, rgba(255, 255, 255, 0.65));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--pedestal-primary, var(--brand-pink)) 55%, transparent);
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .gbp-form-stage__beam {
+    height: 98px;
+    bottom: 10px;
+  }
+
+  .gbp-form-stage__pedestal {
+    height: 22px;
+  }
+
+  .gbp-form-stage__pedestal--leader {
+    height: 24px;
+  }
+
+  .gbp-form-stage__pedestal-crown-ring {
+    inset: -3px -4px;
+  }
+}
+
+/* 40-Slot Deck Paginator Controls */
+.gbp-form-deck-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.gbp-form-deck-pill.has-cards:not(.is-active)::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--brand-pink);
+  opacity: 0.85;
+}
+
+.gbp-form-deck-pill__star {
+  font-size: 0.68rem;
+  line-height: 1;
+  color: var(--brand-pink);
+}
+
+.gbp-form-deck-pill.is-active .gbp-form-deck-pill__star {
+  color: inherit;
+}
+
+.gbp-form-deck-page-select {
+  height: 28px;
+  padding: 0 0.45rem;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--brand-pink-ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: none;
+}
+
+[data-theme="dark"] .gbp-form-deck-page-select {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--glass-border);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .gbp-form-deck-page-select option {
+  background: #22182e;
+  color: #fff8fc;
+}
+
 [data-theme="dark"] .gbp-form-stage__pedestal {
   background: radial-gradient(
     ellipse at center,
