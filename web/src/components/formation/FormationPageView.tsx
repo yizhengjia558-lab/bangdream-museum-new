@@ -313,7 +313,7 @@ function StageChibiStand({
   sdResourceName?: string | null;
   alt: string;
 }) {
-  const cacheKey = `${characterId}:${sdResourceName || "default"}:stage-tl`;
+  const cacheKey = `${characterId}:${sdResourceName || "default"}:stage-bl`;
   const [dataUrl, setDataUrl] = useState<string | null>(() => chibiCache.get(cacheKey) ?? null);
 
   useEffect(() => {
@@ -332,7 +332,7 @@ function StageChibiStand({
     void (async () => {
       for (const url of candidates) {
         try {
-          const pose = await extractStageChibiPose(url, "tl", 360);
+          const pose = await extractStageChibiPose(url, "bl", 360);
           const hit = pose.dataUrl;
           if (hit) {
             chibiCache.set(cacheKey, hit);

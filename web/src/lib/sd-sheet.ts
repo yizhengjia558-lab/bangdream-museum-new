@@ -229,7 +229,7 @@ export async function extractAllSdPoses(sheetSrc: string, poses: SdPose[] = SD_P
  */
 export async function extractStageChibiPose(
   sheetSrc: string,
-  pose: SdPose = "tl",
+  pose: SdPose = "bl",
   outSize = 360
 ): Promise<ExtractedSdPose> {
   const img = await loadSheetImage(sheetSrc);
