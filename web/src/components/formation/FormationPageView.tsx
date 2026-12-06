@@ -31,7 +31,7 @@ interface StoredFormations {
 
 function makeDefaultDecks(): BandDeck[] {
   return Array.from({ length: DECK_COUNT }, (_, i) => ({
-    name: `乐队 ${i + 1}`,
+    name: i === 0 ? "Poppin'Party" : `乐队 ${i + 1}`,
     cardIds: [null, null, null, null, null],
     favoriteSong: "Tokimeki Experience!",
     tagline: "キラキラドキドキ！我的专属邦邦梦幻乐队",
@@ -46,13 +46,45 @@ function calcCardStats(card: CardData | null) {
   if (!card) return { perf: 0, tech: 0, vis: 0 };
   const stars = getCardStarCount(card) || 2;
   const base = stars >= 5 ? 14200 : stars === 4 ? 12400 : stars === 3 ? 9600 : 6400;
-  // Deterministic slight variation per card id so each card feels distinct
   let hash = 0;
   for (let i = 0; i < card.id.length; i++) hash = (hash * 31 + card.id.charCodeAt(i)) % 997;
-  const perf = base + (hash % 420);
-  const tech = base + ((hash * 7) % 410);
-  const vis = base + ((hash * 13) % 430);
-  return { perf, tech, vis };
+  return {
+    perf: base + (hash % 420),
+    tech: base + ((hash * 7) % 410),
+    vis: base + ((hash * 13) % 430),
+  };
+}
+
+function AttrGlyph({ attr }: { attr?: string | null }) {
+  const key = (attr || "").toLowerCase();
+  if (key === "power" || key === "powerful") {
+    return (
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+        <path d="M8.6 1.6c.4 2.1-.6 3.5-1.5 4.6-.7.8-1.2 1.5-1.2 2.4 0 1 .8 1.8 1.9 1.8 1.3 0 2.3-1.1 2.3-2.6 0-.6-.2-1.2-.5-1.8 1.9.9 3.2 2.7 3.2 4.9 0 2.6-2.1 4.5-4.8 4.5S3.2 13.5 3.2 10.9c0-2.5 1.7-4.5 3.4-6.3.9-.9 1.6-1.9 2-3Z" />
+      </svg>
+    );
+  }
+  if (key === "cool") {
+    return (
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+        <path d="M10.8 2.1A5.9 5.9 0 1 0 13.9 11a4.7 4.7 0 0 1-5.8-6.4c.5-1.1 1.5-2 2.7-2.5Z" />
+      </svg>
+    );
+  }
+  if (key === "pure") {
+    return (
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+        <path d="M8 7.4C6.9 5.2 7.2 2.4 8 2.4s1.1 2.8 0 5Zm0 1.2c1.1 2.2.8 5 0 5s-1.1-2.8 0-5ZM7.4 8c-2.2 1.1-5 .8-5 0s2.8-1.1 5 0Zm1.2 0c2.2-1.1 5-.8 5 0s-2.8 1.1-5 0Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+      <circle cx="5.8" cy="6.2" r="1.2" />
+      <circle cx="10.2" cy="6.2" r="1.2" />
+      <path d="M4.6 9.3c.7 1.8 2 2.6 3.4 2.6s2.7-.8 3.4-2.6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
 }
 
 function loadImg(src: string): Promise<HTMLImageElement | null> {
@@ -90,6 +122,7 @@ export function FormationPageView() {
   const [mainDeckIdx, setMainDeckIdx] = useState(0);
   const [decks, setDecks] = useState<BandDeck[]>(makeDefaultDecks);
   const [pickerSlot, setPickerSlot] = useState<number | null>(null);
+  const [exportOpen, setExportOpen] = useState(false);
   const [filterBand, setFilterBand] = useState<string>("all");
   const [filterChar, setFilterChar] = useState<string>("all");
   const [filterAttr, setFilterAttr] = useState<string>("all");
@@ -120,7 +153,6 @@ export function FormationPageView() {
     };
   }, []);
 
-  // Load saved decks from localStorage
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -156,7 +188,6 @@ export function FormationPageView() {
     return map;
   }, [catalog]);
 
-  // Auto-populate Deck 1 with a 5-member Poppin'Party showcase if completely empty on first load
   useEffect(() => {
     if (!catalog || !catalog.length) return;
     const isAllEmpty = decks.every((d) => d.cardIds.every((id) => !id));
@@ -198,7 +229,6 @@ export function FormationPageView() {
     [activeDeck.cardIds, cardById]
   );
 
-  // Compute live GBP power & synergy bonus
   const summary = useMemo(() => {
     let perf = 0;
     let tech = 0;
@@ -294,7 +324,7 @@ export function FormationPageView() {
       return list[Math.floor(Math.random() * list.length)]?.id ?? null;
     });
     updateActiveDeck({
-      name: locale === "en" ? "Dream Cross-Band" : locale === "ja" ? "ドリーム編成" : "跨团梦幻乐队",
+      name: locale === "en" ? "Dream Band" : locale === "ja" ? "ドリーム編成" : "跨团梦幻队",
       cardIds: chosen,
     });
   };
@@ -338,63 +368,45 @@ export function FormationPageView() {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      // Cute BanG Dream warm pink stage gradient background
       const bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0, "#fff5f8");
-      bg.addColorStop(0.5, "#ffe4ee");
-      bg.addColorStop(1, "#f2f7ff");
+      bg.addColorStop(0, "#d46472");
+      bg.addColorStop(0.55, "#b95462");
+      bg.addColorStop(1, "#a66c55");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle polka dot pattern
-      ctx.fillStyle = "rgba(255, 90, 122, 0.12)";
-      for (let x = 24; x < W; x += 36) {
-        for (let y = 24; y < H; y += 36) {
-          ctx.beginPath();
-          ctx.arc(x, y, 2.4, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      // Main white rounded GBP card container
-      drawRoundedRect(ctx, 44, 42, W - 88, H - 84, 34);
+      drawRoundedRect(ctx, 44, 48, W - 88, H - 96, 30);
       ctx.fillStyle = "#ffffff";
       ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = "#f2cddb";
-      ctx.stroke();
 
-      // Header ribbon
-      drawRoundedRect(ctx, 76, 72, 420, 56, 28);
-      ctx.fillStyle = "#ff4f7b";
+      drawRoundedRect(ctx, 76, 76, 360, 50, 25);
+      ctx.fillStyle = "#ff3b72";
       ctx.fill();
       ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText(`★ ${activeDeck.name || "BanG Dream!"}`, 102, 109);
+
+      ctx.fillStyle = "#ff3b72";
       ctx.font = "bold 26px sans-serif";
-      ctx.fillText(`★ ${activeDeck.name || "BanG Dream!"}`, 104, 109);
-
-      // Total power badge top-right
-      ctx.fillStyle = "#2b2233";
-      ctx.font = "bold 22px sans-serif";
       ctx.textAlign = "right";
-      ctx.fillText(`综合能力  ${summary.total.toLocaleString()}`, W - 84, 104);
-      ctx.fillStyle = "#d63358";
-      ctx.font = "bold 18px sans-serif";
-      ctx.fillText(`乐队加成 +${summary.totalBonus}%`, W - 84, 132);
+      ctx.fillText(`综合能力  ${summary.total.toLocaleString()}`, W - 84, 108);
+      ctx.fillStyle = "#5c5363";
+      ctx.font = "bold 17px sans-serif";
+      ctx.fillText(`活动加成 +${summary.totalBonus}%`, W - 84, 134);
       ctx.textAlign = "left";
 
-      // Draw 5 member cards
       const cardW = 212;
-      const cardH = 310;
+      const cardH = 212;
       const gap = 22;
       const startX = (W - (cardW * 5 + gap * 4)) / 2;
-      const cardY = 166;
+      const cardY = 176;
 
       for (let i = 0; i < 5; i++) {
         const card = slotCards[i];
         const x = startX + i * (cardW + gap);
         ctx.save();
-        drawRoundedRect(ctx, x, cardY, cardW, cardH, 20);
-        ctx.fillStyle = "#fff5f8";
+        drawRoundedRect(ctx, x, cardY, cardW, cardH, 16);
+        ctx.fillStyle = "#fff0f5";
         ctx.fill();
         ctx.clip();
 
@@ -410,68 +422,59 @@ export function FormationPageView() {
         }
         ctx.restore();
 
-        // Card border (Leader slot #2 gets pink highlight)
-        drawRoundedRect(ctx, x, cardY, cardW, cardH, 20);
-        ctx.lineWidth = i === 2 ? 5 : 3;
-        ctx.strokeStyle = i === 2 ? "#ff4f7b" : "#eadce5";
+        drawRoundedRect(ctx, x, cardY, cardW, cardH, 16);
+        ctx.lineWidth = i === 2 ? 6 : 4;
+        ctx.strokeStyle = i === 2 ? "#ff3b72" : "#f0a6be";
         ctx.stroke();
 
         if (i === 2) {
-          drawRoundedRect(ctx, x + 56, cardY - 14, 100, 28, 14);
-          ctx.fillStyle = "#ff4f7b";
+          drawRoundedRect(ctx, x + 56, cardY - 16, 100, 30, 15);
+          ctx.fillStyle = "#ff3b72";
           ctx.fill();
           ctx.fillStyle = "#ffffff";
           ctx.font = "bold 15px sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText("★ 队长", x + 106, cardY + 5);
+          ctx.fillText("队长", x + 106, cardY + 4);
           ctx.textAlign = "left";
         }
 
-        // Member name below card
         const label = card
           ? card.character_name_cn || card.character_name_jp || card.card_name
           : "空位";
         ctx.fillStyle = "#2b2233";
         ctx.font = "bold 18px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(label.slice(0, 10), x + cardW / 2, cardY + cardH + 30);
-        ctx.fillStyle = "#d63358";
-        ctx.font = "bold 15px sans-serif";
-        ctx.fillText(card ? "★".repeat(getCardStarCount(card)) : "—", x + cardW / 2, cardY + cardH + 54);
+        ctx.fillText(label.slice(0, 10), x + cardW / 2, cardY + cardH + 34);
+        ctx.fillStyle = "#ff3b72";
+        ctx.font = "bold 16px sans-serif";
+        ctx.fillText(`+${summary.slotBonuses[i]}%`, x + cardW / 2, cardY + cardH + 60);
         ctx.textAlign = "left";
       }
 
-      // Footer Oshi Namecard info strip
-      drawRoundedRect(ctx, 76, 566, W - 152, 114, 22);
+      drawRoundedRect(ctx, 76, 520, W - 152, 134, 22);
       ctx.fillStyle = "#fff4f8";
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = "#f2cddb";
+      ctx.strokeStyle = "#f7bfd2";
       ctx.stroke();
 
       ctx.fillStyle = "#2b2233";
       ctx.font = "bold 22px sans-serif";
-      ctx.fillText(`♪ 代表曲：${activeDeck.favoriteSong || "Tokimeki Experience!"}`, 104, 610);
-      ctx.fillStyle = "#6b5e77";
+      ctx.fillText(`♪ 代表曲：${activeDeck.favoriteSong || "Tokimeki Experience!"}`, 106, 574);
+      ctx.fillStyle = "#665965";
       ctx.font = "bold 18px sans-serif";
-      ctx.fillText(activeDeck.tagline || "BanG Dream! Digital Character Museum", 104, 650);
+      ctx.fillText(activeDeck.tagline || "BanG Dream! Digital Character Museum", 106, 616);
 
-      ctx.fillStyle = "#d63358";
+      ctx.fillStyle = "#ff3b72";
       ctx.font = "bold 16px sans-serif";
       ctx.textAlign = "right";
-      ctx.fillText("BanG Dream! 数字角色博物馆 · 乐队应援名片", W - 104, 650);
+      ctx.fillText("BanG Dream! 数字角色博物馆 · 乐队编成名片", W - 106, 616);
 
       const link = document.createElement("a");
       link.download = `bangdream-formation-${activeDeckIdx + 1}.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
-      setToast(
-        locale === "en"
-          ? "Namecard PNG exported!"
-          : locale === "ja"
-            ? "応援名刺PNGを保存しました！"
-            : "高清应援名片 PNG 已生成并下载！"
-      );
+      setToast("高清应援名片 PNG 已保存！");
     } catch {
       setToast("导出失败，请稍后重试");
     } finally {
@@ -480,75 +483,125 @@ export function FormationPageView() {
   };
 
   return (
-    <div className="museum-page formation-page">
-      <section className="page-section relative pt-24 pb-16 sm:pt-28 sm:pb-24">
-        <div className="page-container">
-          <BandBackButton color="#ff5a7a" fallbackHref="/" />
+    <div className="museum-page gbp-form-page">
+      {/* Warm Coral-Red CiRCLE Live House Backdrop with diagonal watermark & stars */}
+      <div className="gbp-form-bg" aria-hidden>
+        <span className="gbp-form-bg__watermark">BanG Dream!</span>
+        <span className="gbp-form-bg__floor" />
+      </div>
 
-          {/* GBP Top Header + 5 Band Deck Tabs */}
-          <div className="formation-topbar">
-            <div className="formation-name-bar">
-              <span className="formation-name-bar__tag">
-                {locale === "en" ? "BAND" : locale === "ja" ? "バンド編成" : "乐队编成"}
+      <section className="page-section relative z-10 pt-20 pb-14 sm:pt-24 sm:pb-16">
+        <div className="gbp-form-shell">
+          {/* Game Top Left Title Ribbon */}
+          <div className="gbp-form-header">
+            <BandBackButton color="#ff3b72" fallbackHref="/" />
+            <div className="gbp-form-title-pill">
+              <span className="gbp-form-title-pill__sub">
+                {locale === "en" ? "BAND" : locale === "ja" ? "バンド" : "乐队"}
               </span>
-              <input
-                type="text"
-                value={activeDeck.name}
-                maxLength={24}
-                onChange={(e) => updateActiveDeck({ name: e.target.value })}
-                aria-label="Band name"
-                className="formation-name-input"
-              />
+              <h1 className="gbp-form-title-pill__main">
+                {locale === "en" ? "Band Formation" : locale === "ja" ? "バンド編成" : "乐队编成"}
+              </h1>
+            </div>
+          </div>
+
+          {/* Folder-Tab Top Row: Protruding White Name Tab + Coral Deck Switcher */}
+          <div className="gbp-form-folder-row">
+            <div className="gbp-form-name-tab">
+              <div className="gbp-form-name-box">
+                <input
+                  type="text"
+                  value={activeDeck.name}
+                  maxLength={20}
+                  onChange={(e) => updateActiveDeck({ name: e.target.value })}
+                  aria-label="Band name"
+                  className="gbp-form-name-input"
+                />
+                <span className="gbp-form-name-pencil" aria-hidden>
+                  ✎
+                </span>
+              </div>
               <button
                 type="button"
-                className={cn("formation-main-btn", mainDeckIdx === activeDeckIdx && "is-main")}
+                className={cn("gbp-form-main-pill", mainDeckIdx === activeDeckIdx && "is-active")}
                 onClick={() => {
                   setMainDeckIdx(activeDeckIdx);
                   persist(decks, activeDeckIdx);
                 }}
               >
-                ★ {mainDeckIdx === activeDeckIdx ? "主乐队" : "设为主乐队"}
+                <span className="gbp-form-main-pill__star" aria-hidden>
+                  ★
+                </span>
+                <span>{mainDeckIdx === activeDeckIdx ? "主乐队设定" : "设为主乐队"}</span>
               </button>
             </div>
 
-            <div className="formation-deck-tabs" role="tablist" aria-label="Band decks">
+            <div className="gbp-form-deck-bar" role="tablist" aria-label="Band decks">
+              <button
+                type="button"
+                className="gbp-form-deck-arrow"
+                aria-label="Previous deck"
+                onClick={() => setActiveDeckIdx((i) => (i + DECK_COUNT - 1) % DECK_COUNT)}
+              >
+                «
+              </button>
               {decks.map((_, i) => (
                 <button
                   key={i}
                   type="button"
                   role="tab"
                   aria-selected={activeDeckIdx === i}
-                  className={cn("formation-deck-tab", activeDeckIdx === i && "is-active")}
+                  className={cn("gbp-form-deck-pill", activeDeckIdx === i && "is-active")}
                   onClick={() => setActiveDeckIdx(i)}
                 >
                   {locale === "en" ? `Band ${i + 1}` : locale === "ja" ? `バンド${i + 1}` : `乐队 ${i + 1}`}
                 </button>
               ))}
+              <button
+                type="button"
+                className="gbp-form-deck-arrow"
+                aria-label="Next deck"
+                onClick={() => setActiveDeckIdx((i) => (i + 1) % DECK_COUNT)}
+              >
+                »
+              </button>
             </div>
           </div>
 
-          {/* Main GBP White Formation Panel */}
-          <div className="formation-board">
-            <div className="formation-board__top">
-              {/* 5 Member Card Slots */}
-              <div className="formation-slots">
+          {/* Main Crisp White GBP Formation Card */}
+          <div className="gbp-form-panel">
+            <div className="gbp-form-panel__main">
+              {/* 5 Square 1:1 GBP Cards Side-by-Side */}
+              <div className="gbp-form-slots">
                 {slotCards.map((card, i) => {
                   const isLeader = i === 2;
                   const attrColor = card ? getCardAttrColor(card.attribute) : null;
                   const stars = card ? getCardStarCount(card) : 0;
+                  const trained = Boolean(card?.trained_file || card?.trained_image);
+                  const bandShort = card?.band_folder?.slice(0, 1).toUpperCase() || "★";
                   return (
                     <button
                       key={i}
                       type="button"
-                      className={cn("formation-slot", isLeader && "formation-slot--leader")}
+                      className={cn(
+                        "gbp-card-slot",
+                        isLeader && "gbp-card-slot--leader",
+                        stars >= 4 && "gbp-card-slot--holo"
+                      )}
                       onClick={() => setPickerSlot(i)}
+                      aria-label={
+                        card
+                          ? `${isLeader ? "队长 " : ""}${card.character_name_cn || card.character_name_jp}`
+                          : `选择槽位 ${i + 1}`
+                      }
                     >
                       {isLeader ? (
-                        <span className="formation-slot__leader-tag">
+                        <span className="gbp-card-slot__leader-ribbon">
                           {locale === "en" ? "LEADER" : locale === "ja" ? "リーダー" : "队长"}
                         </span>
                       ) : null}
-                      <span className="formation-slot__art">
+
+                      <span className="gbp-card-slot__square">
                         {card ? (
                           <AssetImage
                             src={getCardArt(card)}
@@ -558,78 +611,125 @@ export function FormationPageView() {
                             className="object-cover"
                           />
                         ) : (
-                          <span className="formation-slot__empty">+ 选择成员</span>
+                          <span className="gbp-card-slot__plus">+</span>
                         )}
-                        {attrColor ? (
-                          <span
-                            className="formation-slot__attr"
-                            style={{ background: attrColor }}
-                            aria-hidden
-                          />
+
+                        {card ? (
+                          <>
+                            <span className="gbp-card-slot__band-mark" aria-hidden>
+                              {bandShort}
+                            </span>
+                            {attrColor ? (
+                              <span
+                                className="gbp-card-slot__attr"
+                                style={{ background: attrColor }}
+                                aria-hidden
+                              >
+                                <AttrGlyph attr={card.attribute} />
+                              </span>
+                            ) : null}
+                            {stars > 0 ? (
+                              <span
+                                className={cn(
+                                  "gbp-card-slot__stars",
+                                  trained && "gbp-card-slot__stars--rainbow"
+                                )}
+                                aria-hidden
+                              >
+                                {Array.from({ length: stars }, (_, sIdx) => (
+                                  <i key={sIdx}>★</i>
+                                ))}
+                              </span>
+                            ) : null}
+                            <span className="gbp-card-slot__lv" aria-hidden>
+                              Lv. {stars >= 5 ? 60 : stars === 4 ? 60 : stars === 3 ? 50 : 30}
+                            </span>
+                          </>
                         ) : null}
-                      </span>
-                      <span className="formation-slot__foot">
-                        <span className="formation-slot__name">
-                          {card ? card.character_name_cn || card.character_name_jp : `槽位 ${i + 1}`}
-                        </span>
-                        <span className="formation-slot__stars">
-                          {stars > 0 ? "★".repeat(stars) : "点击配置"}
-                        </span>
                       </span>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Right-Side GBP Stats Panel */}
-              <div className="formation-stats">
-                <div className="formation-stats__total-row">
-                  <span className="formation-stats__total-label">综合能力</span>
-                  <span className="formation-stats__total-val">{summary.total.toLocaleString()}</span>
+              {/* Right-Side Clean GBP Stats (No nested gray box!) */}
+              <div className="gbp-form-stats">
+                <div className="gbp-form-stats__total">
+                  <span className="gbp-form-stats__total-label">
+                    <span className="gbp-form-stats__guitar" aria-hidden>
+                      ★
+                    </span>
+                    综合能力
+                  </span>
+                  <strong className="gbp-form-stats__total-num">
+                    {summary.total.toLocaleString()}
+                  </strong>
                 </div>
-                <div className="formation-stats__row">
-                  <span className="formation-stats__pill formation-stats__pill--perf">演出</span>
-                  <span className="formation-stats__num">{summary.perf.toLocaleString()}</span>
+                <div className="gbp-form-stats__line">
+                  <span className="gbp-form-stats__tag gbp-form-stats__tag--perf">演出</span>
+                  <span className="gbp-form-stats__val">{summary.perf.toLocaleString()}</span>
                 </div>
-                <div className="formation-stats__row">
-                  <span className="formation-stats__pill formation-stats__pill--tech">技巧</span>
-                  <span className="formation-stats__num">{summary.tech.toLocaleString()}</span>
+                <div className="gbp-form-stats__line">
+                  <span className="gbp-form-stats__tag gbp-form-stats__tag--tech">技巧</span>
+                  <span className="gbp-form-stats__val">{summary.tech.toLocaleString()}</span>
                 </div>
-                <div className="formation-stats__row">
-                  <span className="formation-stats__pill formation-stats__pill--vis">形象</span>
-                  <span className="formation-stats__num">{summary.vis.toLocaleString()}</span>
+                <div className="gbp-form-stats__line">
+                  <span className="gbp-form-stats__tag gbp-form-stats__tag--vis">形象</span>
+                  <span className="gbp-form-stats__val">{summary.vis.toLocaleString()}</span>
                 </div>
               </div>
             </div>
 
-            {/* Pink Synergy Bonus Bar */}
-            <div className="formation-bonus-bar">
-              <div className="formation-bonus-slots">
+            {/* Slim Pink Bonus Ribbon Bar */}
+            <div className="gbp-form-bonus">
+              <div className="gbp-form-bonus__cells">
                 {summary.slotBonuses.map((b, i) => (
-                  <span key={i} className="formation-bonus-cell">
-                    +{b}%
-                  </span>
+                  <span key={i}>+{b}%</span>
                 ))}
               </div>
-              <div className="formation-bonus-total">
-                <span>乐队加成</span>
+              <div className="gbp-form-bonus__cap">
+                <span>活动加成</span>
                 <strong>+{summary.totalBonus}%</strong>
               </div>
             </div>
 
-            {/* Action Buttons + Oshi Namecard Export */}
-            <div className="formation-actions">
-              <button type="button" className="formation-action-btn" onClick={autoRecommendBand}>
-                推荐编组
-              </button>
-              <button type="button" className="formation-action-btn" onClick={randomDreamTeam}>
-                跨团随机
-              </button>
-              <button type="button" className="formation-action-btn" onClick={clearDeck}>
-                重置
-              </button>
+            {/* Bottom Compact Game Buttons + Dark Event/Namecard Bar */}
+            <div className="gbp-form-footer">
+              <div className="gbp-form-btn-group">
+                <button type="button" className="gbp-form-soft-btn" onClick={autoRecommendBand}>
+                  推荐编组
+                </button>
+                <button type="button" className="gbp-form-soft-btn" onClick={randomDreamTeam}>
+                  跨团随机
+                </button>
+                <button type="button" className="gbp-form-soft-btn" onClick={clearDeck}>
+                  重置
+                </button>
+              </div>
 
-              <div className="formation-namecard-inputs">
+              <div className="gbp-form-dark-pill">
+                <span className="gbp-form-dark-pill__badge">应援名片</span>
+                <span className="gbp-form-dark-pill__song">♪ {activeDeck.favoriteSong}</span>
+                <button
+                  type="button"
+                  className="gbp-form-dark-pill__edit"
+                  onClick={() => setExportOpen((v) => !v)}
+                >
+                  {exportOpen ? "收起设置" : "编辑曲目/宣言"}
+                </button>
+                <button
+                  type="button"
+                  disabled={exporting}
+                  className="gbp-form-dark-pill__export"
+                  onClick={() => void exportNamecardPng()}
+                >
+                  {exporting ? "生成中…" : "导出 PNG"}
+                </button>
+              </div>
+            </div>
+
+            {exportOpen ? (
+              <div className="gbp-form-export-drawer">
                 <select
                   aria-label="Favorite song"
                   className="formation-song-select"
@@ -656,24 +756,16 @@ export function FormationPageView() {
                   onChange={(e) => updateActiveDeck({ tagline: e.target.value })}
                 />
               </div>
+            ) : null}
 
-              <button
-                type="button"
-                disabled={exporting}
-                className="formation-export-btn"
-                onClick={() => void exportNamecardPng()}
-              >
-                ★ {exporting ? "生成中…" : "导出应援名片 PNG"}
-              </button>
-            </div>
             {toast ? <p className="formation-toast">{toast}</p> : null}
           </div>
 
-          {/* Bottom Stage Floor: 5 Standing SD Chibi Characters on Pink Disc Pedestals */}
-          <div className="formation-stage" aria-label="Standing band members">
+          {/* Frameless Live Stage Floor: 5 Standing SD Chibis on 3D Pink-White Discs */}
+          <div className="gbp-form-stage" aria-label="Standing band members">
             {slotCards.map((card, i) => (
-              <div key={i} className="formation-stage__spot">
-                <div className="formation-stage__chibi">
+              <div key={i} className="gbp-form-stage__spot">
+                <div className="gbp-form-stage__chibi">
                   {card?.character_id ? (
                     <CardSdFigurePreview
                       characterId={card.character_id}
@@ -681,12 +773,12 @@ export function FormationPageView() {
                       alt={card.character_name_cn || card.character_name_jp || ""}
                     />
                   ) : (
-                    <span className="formation-stage__placeholder" aria-hidden>
+                    <span className="gbp-form-stage__empty" aria-hidden>
                       ★
                     </span>
                   )}
                 </div>
-                <div className="formation-stage__disc" aria-hidden />
+                <div className="gbp-form-stage__pedestal" aria-hidden />
               </div>
             ))}
           </div>
@@ -695,10 +787,7 @@ export function FormationPageView() {
 
       {/* Card Picker Modal */}
       {pickerSlot !== null ? (
-        <div
-          className="card-detail-backdrop"
-          onClick={() => setPickerSlot(null)}
-        >
+        <div className="card-detail-backdrop" onClick={() => setPickerSlot(null)}>
           <div
             role="dialog"
             aria-modal="true"

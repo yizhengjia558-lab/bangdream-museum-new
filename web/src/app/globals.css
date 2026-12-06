@@ -16366,3 +16366,681 @@ textarea:focus-visible {
     height: 18px;
   }
 }
+
+/* ==========================================================================
+   GBP 1:1 GAME-FAITHFUL BAND FORMATION SCREEN (Coral Stage + Square Cards + Discs)
+   ========================================================================== */
+
+.gbp-form-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #c65864 0%, #b5525d 58%, #9f5a52 78%, #b97d5a 100%);
+}
+
+[data-theme="dark"] .gbp-form-page {
+  background: linear-gradient(180deg, #5d2634 0%, #4b202d 58%, #3c2128 78%, #4c3329 100%);
+}
+
+.gbp-form-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gbp-form-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 240, 210, 0.28) 2px, transparent 2px),
+    radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px);
+  background-size: 92px 92px, 56px 56px;
+  background-position: 0 0, 28px 28px;
+}
+
+.gbp-form-bg__watermark {
+  position: absolute;
+  top: 12%;
+  left: -4%;
+  font-family: var(--font-title-active);
+  font-size: clamp(5rem, 15vw, 12rem);
+  font-weight: 900;
+  color: rgba(255, 245, 235, 0.08);
+  transform: rotate(-8deg);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.gbp-form-bg__floor {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+  height: 30%;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 218, 175, 0.25) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(110, 62, 46, 0.45) 0%, rgba(168, 108, 72, 0.55) 100%);
+  border-top: 2px solid rgba(255, 230, 200, 0.14);
+}
+
+.gbp-form-shell {
+  width: min(1020px, calc(100% - 1.5rem));
+  margin: 0 auto;
+}
+
+/* Game Top-Left Title Pill */
+.gbp-form-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.gbp-form-title-pill {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  padding: 0.25rem 1.8rem 0.35rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 12px rgba(45, 16, 24, 0.22);
+}
+
+.gbp-form-title-pill__sub {
+  position: absolute;
+  top: -0.55rem;
+  left: 0.5rem;
+  padding: 0.06rem 0.65rem;
+  border-radius: 999px;
+  background: #ff3b72;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.gbp-form-title-pill__main {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #3a313a;
+  line-height: 1.2;
+}
+
+/* Folder-Tab Top Row directly attached to White Panel */
+.gbp-form-folder-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gbp-form-name-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.85rem 0.45rem;
+  background: #ffffff;
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -2px 10px rgba(45, 16, 24, 0.08);
+}
+
+.gbp-form-name-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 9px;
+  background: #ececef;
+  border: 1px solid #dcdce2;
+}
+
+.gbp-form-name-input {
+  width: 118px;
+  border: 0;
+  background: transparent;
+  color: #342f36;
+  font-size: 0.86rem;
+  font-weight: 800;
+  outline: none;
+}
+
+.gbp-form-name-pencil {
+  font-size: 0.8rem;
+  color: #7d7782;
+}
+
+.gbp-form-main-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  border: 1.5px solid #e2dfe6;
+  background: #ffffff;
+  color: #554e59;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #e0dbe4;
+}
+
+.gbp-form-main-pill__star {
+  color: #ff3b72;
+}
+
+.gbp-form-main-pill.is-active {
+  border-color: #ff8fb0;
+  background: #fff5f8;
+  color: #c8254c;
+}
+
+.gbp-form-deck-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.4rem;
+  margin-bottom: 0.3rem;
+  border-radius: 12px;
+  background: rgba(88, 30, 42, 0.42);
+}
+
+.gbp-form-deck-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.88);
+  color: #ff3b72;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.gbp-form-deck-pill {
+  min-height: 28px;
+  padding: 0.18rem 0.65rem;
+  border-radius: 8px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.78);
+  color: #4f4652;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gbp-form-deck-pill.is-active {
+  background: #ffffff;
+  color: #ff2b68;
+  box-shadow: 0 2px 6px rgba(45, 16, 24, 0.22);
+}
+
+/* Main Crisp White Panel (Exact GBP silhouette) */
+.gbp-form-panel {
+  background: #ffffff;
+  border-radius: 0 18px 18px 18px;
+  padding: 0.95rem 1.05rem 0.9rem;
+  box-shadow: 0 12px 28px rgba(45, 16, 24, 0.28);
+  color: #342f36;
+}
+
+.gbp-form-panel__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .gbp-form-panel__main {
+    grid-template-columns: minmax(0, 1fr) 210px;
+  }
+}
+
+/* 5 Square 1:1 GBP Cards */
+.gbp-form-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding-top: 0.4rem;
+}
+
+.gbp-card-slot {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+
+.gbp-card-slot:hover {
+  transform: translateY(-3px);
+}
+
+.gbp-card-slot__leader-ribbon {
+  position: absolute;
+  top: -0.62rem;
+  left: -2px;
+  z-index: 6;
+  padding: 0.08rem 0.65rem 0.08rem 0.45rem;
+  border-radius: 6px 10px 10px 0;
+  background: #ff2e6d;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1.25;
+  box-shadow: 0 2px 6px rgba(255, 46, 109, 0.4);
+}
+
+.gbp-card-slot__square {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f6eef2;
+  border: 3px solid #e6a6c0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+}
+
+.gbp-card-slot--holo .gbp-card-slot__square {
+  border-color: transparent;
+  background-image:
+    linear-gradient(#f6eef2, #f6eef2),
+    linear-gradient(135deg, #ff5e9c 0%, #ffd66b 30%, #6cf0c8 60%, #75b8ff 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.gbp-card-slot--leader .gbp-card-slot__square {
+  border: 3.5px solid #ff2e6d !important;
+  box-shadow: 0 0 0 2px rgba(255, 46, 109, 0.25);
+}
+
+.gbp-card-slot__plus {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #c2b2be;
+}
+
+.gbp-card-slot__band-mark {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: rgba(255, 46, 109, 0.9);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+  z-index: 3;
+}
+
+.gbp-card-slot__attr {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  z-index: 3;
+}
+
+.gbp-card-slot__attr svg {
+  width: 12px;
+  height: 12px;
+}
+
+.gbp-card-slot__stars {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  display: flex;
+  flex-direction: column-reverse;
+  line-height: 0.78;
+  z-index: 3;
+}
+
+.gbp-card-slot__stars i {
+  font-style: normal;
+  font-size: 0.74rem;
+  color: #ffd84a;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+.gbp-card-slot__stars--rainbow i {
+  background: linear-gradient(135deg, #ff7ab8 0%, #ffe66d 35%, #6ff5cc 68%, #7acbff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.75));
+}
+
+.gbp-card-slot__lv {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  padding: 0.04rem 0.32rem;
+  border-radius: 5px;
+  background: rgba(20, 14, 24, 0.72);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.15;
+  z-index: 3;
+}
+
+/* Right-Side Stats (Clean flat rows directly on white panel) */
+.gbp-form-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.gbp-form-stats__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.15rem;
+}
+
+.gbp-form-stats__total-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #ff3b72;
+}
+
+.gbp-form-stats__guitar {
+  color: #ff3b72;
+}
+
+.gbp-form-stats__total-num {
+  font-size: 1.45rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: #ff2e6d;
+  line-height: 1;
+}
+
+.gbp-form-stats__line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gbp-form-stats__tag {
+  min-width: 72px;
+  text-align: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.gbp-form-stats__tag--perf {
+  background: #ff558b;
+}
+
+.gbp-form-stats__tag--tech {
+  background: #4ab9f5;
+}
+
+.gbp-form-stats__tag--vis {
+  background: #ffb830;
+}
+
+.gbp-form-stats__val {
+  font-size: 0.9rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #463e4a;
+}
+
+/* Slim Pink Bonus Ribbon Bar */
+.gbp-form-bonus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  margin-top: 0.65rem;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid #ff8ab0;
+  background: #fff3f7;
+}
+
+.gbp-form-bonus__cells {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  text-align: center;
+  padding: 0.18rem 0;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #ff2e6d;
+}
+
+.gbp-form-bonus__cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.18rem 0.9rem;
+  background: #ff2e6d;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+/* Bottom Compact Game Buttons + Dark Pill Bar */
+.gbp-form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  margin-top: 0.7rem;
+}
+
+.gbp-form-btn-group {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.gbp-form-soft-btn {
+  min-height: 42px;
+  padding: 0.35rem 0.9rem;
+  border-radius: 10px;
+  border: 1.5px solid #dedbe2;
+  border-bottom: 3px solid #cac5d0;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f3f6 100%);
+  color: #443c48;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gbp-form-soft-btn:hover {
+  border-color: #ff8ab0;
+  color: #c8254c;
+}
+
+.gbp-form-dark-pill {
+  flex: 1 1 320px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.5rem;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #3b2436 0%, #55243b 65%, #682540 100%);
+  border: 1.5px solid #ff6b9d;
+  color: #ffffff;
+}
+
+.gbp-form-dark-pill__badge {
+  padding: 0.18rem 0.55rem;
+  border-radius: 8px;
+  background: #ff3b72;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+.gbp-form-dark-pill__song {
+  flex: 1 1 120px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffeaf2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gbp-form-dark-pill__edit {
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gbp-form-dark-pill__export {
+  padding: 0.28rem 0.8rem;
+  border-radius: 8px;
+  border: 0;
+  background: #ff3b72;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.gbp-form-export-drawer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1.5px dashed #f0d4df;
+}
+
+/* Frameless Stage Floor: 5 Standing SD Chibis on 3D Pink-White-Charcoal Pedestals */
+.gbp-form-stage {
+  margin-top: 1.4rem;
+  padding: 0.5rem 0.5rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+  align-items: end;
+}
+
+.gbp-form-stage__spot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gbp-form-stage__chibi {
+  position: relative;
+  z-index: 2;
+  width: min(148px, 100%);
+  height: 148px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: -20px;
+}
+
+.gbp-form-stage__chibi .card-sd-preview {
+  width: 100%;
+  height: 100%;
+}
+
+.gbp-form-stage__empty {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 1.8rem;
+}
+
+.gbp-form-stage__pedestal {
+  width: min(138px, 92%);
+  height: 36px;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    #4b484f 0%,
+    #4b484f 34%,
+    #ffffff 36%,
+    #ffffff 66%,
+    #ff2e6d 68%,
+    #e6195a 100%
+  );
+  box-shadow:
+    0 5px 0 #c7164e,
+    0 12px 20px rgba(38, 12, 18, 0.36);
+}
+
+@media (max-width: 767px) {
+  .gbp-form-folder-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gbp-form-panel {
+    border-radius: 0 0 16px 16px;
+    padding: 0.7rem;
+  }
+
+  .gbp-form-slots {
+    gap: 0.3rem;
+  }
+
+  .gbp-card-slot__band-mark,
+  .gbp-card-slot__attr {
+    width: 16px;
+    height: 16px;
+    font-size: 0.6rem;
+  }
+
+  .gbp-card-slot__lv {
+    display: none;
+  }
+
+  .gbp-form-bonus {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 12px;
+  }
+
+  .gbp-form-stage__chibi {
+    height: 82px;
+    margin-bottom: -12px;
+  }
+
+  .gbp-form-stage__pedestal {
+    height: 22px;
+  }
+}
