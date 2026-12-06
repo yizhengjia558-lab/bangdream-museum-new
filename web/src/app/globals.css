@@ -16711,27 +16711,32 @@ textarea:focus-visible {
 
 .gbp-card-slot__stars {
   position: absolute;
-  left: 4px;
-  bottom: 4px;
+  left: 3px;
+  bottom: 3px;
   display: flex;
   flex-direction: column-reverse;
-  line-height: 0.78;
+  align-items: center;
+  gap: 0;
   z-index: 3;
+  pointer-events: none;
 }
 
-.gbp-card-slot__stars i {
-  font-style: normal;
-  font-size: 0.74rem;
-  color: #ffd84a;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+.gbp-star-svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+  margin-top: -2.5px;
+  filter: drop-shadow(0 1px 1.8px rgba(34, 14, 46, 0.72));
 }
 
-.gbp-card-slot__stars--rainbow i {
-  background: linear-gradient(135deg, #ff7ab8 0%, #ffe66d 35%, #6ff5cc 68%, #7acbff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.75));
+.gbp-star-svg:last-child {
+  margin-top: 0;
+}
+
+.gbp-card-slot__stars--rainbow .gbp-star-svg {
+  filter:
+    drop-shadow(0 1px 1.6px rgba(48, 16, 68, 0.7))
+    drop-shadow(0 0 3px rgba(255, 160, 220, 0.55));
 }
 
 .gbp-card-slot__lv {
@@ -17362,11 +17367,12 @@ textarea:focus-visible {
   .gbp-card-slot__stars {
     left: 2px;
     bottom: 2px;
-    line-height: 0.68;
   }
 
-  .gbp-card-slot__stars i {
-    font-size: 0.56rem;
+  .gbp-star-svg {
+    width: 11px;
+    height: 11px;
+    margin-top: -2px;
   }
 
   .gbp-form-btn-group {

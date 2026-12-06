@@ -145,6 +145,62 @@ function AttrGlyph({ attr }: { attr?: string | null }) {
   );
 }
 
+function GbpStarDefs() {
+  return (
+    <svg width="0" height="0" style={{ position: "absolute", pointerEvents: "none" }} aria-hidden>
+      <defs>
+        <linearGradient id="gbp-star-rainbow-grad" x1="12%" y1="8%" x2="88%" y2="92%">
+          <stop offset="0%" stopColor="#ff6bb8" />
+          <stop offset="28%" stopColor="#ffe770" />
+          <stop offset="56%" stopColor="#6cf5d0" />
+          <stop offset="82%" stopColor="#73bfff" />
+          <stop offset="100%" stopColor="#c58aff" />
+        </linearGradient>
+        <linearGradient id="gbp-star-gold-grad" x1="18%" y1="6%" x2="82%" y2="94%">
+          <stop offset="0%" stopColor="#fff8be" />
+          <stop offset="48%" stopColor="#ffd338" />
+          <stop offset="100%" stopColor="#f59e0b" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
+function GbpStarStack({ count, trained }: { count: number; trained: boolean }) {
+  if (count <= 0) return null;
+  const fill = trained ? "url(#gbp-star-rainbow-grad)" : "url(#gbp-star-gold-grad)";
+  const innerStroke = trained ? "#d9468f" : "#c97400";
+  return (
+    <span
+      className={cn("gbp-card-slot__stars", trained && "gbp-card-slot__stars--rainbow")}
+      aria-hidden
+    >
+      {Array.from({ length: count }, (_, sIdx) => (
+        <svg key={sIdx} viewBox="0 0 24 24" className="gbp-star-svg">
+          <path
+            d="M12 2.1l2.85 5.95 6.52.88-4.76 4.55 1.18 6.48L12 16.82l-5.79 3.14 1.18-6.48-4.76-4.55 6.52-.88L12 2.1z"
+            fill="#ffffff"
+            stroke="#ffffff"
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M12 2.1l2.85 5.95 6.52.88-4.76 4.55 1.18 6.48L12 16.82l-5.79 3.14 1.18-6.48-4.76-4.55 6.52-.88L12 2.1z"
+            fill={fill}
+            stroke={innerStroke}
+            strokeWidth="0.95"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M12 4.6l1.45 3.3 3.45.45-2.55 2.35-.75-2.65L12 4.6z"
+            fill="rgba(255, 255, 255, 0.65)"
+          />
+        </svg>
+      ))}
+    </span>
+  );
+}
+
 function loadImg(src: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     const img = new window.Image();
@@ -610,6 +666,7 @@ export function FormationPageView() {
 
   return (
     <div className="museum-page gbp-form-page">
+      <GbpStarDefs />
       {/* Warm Coral-Red CiRCLE Live House Backdrop with diagonal watermark & stars */}
       <div className="gbp-form-bg" aria-hidden>
         <span className="gbp-form-bg__watermark">BanG Dream!</span>
@@ -748,19 +805,7 @@ export function FormationPageView() {
                                 <AttrGlyph attr={card.attribute} />
                               </span>
                             ) : null}
-                            {stars > 0 ? (
-                              <span
-                                className={cn(
-                                  "gbp-card-slot__stars",
-                                  trained && "gbp-card-slot__stars--rainbow"
-                                )}
-                                aria-hidden
-                              >
-                                {Array.from({ length: stars }, (_, sIdx) => (
-                                  <i key={sIdx}>★</i>
-                                ))}
-                              </span>
-                            ) : null}
+                            <GbpStarStack count={stars} trained={trained} />
                             <span className="gbp-card-slot__lv" aria-hidden>
                               Lv. {stars >= 5 ? 60 : stars === 4 ? 60 : stars === 3 ? 50 : 30}
                             </span>
@@ -1027,19 +1072,7 @@ export function FormationPageView() {
                           <AttrGlyph attr={c.attribute} />
                         </span>
                       ) : null}
-                      {stars > 0 ? (
-                        <span
-                          className={cn(
-                            "gbp-card-slot__stars",
-                            trained && "gbp-card-slot__stars--rainbow"
-                          )}
-                          aria-hidden
-                        >
-                          {Array.from({ length: stars }, (_, sIdx) => (
-                            <i key={sIdx}>★</i>
-                          ))}
-                        </span>
-                      ) : null}
+                      <GbpStarStack count={stars} trained={trained} />
                     </span>
                     <span className="formation-picker-card__meta">
                       <strong>{c.character_name_cn || c.character_name_jp}</strong>
