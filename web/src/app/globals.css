@@ -17082,8 +17082,8 @@ textarea:focus-visible {
 }
 
 .gbp-form-stage__chibi {
-  height: 156px !important;
-  margin-bottom: -18px !important;
+  height: 156px;
+  margin-bottom: -18px;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -17277,19 +17277,350 @@ textarea:focus-visible {
 
 /* ==========================================================================
    OFFICIAL BESTDORI BAND EMBLEM TILED BACKDROP (All 8 Bands + Character Pages)
+   Airy, sparse, low-contrast watermark so main artwork stays the clear hero.
    ========================================================================== */
 
 .band-skin-scope .band-skin-backdrop::after {
   inset: -16% !important;
   background-image: var(--band-emblem-url) !important;
   background-repeat: repeat !important;
-  background-size: 86px 86px !important;
+  background-size: 168px 168px !important;
   background-position: center !important;
   transform: rotate(-12deg);
-  opacity: 0.14;
-  filter: saturate(1.1);
+  opacity: 0.065;
+  filter: saturate(0.95);
+  -webkit-mask-image: radial-gradient(
+    ellipse 86% 78% at 50% 42%,
+    rgba(0, 0, 0, 0.32) 0%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 86% 78% at 50% 42%,
+    rgba(0, 0, 0, 0.32) 0%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
 }
 
 [data-theme="dark"] .band-skin-scope .band-skin-backdrop::after {
-  opacity: 0.11;
+  opacity: 0.055;
+}
+
+/* ==========================================================================
+   COMPLETE MOBILE PORTRAIT & LANDSCAPE ADAPTATION
+   Covers /formation/, Card Picker Modal, Band Strip, Quick Hub & More Sheet.
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .gbp-form-page {
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .gbp-form-shell {
+    width: calc(100% - 1rem);
+  }
+
+  .gbp-form-name-tab {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.45rem 0.65rem 0.4rem;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .gbp-form-name-box {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .gbp-form-name-input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .gbp-form-deck-bar {
+    width: 100%;
+    overflow-x: auto;
+    justify-content: space-between;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gbp-form-deck-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gbp-form-deck-pill {
+    flex: 0 0 auto;
+    padding: 0.18rem 0.5rem;
+  }
+
+  .gbp-card-slot__leader-ribbon {
+    top: -0.52rem;
+    padding: 0.05rem 0.45rem 0.05rem 0.32rem;
+    font-size: 0.62rem;
+  }
+
+  .gbp-card-slot__stars {
+    left: 2px;
+    bottom: 2px;
+    line-height: 0.68;
+  }
+
+  .gbp-card-slot__stars i {
+    font-size: 0.56rem;
+  }
+
+  .gbp-form-btn-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .gbp-form-soft-btn {
+    padding: 0.3rem 0.4rem;
+    font-size: 0.74rem;
+    text-align: center;
+  }
+
+  .gbp-form-dark-pill {
+    flex: 1 1 100%;
+    padding: 0.4rem 0.55rem;
+  }
+
+  .gbp-form-export-drawer .formation-picker-input {
+    width: 100%;
+  }
+
+  .gbp-form-stage {
+    margin-top: 0.9rem;
+    gap: 0.25rem;
+    padding: 0.25rem 0.15rem 0.65rem;
+  }
+
+  .gbp-form-stage__chibi {
+    height: 78px;
+    margin-bottom: -12px;
+  }
+
+  .gbp-form-stage__pedestal {
+    height: 20px;
+  }
+
+  .formation-picker-modal {
+    width: calc(100vw - 1rem);
+    max-height: 90dvh;
+    padding: 0.85rem;
+    gap: 0.6rem;
+    border-radius: 18px;
+  }
+
+  .formation-picker-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .formation-picker-filters .formation-picker-input {
+    grid-column: 1 / -1;
+  }
+
+  .formation-picker-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.45rem !important;
+  }
+
+  .formation-picker-clear {
+    min-height: 112px !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  /* Compact 2x2 More menu & scrollable search dropdown on short landscape screens */
+  .mobile-more-sheet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(112px, 1fr));
+    min-width: 236px;
+    gap: 0.3rem;
+  }
+
+  .mobile-more-sheet__link {
+    min-height: 38px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .global-search__dropdown {
+    max-height: 62dvh;
+    overflow-y: auto;
+  }
+
+  /* Homepage Quick Hub compact landscape height */
+  .home-quick-hub__card {
+    padding: 0.7rem 0.95rem;
+    border-radius: 16px;
+  }
+
+  /* Band detail: show all 5 members side-by-side cleanly in landscape */
+  .band-member-strip-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+    overflow-x: visible;
+    padding-inline: 0;
+  }
+
+  .band-member-strip-row__item {
+    flex: initial;
+    width: auto;
+    max-width: none;
+  }
+
+  .band-member-strip {
+    aspect-ratio: 3 / 4;
+    max-height: 225px;
+  }
+
+  .band-hot-chars-grid,
+  .character-hot-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  /* /formation/ Landscape — faithful horizontal GBP layout */
+  .gbp-form-page {
+    padding-bottom: calc(4.2rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .gbp-form-page > section {
+    padding-top: 3.6rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  .gbp-form-header {
+    margin-bottom: 0.5rem;
+  }
+
+  .gbp-form-folder-row {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  .gbp-form-name-tab {
+    width: auto;
+    padding: 0.35rem 0.6rem 0.3rem;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .gbp-form-deck-bar {
+    width: auto;
+    margin-bottom: 0.2rem;
+    padding: 0.22rem 0.32rem;
+  }
+
+  .gbp-form-deck-pill {
+    min-height: 26px;
+    padding: 0.14rem 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  .gbp-form-panel {
+    border-radius: 0 14px 14px 14px;
+    padding: 0.65rem 0.8rem;
+  }
+
+  .gbp-form-panel__main {
+    grid-template-columns: minmax(0, 1fr) 185px !important;
+    gap: 0.65rem;
+  }
+
+  .gbp-form-slots {
+    gap: 0.35rem;
+    padding-top: 0.25rem;
+  }
+
+  .gbp-form-bonus {
+    grid-template-columns: minmax(0, 1fr) 185px !important;
+    margin-top: 0.45rem;
+    border-radius: 999px;
+  }
+
+  .gbp-form-footer {
+    margin-top: 0.45rem;
+    gap: 0.4rem;
+  }
+
+  .gbp-form-btn-group {
+    width: auto;
+    display: flex;
+  }
+
+  .gbp-form-soft-btn {
+    min-height: 34px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.74rem;
+  }
+
+  .gbp-form-dark-pill {
+    flex: 1 1 260px;
+    padding: 0.25rem 0.45rem;
+  }
+
+  .gbp-form-stage {
+    margin-top: 0.65rem;
+    padding: 0.2rem 0.4rem 0.5rem;
+  }
+
+  .gbp-form-stage__chibi {
+    height: 92px;
+    margin-bottom: -14px;
+  }
+
+  .gbp-form-stage__pedestal {
+    height: 22px;
+  }
+
+  /* /formation/ Card Picker Modal in Landscape: single-row filters + 2 visible card rows */
+  .formation-picker-modal {
+    width: min(96vw, 860px);
+    max-height: 94dvh;
+    padding: 0.65rem 0.85rem;
+    gap: 0.45rem;
+    border-radius: 16px;
+  }
+
+  .formation-picker-head h3 {
+    font-size: 0.92rem;
+  }
+
+  .formation-picker-close {
+    width: 34px;
+    height: 34px;
+    font-size: 1.1rem;
+  }
+
+  .formation-picker-filters {
+    grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .formation-picker-filters .formation-picker-input {
+    grid-column: auto;
+  }
+
+  .formation-picker-input,
+  .formation-picker-select {
+    min-height: 34px;
+    padding: 0.22rem 0.45rem;
+    font-size: 0.74rem;
+    border-radius: 10px;
+  }
+
+  .formation-picker-grid {
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)) !important;
+    gap: 0.45rem !important;
+  }
+
+  .formation-picker-clear {
+    min-height: 96px !important;
+  }
 }
