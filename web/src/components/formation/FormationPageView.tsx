@@ -39,6 +39,15 @@ function makeDefaultDecks(): BandDeck[] {
   }));
 }
 
+function normalizeAttr(attr?: string | null): string {
+  const key = (attr || "").toLowerCase().trim();
+  if (key === "power" || key === "powerful") return "powerful";
+  if (key === "cool") return "cool";
+  if (key === "pure") return "pure";
+  if (key === "happy") return "happy";
+  return key;
+}
+
 function getCardArt(card: CardData): string {
   return card.trained_file || card.trained_image || card.untrained_file || card.untrained_image || "";
 }
@@ -310,7 +319,7 @@ export function FormationPageView() {
       vis += st.vis;
       if (c?.band_folder) bandCounts.set(c.band_folder, (bandCounts.get(c.band_folder) ?? 0) + 1);
       if (c?.attribute) {
-        const a = c.attribute.toLowerCase();
+        const a = normalizeAttr(c.attribute);
         attrCounts.set(a, (attrCounts.get(a) ?? 0) + 1);
       }
     }
@@ -322,7 +331,7 @@ export function FormationPageView() {
       if (!c) return 0;
       let bonus = 0;
       if (dominantBand && c.band_folder === dominantBand) bonus += 10;
-      if (dominantAttr && (c.attribute || "").toLowerCase() === dominantAttr) bonus += 5;
+      if (dominantAttr && normalizeAttr(c.attribute) === dominantAttr) bonus += 5;
       return bonus;
     });
 
@@ -408,7 +417,7 @@ export function FormationPageView() {
         if (!getCardArt(c)) return false;
         if (filterBand !== "all" && c.band_folder !== filterBand) return false;
         if (filterChar !== "all" && String(c.character_id) !== filterChar) return false;
-        if (filterAttr !== "all" && (c.attribute || "").toLowerCase() !== filterAttr) return false;
+        if (filterAttr !== "all" && normalizeAttr(c.attribute) !== filterAttr) return false;
         if (filterStar !== "all" && String(getCardStarCount(c)) !== filterStar) return false;
         if (q) {
           const hay = [c.card_name, c.card_name_jp, c.character_name_cn, c.character_name_jp, c.band]
