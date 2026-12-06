@@ -4615,20 +4615,38 @@ body.live2d-embed-route main {
   display: block;
   width: auto;
   height: auto;
-  max-width: min(96vw, 1200px);
-  max-height: min(92dvh, 100%);
+  max-width: min(96vw, 3840px);
+  max-height: min(90dvh, 2160px);
   object-fit: contain;
   object-position: center;
 }
 
 .card-detail-fullscreen-caption {
   margin: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   font-family: var(--font-subtitle-active);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.card-detail-fullscreen-quality {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 59, 114, 0.24);
+  border: 1px solid rgba(255, 130, 168, 0.55);
+  color: #fff0f5;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
 }
 
 .card-tile--interactive:hover {
@@ -7300,11 +7318,30 @@ body.card-detail-open .mobile-bottom-nav {
     flex-direction: column;
   }
 
-  .card-detail-image-btn {
+  .card-detail-image-btn,
+  .card-detail-compare {
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
     flex-direction: column;
+  }
+
+  .card-detail-compare__frame {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .card-detail-compare__pill {
+    bottom: 0.35rem;
+    padding: 0.14rem 0.45rem;
+    font-size: 0.56rem;
+  }
+
+  .card-detail-compare__handle {
+    width: 1.55rem;
+    height: 1.55rem;
+    font-size: 0.72rem;
   }
 
   .card-detail-image-frame {
@@ -7534,8 +7571,8 @@ body.card-detail-open .mobile-bottom-nav {
   }
 
   .card-detail-fullscreen-image {
-    max-width: min(92vw, 1200px);
-    max-height: min(86dvh, 100%);
+    max-width: min(96vw, 3840px);
+    max-height: min(86dvh, 2160px);
   }
 
   .card-detail-fullscreen-dynamic {
@@ -13221,11 +13258,17 @@ html[data-oshi-band] .music-player-mini {
 }
 
 .card-detail-compare {
+  flex: 1 1 auto;
   width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .card-detail-compare__frame {
   position: relative;
+  flex: 1 1 auto;
+  width: 100%;
   user-select: none;
   touch-action: none;
 }

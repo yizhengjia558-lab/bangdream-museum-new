@@ -20,6 +20,7 @@ import {
 } from "@/lib/cards";
 import { isCommunityEnabled, recordCardView } from "@/lib/community-api";
 import { getBandByFolder, getBandByName } from "@/lib/themes";
+import { getCached4K, upscaleImageTo4K, type Upscaled4KResult } from "@/lib/upscale-4k";
 import { assetUrl, cn } from "@/lib/utils";
 
 type KirafesPreviewMode = "static" | "dynamic";
@@ -97,6 +98,7 @@ export function CardDetailModal({
   const [trainingFlash, setTrainingFlash] = useState(0);
   const [compareMode, setCompareMode] = useState(false);
   const [comparePos, setComparePos] = useState(50);
+  const [fullscreen4K, setFullscreen4K] = useState<{ src: string; result: Upscaled4KResult } | null>(null);
 
   const availability = useMemo(
     () => (item ? getCardVariantAvailability(item.card) : { untrained: false, trained: false, both: false }),
@@ -115,11 +117,35 @@ export function CardDetailModal({
   }, [item, variant, availability.trained, availability.untrained]);
 
   const activeSrc = item ? getCardVariantSrc(item.card, effectiveVariant) : "";
+  const activeFullUrl = activeSrc ? assetUrl(activeSrc) : "";
   const activeKey = item ? displayKey(item.card.id, effectiveVariant) : "";
   const canRender = Boolean(item && (activeSrc || item.card.live2d_asset_bundle_name));
   const characterId = item?.card.character_id ?? 0;
   const accentColor = resolveCardAccent(item?.card, themeColor);
   const palette = useCardPalette(activeSrc, accentColor);
+
+  useEffect(() => {
+    if (!fullscreen || !activeFullUrl || showKirafesDynamic) return;
+    const cached = getCached4K(activeFullUrl);
+    if (cached) {
+      const raf = window.requestAnimationFrame(() =>
+        setFullscreen4K({ src: activeFullUrl, result: cached })
+      );
+      return () => window.cancelAnimationFrame(raf);
+    }
+
+    let cancelled = false;
+    void upscaleImageTo4K(activeFullUrl).then((result) => {
+      if (!cancelled && result) {
+        setFullscreen4K({ src: activeFullUrl, result });
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [fullscreen, activeFullUrl, showKirafesDynamic]);
+
+  const activeFullscreen4K = fullscreen4K?.src === activeFullUrl ? fullscreen4K.result : null;
 
   useEffect(() => {
     if (!item) return;
@@ -300,21 +326,26 @@ export function CardDetailModal({
                               src={getCardVariantSrc(item.card, "untrained")}
                               alt={`${cardName} (${t("card.beforeTraining")})`}
                               fill
-                              variant="thumb"
+                              variant="full"
                               progressive
+                              priority
                               className="card-detail-image object-contain"
                             />
                           </div>
                           <div
                             className="card-detail-compare__layer card-detail-compare__layer--top"
-                            style={{ clipPath: `inset(0 ${100 - comparePos}% 0 0)` }}
+                            style={{
+                              clipPath: `inset(0 ${100 - comparePos}% 0 0)`,
+                              WebkitClipPath: `inset(0 ${100 - comparePos}% 0 0)`,
+                            }}
                           >
                             <AssetImage
                               src={getCardVariantSrc(item.card, "trained")}
                               alt={`${cardName} (${t("card.afterTraining")})`}
                               fill
-                              variant="thumb"
+                              variant="full"
                               progressive
+                              priority
                               className="card-detail-image object-contain"
                             />
                           </div>
@@ -363,8 +394,9 @@ export function CardDetailModal({
                                 src={activeSrc}
                                 alt={cardName}
                                 fill
-                                variant="thumb"
+                                variant="full"
                                 progressive
+                                priority
                                 className="card-detail-image object-contain"
                               />
                             </motion.div>
@@ -655,20 +687,29 @@ export function CardDetailModal({
                     className="card-detail-fullscreen-image-wrap"
                     onClick={() => setFullscreen(false)}
                   >
-                    <AssetImage
-                      src={activeSrc}
+                    {/* eslint-disable-next-line @next/next/no-img-element -- 4K upscaled or lossless full-resolution preview */}
+                    <img
+                      src={activeFullscreen4K?.url ?? activeFullUrl}
                       alt={cardName}
-                      variant="full"
-                      progressive
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
                       className="card-detail-fullscreen-image"
                     />
                   </motion.div>
                 </AnimatePresence>
               )}
               <p className="card-detail-fullscreen-caption">
+                {!showKirafesDynamic ? (
+                  <span className="card-detail-fullscreen-quality">
+                    {activeFullscreen4K
+                      ? `4K UHD · ${activeFullscreen4K.width}×${activeFullscreen4K.height}`
+                      : "HD · 4K…"}
+                  </span>
+                ) : null}
                 {isKirafes && showKirafesDynamic
                   ? t("card.dynamicArt")
-                  : variant === "trained"
+                  : effectiveVariant === "trained"
                     ? t("card.afterTraining")
                     : t("card.beforeTraining")}{" "}
                 · {cardName}
