@@ -128,14 +128,22 @@ function serializePayload(payload: FavoritesPayload): string {
   });
 }
 
+function safeDecodeCookie(raw: string): string {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
 function readCookie(name: string): string | null {
   if (typeof document === "undefined") return null;
   const parts = document.cookie.split("; ");
   for (const part of parts) {
     const idx = part.indexOf("=");
     if (idx === -1) continue;
-    if (decodeURIComponent(part.slice(0, idx)) === name) {
-      return decodeURIComponent(part.slice(idx + 1));
+    if (safeDecodeCookie(part.slice(0, idx)) === name) {
+      return safeDecodeCookie(part.slice(idx + 1));
     }
   }
   return null;
@@ -143,28 +151,44 @@ function readCookie(name: string): string | null {
 
 function writeCookie(name: string, value: string, maxAgeSec = 60 * 60 * 24 * 400) {
   if (typeof document === "undefined") return;
+  const encodedValue = encodeURIComponent(value);
   // Keep under typical 4KB cookie limits; skip oversized payloads.
-  if (value.length > 3500) return;
-  document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)};path=/;max-age=${maxAgeSec};SameSite=Lax`;
+  if (encodedValue.length > 3500) return;
+  document.cookie = `${encodeURIComponent(name)}=${encodedValue};path=/;max-age=${maxAgeSec};SameSite=Lax`;
 }
+
+let cachedDbPromise: Promise<IDBDatabase | null> | null = null;
 
 function openFavoritesDb(): Promise<IDBDatabase | null> {
   if (typeof indexedDB === "undefined") return Promise.resolve(null);
-  return new Promise((resolve) => {
+  if (cachedDbPromise) return cachedDbPromise;
+  cachedDbPromise = new Promise((resolve) => {
     try {
       const req = indexedDB.open(FAVORITES_IDB_NAME, 1);
-      req.onerror = () => resolve(null);
+      req.onerror = () => {
+        cachedDbPromise = null;
+        resolve(null);
+      };
       req.onupgradeneeded = () => {
         const db = req.result;
         if (!db.objectStoreNames.contains(FAVORITES_IDB_STORE)) {
           db.createObjectStore(FAVORITES_IDB_STORE);
         }
       };
-      req.onsuccess = () => resolve(req.result);
+      req.onsuccess = () => {
+        const db = req.result;
+        db.onversionchange = () => {
+          db.close();
+          cachedDbPromise = null;
+        };
+        resolve(db);
+      };
     } catch {
+      cachedDbPromise = null;
       resolve(null);
     }
   });
+  return cachedDbPromise;
 }
 
 async function idbGet(key: string): Promise<string | null> {

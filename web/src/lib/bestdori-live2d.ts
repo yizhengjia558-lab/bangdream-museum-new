@@ -87,7 +87,9 @@ export async function createBestdoriLive2DModelJson(
   const modelJson: Cubism2ModelJson = {
     version: "Sample 1.0.0",
     model: refToProxyUrl(base.model, assetRegion),
-    textures: base.textures.map((texture) => refToProxyUrl(texture, assetRegion)),
+    textures: (Array.isArray(base.textures) ? base.textures : []).map((texture) =>
+      refToProxyUrl(texture, assetRegion)
+    ),
     motions,
     expressions,
     layout: { width: 2, center_x: 0, center_y: 0 },

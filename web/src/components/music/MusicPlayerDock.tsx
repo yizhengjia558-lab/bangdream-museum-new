@@ -263,7 +263,7 @@ export function MusicPlayerDock() {
                         <button
                           type="button"
                           className="music-player-queue__main"
-                          onClick={() => playSong(song, queue)}
+                          onClick={() => playSong(song)}
                         >
                           <span className="music-player-queue__index">
                             {active && playing ? "♪" : index + 1}

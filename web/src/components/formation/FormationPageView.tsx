@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BandBackButton } from "@/components/bands/BandBackButton";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { fetchCardsCatalog, fetchSongsCatalog, getCharacterSummaries } from "@/lib/data";
@@ -250,6 +250,9 @@ function StageChibiStand({
     }
 
     let cancelled = false;
+    const clearRaf = window.requestAnimationFrame(() => {
+      if (!cancelled) setDataUrl(null);
+    });
     const candidates = getCharacterSdCandidates(characterId, sdResourceName);
 
     void (async () => {
@@ -271,6 +274,7 @@ function StageChibiStand({
 
     return () => {
       cancelled = true;
+      window.cancelAnimationFrame(clearRaf);
     };
   }, [cacheKey, characterId, sdResourceName]);
 
@@ -309,6 +313,9 @@ export function FormationPageView() {
   const [searchText, setSearchText] = useState("");
   const [exporting, setExporting] = useState(false);
   const [toast, setToast] = useState("");
+  const [storageReady, setStorageReady] = useState(false);
+  const [hasStoredData, setHasStoredData] = useState(false);
+  const seededDefaultRef = useRef(false);
 
   const allMembers = useMemo(() => getCharacterSummaries(), []);
 
@@ -334,20 +341,50 @@ export function FormationPageView() {
   }, []);
 
   useEffect(() => {
+    let loadedValid = false;
+    let nextDecks: BandDeck[] | null = null;
+    let nextMain: number | null = null;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw) as Partial<StoredFormations>;
-      if (Array.isArray(parsed.decks) && parsed.decks.length === DECK_COUNT) {
-        const raf = window.requestAnimationFrame(() => {
-          setDecks(parsed.decks as BandDeck[]);
-          if (typeof parsed.mainDeck === "number") setMainDeckIdx(parsed.mainDeck);
-        });
-        return () => window.cancelAnimationFrame(raf);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<StoredFormations>;
+        if (Array.isArray(parsed.decks) && parsed.decks.length === DECK_COUNT) {
+          const fallbackDecks = makeDefaultDecks();
+          nextDecks = parsed.decks.map((d, idx) => {
+            const fb = fallbackDecks[idx];
+            const rawIds = Array.isArray(d?.cardIds) ? d.cardIds : fb.cardIds;
+            const cardIds = Array.from({ length: 5 }, (_, slot) =>
+              typeof rawIds[slot] === "string" && rawIds[slot] ? rawIds[slot] : null
+            );
+            return {
+              name: typeof d?.name === "string" ? d.name : fb.name,
+              cardIds,
+              favoriteSong: typeof d?.favoriteSong === "string" ? d.favoriteSong : fb.favoriteSong,
+              tagline: typeof d?.tagline === "string" ? d.tagline : fb.tagline,
+            };
+          });
+          if (
+            typeof parsed.mainDeck === "number" &&
+            Number.isInteger(parsed.mainDeck) &&
+            parsed.mainDeck >= 0 &&
+            parsed.mainDeck < DECK_COUNT
+          ) {
+            nextMain = parsed.mainDeck;
+          }
+          loadedValid = true;
+        }
       }
     } catch {
       /* ignore */
     }
+
+    const raf = window.requestAnimationFrame(() => {
+      if (nextDecks) setDecks(nextDecks);
+      if (nextMain !== null) setMainDeckIdx(nextMain);
+      setHasStoredData(loadedValid);
+      setStorageReady(true);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   const persist = (nextDecks: BandDeck[], nextMain = mainDeckIdx) => {
@@ -369,9 +406,9 @@ export function FormationPageView() {
   }, [catalog]);
 
   useEffect(() => {
+    if (!storageReady || hasStoredData || seededDefaultRef.current) return;
     if (!catalog || !catalog.length) return;
-    const isAllEmpty = decks.every((d) => d.cardIds.every((id) => !id));
-    if (!isAllEmpty) return;
+    seededDefaultRef.current = true;
 
     const popipaMembers = allMembers.filter((m) => m.band_folder === "PoppinParty").slice(0, 5);
     const pickedIds = popipaMembers.map((m) => {
@@ -384,6 +421,7 @@ export function FormationPageView() {
     if (pickedIds.some(Boolean)) {
       const raf = window.requestAnimationFrame(() => {
         setDecks((prev) => {
+          if (prev.some((d) => d.cardIds.some(Boolean))) return prev;
           const next = [...prev];
           next[0] = {
             ...next[0],
@@ -401,7 +439,21 @@ export function FormationPageView() {
       });
       return () => window.cancelAnimationFrame(raf);
     }
-  }, [allMembers, catalog, decks]);
+  }, [allMembers, catalog, storageReady, hasStoredData]);
+
+  useEffect(() => {
+    if (pickerSlot === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPickerSlot(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [pickerSlot]);
 
   const activeDeck = decks[activeDeckIdx] ?? decks[0];
   const slotCards = useMemo(
@@ -901,7 +953,9 @@ export function FormationPageView() {
                   value={activeDeck.favoriteSong}
                   onChange={(e) => updateActiveDeck({ favoriteSong: e.target.value })}
                 >
-                  <option value={activeDeck.favoriteSong}>{activeDeck.favoriteSong}</option>
+                  {!songs.some((s) => getSongTitle(s, locale) === activeDeck.favoriteSong) ? (
+                    <option value={activeDeck.favoriteSong}>{activeDeck.favoriteSong}</option>
+                  ) : null}
                   {songs.map((s) => {
                     const title = getSongTitle(s, locale);
                     return (

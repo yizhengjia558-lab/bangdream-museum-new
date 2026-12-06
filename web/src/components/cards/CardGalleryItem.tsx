@@ -17,12 +17,14 @@ export function CardGalleryItem({
   themeColor,
   highlight,
   onClick,
+  disableAnchorId = false,
 }: {
   item: CardDisplayItem;
   index: number;
   themeColor: string;
   highlight: boolean;
   onClick: () => void;
+  disableAnchorId?: boolean;
 }) {
   const { locale, t } = useLocale();
   const rarityLabel = getCardRarityLabel(item.card, locale);
@@ -32,7 +34,7 @@ export function CardGalleryItem({
 
   return (
     <li
-      id={`card-tile-${item.key}`}
+      id={disableAnchorId ? undefined : `card-tile-${item.key}`}
       className={cn(
         "card-gallery-item scroll-mt-28 card-gallery-item--static",
         highlight && "card-gallery-item--highlight",

@@ -397,11 +397,21 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!current) return;
     const onKey = (event: KeyboardEvent) => {
+      if (document.body.classList.contains("card-detail-open")) return;
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
         return;
       }
       if (event.code === "Space") {
+        if (
+          target &&
+          (target.tagName === "BUTTON" ||
+            target.tagName === "A" ||
+            target.tagName === "SELECT" ||
+            target.getAttribute("role") === "button")
+        ) {
+          return;
+        }
         event.preventDefault();
         togglePlay();
       } else if (event.code === "ArrowRight" && event.shiftKey) {
@@ -424,16 +434,18 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
 
   const playSong = useCallback(
     (song: SongData, nextQueue?: SongData[]) => {
-      const base =
-        nextQueue && nextQueue.length
-          ? nextQueue
-          : queueRef.current.some((item) => item.id === song.id)
-            ? plainQueueRef.current.length
-              ? plainQueueRef.current
-              : queueRef.current
-            : [song];
-      plainQueueRef.current = base;
-      const list = shuffleRef.current ? shuffleList(base, song.id) : base;
+      const hasExplicitQueue = Boolean(nextQueue && nextQueue.length);
+      const inExistingQueue = queueRef.current.some((item) => item.id === song.id);
+      let list: SongData[];
+      if (hasExplicitQueue && nextQueue) {
+        plainQueueRef.current = nextQueue;
+        list = shuffleRef.current ? shuffleList(nextQueue, song.id) : nextQueue;
+      } else if (inExistingQueue) {
+        list = queueRef.current;
+      } else {
+        plainQueueRef.current = [song];
+        list = [song];
+      }
 
       if (currentRef.current?.id === song.id && audioRef.current) {
         const audio = audioRef.current;
@@ -456,15 +468,13 @@ export function MusicPlayerProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleShuffle = useCallback(() => {
-    setShuffle((prev) => {
-      const next = !prev;
-      shuffleRef.current = next;
-      const plain = plainQueueRef.current.length ? plainQueueRef.current : queueRef.current;
-      const song = currentRef.current;
-      const list = next ? shuffleList(plain, song?.id) : [...plain];
-      setQueue(list);
-      return next;
-    });
+    const next = !shuffleRef.current;
+    shuffleRef.current = next;
+    const plain = plainQueueRef.current.length ? plainQueueRef.current : queueRef.current;
+    const song = currentRef.current;
+    const list = next ? shuffleList(plain, song?.id) : [...plain];
+    setShuffle(next);
+    setQueue(list);
   }, []);
 
   const removeFromQueue = useCallback(

@@ -21,9 +21,22 @@ export function CardTile({
 
   if (onClick) {
     return (
-      <button type="button" className={shellClass} style={style} onClick={onClick}>
+      <div
+        role="button"
+        tabIndex={0}
+        className={shellClass}
+        style={style}
+        onClick={onClick}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onClick();
+          }
+        }}
+      >
         {inner}
-      </button>
+      </div>
     );
   }
 

@@ -35,9 +35,23 @@ export function ChampionshipPageView() {
   const [cards, setCards] = useState<CardData[]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
-  const [month, setMonth] = useState(() =>
-    new Date().getUTCDate() >= 28 ? previousMonthKey() : currentMonthKey()
-  );
+  const [month, setMonth] = useState("");
+  const [monthOptions, setMonthOptions] = useState<string[]>([]);
+
+  useEffect(() => {
+    const d = new Date();
+    const initialMonth = d.getUTCDate() >= 28 ? previousMonthKey() : currentMonthKey();
+    const opts: string[] = [];
+    for (let i = 0; i < 6; i++) {
+      const x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - i, 1));
+      opts.push(x.toISOString().slice(0, 7));
+    }
+    const raf = window.requestAnimationFrame(() => {
+      setMonth(initialMonth);
+      setMonthOptions(opts);
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
 
   const members = useMemo(() => getCharacterSummaries(), []);
   const memberMap = useMemo(() => new Map(members.map((m) => [m.id, m])), [members]);
@@ -60,6 +74,7 @@ export function ChampionshipPageView() {
   }, []);
 
   useEffect(() => {
+    if (!month) return;
     let cancelled = false;
     void (async () => {
       if (!isCommunityEnabled()) {
@@ -84,16 +99,6 @@ export function ChampionshipPageView() {
       cancelled = true;
     };
   }, [month, t]);
-
-  const monthOptions = useMemo(() => {
-    const opts: string[] = [];
-    const d = new Date();
-    for (let i = 0; i < 6; i++) {
-      const x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - i, 1));
-      opts.push(x.toISOString().slice(0, 7));
-    }
-    return opts;
-  }, []);
 
   const cardChamps = data?.characterCardChamps ?? [];
   const podium = cardChamps.slice(0, 3);

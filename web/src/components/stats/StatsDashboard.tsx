@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -26,10 +26,16 @@ export function StatsDashboard() {
   const [error, setError] = useState(false);
   const [tokenInput, setTokenInput] = useState("");
   const [token, setToken] = useState("");
+  const reqIdRef = useRef(0);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const saved = sessionStorage.getItem(TOKEN_STORAGE_KEY) ?? "";
+    let saved = "";
+    try {
+      saved = sessionStorage.getItem(TOKEN_STORAGE_KEY) ?? "";
+    } catch {
+      /* ignore restricted storage */
+    }
     const raf = window.requestAnimationFrame(() => {
       setToken(saved);
       setTokenInput(saved);
@@ -41,7 +47,14 @@ export function StatsDashboard() {
     if (!communityEnabled) return;
     let cancelled = false;
     fetchCommunityPublicStats().then((result) => {
-      if (cancelled || !result) return;
+      if (cancelled) return;
+      if (!result) {
+        if (!enabled) {
+          setLoading(false);
+          setError(true);
+        }
+        return;
+      }
       setUsers(result.users);
       // When visitor analytics Worker is missing, still show views from community API.
       if (!enabled) {
@@ -50,6 +63,7 @@ export function StatsDashboard() {
           today: result.todayViews,
           updatedAt: result.updatedAt,
         });
+        setError(false);
         setLoading(false);
       }
     });
@@ -59,14 +73,13 @@ export function StatsDashboard() {
   }, [communityEnabled, enabled]);
 
   const loadStats = useCallback(async (adminToken?: string) => {
-    if (!enabled) {
-      setLoading(false);
-      return;
-    }
+    if (!enabled) return;
 
+    const reqId = ++reqIdRef.current;
     setLoading(true);
     setError(false);
     const result = await fetchVisitorStats(adminToken || undefined);
+    if (reqId !== reqIdRef.current) return;
     setLoading(false);
 
     if (!result) {
@@ -78,11 +91,12 @@ export function StatsDashboard() {
   }, [enabled]);
 
   useEffect(() => {
+    if (!enabled) return;
     const raf = window.requestAnimationFrame(() => {
       void loadStats(token);
     });
     return () => window.cancelAnimationFrame(raf);
-  }, [loadStats, token]);
+  }, [enabled, loadStats, token]);
 
   const maxDayCount = useMemo(() => {
     if (!stats || !isDetailedStats(stats) || !stats.days.length) return 1;
@@ -91,10 +105,17 @@ export function StatsDashboard() {
 
   const applyToken = () => {
     const trimmed = tokenInput.trim();
-    setToken(trimmed);
-    if (trimmed) sessionStorage.setItem(TOKEN_STORAGE_KEY, trimmed);
-    else sessionStorage.removeItem(TOKEN_STORAGE_KEY);
-    void loadStats(trimmed);
+    try {
+      if (trimmed) sessionStorage.setItem(TOKEN_STORAGE_KEY, trimmed);
+      else sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    } catch {
+      /* ignore restricted storage */
+    }
+    if (trimmed === token) {
+      void loadStats(trimmed);
+    } else {
+      setToken(trimmed);
+    }
   };
 
   if (!enabled && !communityEnabled) {
@@ -116,22 +137,32 @@ export function StatsDashboard() {
         <div className="pointer-events-none absolute inset-0 bloom-layer opacity-40" aria-hidden />
         <div className="relative page-container max-w-4xl">
           <SectionHeading title={t("analytics.title")} subtitle={t("analytics.subtitle")} />
-          <div className="stats-summary-grid">
-            <GlassPanel className="stats-metric p-6 sm:p-8">
-              <p className="stats-metric-label">{t("analytics.totalVisitors")}</p>
-              <p className="stats-metric-value">{(stats?.total ?? 0).toLocaleString()}</p>
+          {loading ? (
+            <GlassPanel className="stats-panel p-10 text-center">
+              <p className="text-sm text-[var(--text-secondary)]">{t("analytics.loading")}</p>
             </GlassPanel>
-            <GlassPanel className="stats-metric p-6 sm:p-8">
-              <p className="stats-metric-label">{t("analytics.todayVisitors")}</p>
-              <p className="stats-metric-value">{(stats?.today ?? 0).toLocaleString()}</p>
+          ) : error || !stats ? (
+            <GlassPanel className="stats-panel p-10 text-center">
+              <p className="text-sm text-[var(--text-secondary)]">{t("analytics.loadError")}</p>
             </GlassPanel>
-            {users !== null && (
+          ) : (
+            <div className="stats-summary-grid">
               <GlassPanel className="stats-metric p-6 sm:p-8">
-                <p className="stats-metric-label">{t("analytics.registeredUsers")}</p>
-                <p className="stats-metric-value">{users.toLocaleString()}</p>
+                <p className="stats-metric-label">{t("analytics.totalVisitors")}</p>
+                <p className="stats-metric-value">{stats.total.toLocaleString()}</p>
               </GlassPanel>
-            )}
-          </div>
+              <GlassPanel className="stats-metric p-6 sm:p-8">
+                <p className="stats-metric-label">{t("analytics.todayVisitors")}</p>
+                <p className="stats-metric-value">{stats.today.toLocaleString()}</p>
+              </GlassPanel>
+              {users !== null && (
+                <GlassPanel className="stats-metric p-6 sm:p-8">
+                  <p className="stats-metric-label">{t("analytics.registeredUsers")}</p>
+                  <p className="stats-metric-value">{users.toLocaleString()}</p>
+                </GlassPanel>
+              )}
+            </div>
+          )}
           <div className="mt-10 text-center">
             <Link href="/" className="stats-back-link">
               ← {t("nav.home")}

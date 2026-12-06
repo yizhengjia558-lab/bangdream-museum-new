@@ -97,7 +97,7 @@ export const BAND_THEMES: BandTheme[] = [
     slug: "pastel-palettes",
     id: "Pastel＊Palettes",
     name: "Pastel＊Palettes",
-    nameJp: "パステル＊パレttes",
+    nameJp: "パステル＊パレット",
     sloganEn: "Sparkle on Stage",
     bgTitle: "PASTEL PALETTES",
     tagline: "偶像之光，在舞台上绽放",

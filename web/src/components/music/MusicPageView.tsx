@@ -202,14 +202,14 @@ export function MusicPageView() {
 
   // If the selected year disappears after switching band, clear it.
   useEffect(() => {
-    if (yearFilter == null) return;
+    if (!songs || yearFilter == null) return;
     if (!years.includes(yearFilter)) {
       const params = new URLSearchParams(searchParams.toString());
       params.delete("year");
       const qs = params.toString();
       router.replace(qs ? `/music/?${qs}` : "/music/", { scroll: false });
     }
-  }, [yearFilter, years, router, searchParams]);
+  }, [songs, yearFilter, years, router, searchParams]);
 
   useEffect(() => {
     if (!current) return;
@@ -220,15 +220,17 @@ export function MusicPageView() {
     }
   }, [current, filtered, visible]);
 
+  const currentSongId = current?.id ?? null;
+
   useEffect(() => {
-    if (!current) return;
+    if (currentSongId == null) return;
     if (skipScrollRef.current) {
       skipScrollRef.current = false;
       return;
     }
-    const node = itemRefs.current.get(current.id);
+    const node = itemRefs.current.get(currentSongId);
     node?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [current?.id, playing]);
+  }, [currentSongId, playing]);
 
   function replaceParams(patch: Record<string, string | null>) {
     const params = new URLSearchParams(searchParams.toString());

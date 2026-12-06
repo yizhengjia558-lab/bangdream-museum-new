@@ -183,6 +183,7 @@ function formatReleaseDate(value: string, locale: string) {
     return new Intl.DateTimeFormat(locale === "ja" ? "ja-JP" : locale === "en" ? "en-US" : "zh-CN", {
       month: "short",
       day: "numeric",
+      timeZone: "UTC",
     }).format(date);
   } catch {
     return value.slice(5);

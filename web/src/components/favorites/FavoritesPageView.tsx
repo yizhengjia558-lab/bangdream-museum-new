@@ -41,7 +41,7 @@ function resolveFavoriteBand(item: CardDisplayItem): BandTheme | undefined {
 
 export function FavoritesPageView() {
   const { t, locale } = useLocale();
-  const { favorites, records, count: cardCount, reconcileWithDisplays, importFavorites } = useFavorites();
+  const { favorites, records, count: cardCount, ready, reconcileWithDisplays, importFavorites } = useFavorites();
   const {
     favoriteIds,
     playSong,
@@ -96,9 +96,9 @@ export function FavoritesPageView() {
   const allDisplays = useMemo(() => (catalog ? expandCardDisplays(catalog) : []), [catalog]);
 
   useEffect(() => {
-    if (!allDisplays.length) return;
+    if (!ready || !allDisplays.length) return;
     reconcileWithDisplays(allDisplays);
-  }, [allDisplays, reconcileWithDisplays]);
+  }, [ready, allDisplays, reconcileWithDisplays]);
 
   const favoriteDisplays = useMemo(() => {
     if (!allDisplays.length) return [];
@@ -118,10 +118,13 @@ export function FavoritesPageView() {
     return [...map.values()];
   }, [favoriteDisplays, locale, t]);
 
+  const effectiveBandFilter =
+    bandFilter !== "all" && availableBands.some((b) => b.slug === bandFilter) ? bandFilter : "all";
+
   const filteredCards = useMemo(() => {
     let base = favoriteDisplays;
-    if (bandFilter !== "all") {
-      base = base.filter((item) => (resolveFavoriteBand(item)?.slug ?? "other") === bandFilter);
+    if (effectiveBandFilter !== "all") {
+      base = base.filter((item) => (resolveFavoriteBand(item)?.slug ?? "other") === effectiveBandFilter);
     }
     if (!hasQuery || !catalog) return base;
     const favoriteCards = catalog.filter((card) =>
@@ -130,7 +133,7 @@ export function FavoritesPageView() {
     const matchedCards = filterCardsBySearch(favoriteCards, query, memberMap);
     const matchedIds = new Set(matchedCards.map((card) => card.id));
     return base.filter((display) => matchedIds.has(display.card.id));
-  }, [bandFilter, catalog, favoriteDisplays, hasQuery, memberMap, query]);
+  }, [effectiveBandFilter, catalog, favoriteDisplays, hasQuery, memberMap, query]);
 
   const favoriteSongs = useMemo(() => {
     if (!songs || favoriteIds.length === 0) return [];
@@ -223,7 +226,22 @@ export function FavoritesPageView() {
                       songs: favoriteIds,
                       updatedAt: Date.now(),
                     });
-                    void navigator.clipboard?.writeText(code).then(
+                    const openManualCopy = () => {
+                      setBackupInput(code);
+                      setBackupOpen(true);
+                      setBackupStatus(
+                        locale === "en"
+                          ? "Copy from box below"
+                          : locale === "ja"
+                            ? "下の欄からコピーしてください"
+                            : "请从下方输入框手动复制备份码"
+                      );
+                    };
+                    if (!navigator.clipboard?.writeText) {
+                      openManualCopy();
+                      return;
+                    }
+                    void navigator.clipboard.writeText(code).then(
                       () => {
                         setBackupStatus(
                           locale === "en"
@@ -234,17 +252,7 @@ export function FavoritesPageView() {
                         );
                         window.setTimeout(() => setBackupStatus(""), 2600);
                       },
-                      () => {
-                        setBackupInput(code);
-                        setBackupOpen(true);
-                        setBackupStatus(
-                          locale === "en"
-                            ? "Copy from box below"
-                            : locale === "ja"
-                              ? "下の欄からコピーしてください"
-                              : "请从下方输入框手动复制备份码"
-                        );
-                      }
+                      openManualCopy
                     );
                   }}
                 >
@@ -311,7 +319,7 @@ export function FavoritesPageView() {
                             })
                           : 0;
                         let addedSongs = 0;
-                        for (const sid of songIds) {
+                        for (const sid of new Set(songIds)) {
                           if (!isSongFavorite(sid)) {
                             toggleSongFavorite(sid);
                             addedSongs += 1;
@@ -356,7 +364,7 @@ export function FavoritesPageView() {
             <div className="favorites-band-filters" role="group" aria-label={t("costumes.filterBand")}>
               <button
                 type="button"
-                className={cn("music-page__chip", bandFilter === "all" && "music-page__chip--active")}
+                className={cn("music-page__chip", effectiveBandFilter === "all" && "music-page__chip--active")}
                 onClick={() => setBandFilter("all")}
               >
                 {t("costumes.allBands")} ({favoriteDisplays.length})
@@ -365,8 +373,8 @@ export function FavoritesPageView() {
                 <button
                   key={b.slug}
                   type="button"
-                  className={cn("music-page__chip", bandFilter === b.slug && "music-page__chip--active")}
-                  style={bandFilter === b.slug ? { borderColor: b.color } : undefined}
+                  className={cn("music-page__chip", effectiveBandFilter === b.slug && "music-page__chip--active")}
+                  style={effectiveBandFilter === b.slug ? { borderColor: b.color } : undefined}
                   onClick={() => setBandFilter(b.slug)}
                 >
                   <span

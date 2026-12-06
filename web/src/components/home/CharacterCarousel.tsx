@@ -12,11 +12,12 @@ export function CharacterCarousel({ characters }: { characters: CharacterSummary
   const featured = characters.slice(0, 12);
 
   useEffect(() => {
+    if (featured.length <= 1) return;
     const timer = setInterval(() => setIndex((i) => (i + 1) % featured.length), 4500);
     return () => clearInterval(timer);
   }, [featured.length]);
 
-  const current = featured[index];
+  const current = featured.length ? featured[index % featured.length] : undefined;
 
   return (
     <div className="relative h-[520px] w-full overflow-hidden rounded-[2rem] glass-strong">

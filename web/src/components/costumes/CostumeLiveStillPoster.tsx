@@ -25,7 +25,17 @@ export function CostumeLiveStillPoster({
   const [frame, setFrame] = useState<string | null>(() => getCostumeStill(assetBundleName));
   const [inView, setInView] = useState(false);
   const [hostEl, setHostEl] = useState<HTMLDivElement | null>(null);
+  const [triedProxy, setTriedProxy] = useState(false);
   const [thumbFailed, setThumbFailed] = useState(false);
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      setTriedProxy(false);
+      setThumbFailed(false);
+      setFrame(getCostumeStill(assetBundleName));
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [assetBundleName, costumeId]);
 
   useEffect(() => {
     if (!hostEl) return;
@@ -76,14 +86,14 @@ export function CostumeLiveStillPoster({
       ) : thumbDirect && !thumbFailed ? (
         // eslint-disable-next-line @next/next/no-img-element -- Bestdori costume icon while still generates
         <img
-          src={thumbDirect}
+          src={triedProxy && thumbProxy ? thumbProxy : thumbDirect}
           alt=""
           className="costume-tile__still-thumb"
           draggable={false}
           referrerPolicy="no-referrer"
-          onError={(e) => {
-            if (thumbProxy && e.currentTarget.src !== thumbProxy) {
-              e.currentTarget.src = thumbProxy;
+          onError={() => {
+            if (!triedProxy && thumbProxy) {
+              setTriedProxy(true);
               return;
             }
             setThumbFailed(true);

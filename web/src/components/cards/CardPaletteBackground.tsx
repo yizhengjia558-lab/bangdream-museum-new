@@ -27,11 +27,12 @@ export function CardPaletteBackground({
       return copy;
     });
 
-    requestAnimationFrame(() => {
+    const raf = requestAnimationFrame(() => {
       activeRef.current = next;
       setActiveLayer(next);
       lastGradient.current = gradient;
     });
+    return () => cancelAnimationFrame(raf);
   }, [gradient]);
 
   return (

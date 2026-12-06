@@ -26,15 +26,26 @@ function loadLive2DCore() {
     live2dCorePromise = new Promise<void>((resolve, reject) => {
       const existing = document.querySelector(`script[src="${LIVE2D_CORE_SRC}"]`);
       if (existing) {
-        existing.addEventListener("load", () => resolve());
-        existing.addEventListener("error", () => reject(new Error("Live2D core failed")));
+        existing.addEventListener("load", () => resolve(), { once: true });
+        existing.addEventListener(
+          "error",
+          () => {
+            live2dCorePromise = null;
+            reject(new Error("Live2D core failed"));
+          },
+          { once: true }
+        );
         return;
       }
       const script = document.createElement("script");
       script.src = LIVE2D_CORE_SRC;
       script.async = true;
       script.onload = () => resolve();
-      script.onerror = () => reject(new Error("Live2D core failed"));
+      script.onerror = () => {
+        live2dCorePromise = null;
+        script.remove();
+        reject(new Error("Live2D core failed"));
+      };
       document.head.appendChild(script);
     });
   }
@@ -72,11 +83,16 @@ function fitModelToStage(
   model.y = stageHeight - bottomInset - visualBottom;
 }
 
-function scheduleModelRefit(refit: () => void) {
+function scheduleModelRefit(refit: () => void): () => void {
   refit();
-  requestAnimationFrame(refit);
-  window.setTimeout(refit, 120);
-  window.setTimeout(refit, 480);
+  const rafId = requestAnimationFrame(refit);
+  const t1 = window.setTimeout(refit, 120);
+  const t2 = window.setTimeout(refit, 480);
+  return () => {
+    cancelAnimationFrame(rafId);
+    window.clearTimeout(t1);
+    window.clearTimeout(t2);
+  };
 }
 
 /** Reject empty/transparent WebGL reads so gallery doesn't cache a black frame. */
@@ -149,6 +165,7 @@ export function Live2DViewer({
     let revokeModelJson: (() => void) | null = null;
     let resizeObserver: ResizeObserver | null = null;
     let showcaseTimer: number | null = null;
+    let cancelRefitTimers: (() => void) | null = null;
     let detachViewport: (() => void) | null = null;
 
     async function mount() {
@@ -157,11 +174,17 @@ export function Live2DViewer({
 
       try {
         await loadLive2DCore();
+        if (cancelled) return;
         const { modelJsonUrl, revoke } = await createBestdoriLive2DModelJson(assetBundleName);
+        if (cancelled) {
+          revoke();
+          return;
+        }
         revokeModelJson = revoke;
 
         const PIXI = await import("pixi.js");
         const { Live2DModel } = await import("pixi-live2d-display/cubism2");
+        if (cancelled) return;
         Live2DModel.registerTicker(PIXI.Ticker);
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -193,7 +216,12 @@ export function Live2DViewer({
         host.replaceChildren();
         host.appendChild(canvas);
 
-        model = await Live2DModel.from(modelJsonUrl, { autoInteract: !still });
+        const loadedModel = await Live2DModel.from(modelJsonUrl, { autoInteract: !still });
+        if (cancelled) {
+          loadedModel.destroy();
+          return;
+        }
+        model = loadedModel;
 
         const motionGroups = model.internalModel.motionManager.definitions ?? {};
         const keys = Object.keys(motionGroups);
@@ -231,7 +259,7 @@ export function Live2DViewer({
         };
 
         refitRef.current = refit;
-        scheduleModelRefit(refit);
+        cancelRefitTimers = scheduleModelRefit(refit);
         app.stage.addChild(model);
 
         if (!still) {
@@ -305,6 +333,7 @@ export function Live2DViewer({
       cancelled = true;
       window.cancelAnimationFrame(raf);
       detachViewport?.();
+      cancelRefitTimers?.();
       refitRef.current = null;
       if (showcaseTimer != null) window.clearTimeout(showcaseTimer);
       resizeObserver?.disconnect();

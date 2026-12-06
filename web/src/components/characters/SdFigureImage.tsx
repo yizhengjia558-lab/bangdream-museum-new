@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SdSpriteFrame } from "@/components/characters/SdSpriteFrame";
 import { getCharacterSdCandidates, getSchoolUniformSdCandidates } from "@/lib/bestdori-assets";
 import { cn } from "@/lib/utils";
@@ -27,6 +27,14 @@ export function SdFigureImage({
   );
   const [urlIndex, setUrlIndex] = useState(0);
   const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      setUrlIndex(0);
+      setHidden(false);
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [characterId, sdResourceName, uniformOnly]);
 
   if (hidden || urlIndex >= urls.length) return null;
 

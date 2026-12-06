@@ -34,6 +34,13 @@ export function CostumeDetailModal({
   const [stageBg, setStageBg] = useState<StageBgId>("default");
   const [snapMsg, setSnapMsg] = useState("");
   const live2dHostRef = useRef<HTMLDivElement>(null);
+  const snapTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (snapTimerRef.current != null) window.clearTimeout(snapTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!card) return;
@@ -68,11 +75,16 @@ export function CostumeDetailModal({
         : card.character_name_cn || card.character_name_jp || "";
   const characterHref = characterId ? `/characters/${characterId}/` : null;
 
+  const flashSnapMsg = (msg: string) => {
+    setSnapMsg(msg);
+    if (snapTimerRef.current != null) window.clearTimeout(snapTimerRef.current);
+    snapTimerRef.current = window.setTimeout(() => setSnapMsg(""), 2000);
+  };
+
   const handleSnapshot = () => {
     const canvas = live2dHostRef.current?.querySelector("canvas");
     if (!canvas) {
-      setSnapMsg(locale === "en" ? "Live2D is still loading…" : locale === "ja" ? "読み込み中です…" : "Live2D 加载中，请稍候再试");
-      window.setTimeout(() => setSnapMsg(""), 2000);
+      flashSnapMsg(locale === "en" ? "Live2D is still loading…" : locale === "ja" ? "読み込み中です…" : "Live2D 加载中，请稍候再试");
       return;
     }
     try {
@@ -81,11 +93,9 @@ export function CostumeDetailModal({
       a.href = dataUrl;
       a.download = `${cardName || "live2d"}-costume.png`;
       a.click();
-      setSnapMsg(locale === "en" ? "Saved PNG!" : locale === "ja" ? "PNGを保存しました" : "已保存 PNG 截图！");
-      window.setTimeout(() => setSnapMsg(""), 2000);
+      flashSnapMsg(locale === "en" ? "Saved PNG!" : locale === "ja" ? "PNGを保存しました" : "已保存 PNG 截图！");
     } catch {
-      setSnapMsg(locale === "en" ? "Snapshot failed" : locale === "ja" ? "保存に失敗しました" : "截图导出失败");
-      window.setTimeout(() => setSnapMsg(""), 2000);
+      flashSnapMsg(locale === "en" ? "Snapshot failed" : locale === "ja" ? "保存に失敗しました" : "截图导出失败");
     }
   };
 

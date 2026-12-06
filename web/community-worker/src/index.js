@@ -107,15 +107,15 @@ async function verifyJwt(token, secret) {
   const parts = token.split(".");
   if (parts.length !== 3) return null;
   const [header, body, sig] = parts;
-  const key = await getJwtKey(secret);
-  const ok = await crypto.subtle.verify(
-    "HMAC",
-    key,
-    bytesFromB64url(sig),
-    new TextEncoder().encode(`${header}.${body}`)
-  );
-  if (!ok) return null;
   try {
+    const key = await getJwtKey(secret);
+    const ok = await crypto.subtle.verify(
+      "HMAC",
+      key,
+      bytesFromB64url(sig),
+      new TextEncoder().encode(`${header}.${body}`)
+    );
+    if (!ok) return null;
     const payload = JSON.parse(strFromB64url(body));
     if (!payload || typeof payload !== "object") return null;
     if (typeof payload.exp === "number" && payload.exp * 1000 < Date.now()) return null;
@@ -169,6 +169,14 @@ async function issueToken(env, user) {
   const now = Math.floor(Date.now() / 1000);
   const token = await signJwt({ sub: user.id, username: user.username, iat: now, exp: now + JWT_TTL_SEC }, env.JWT_SECRET);
   return { token, user: publicUser(user) };
+}
+
+function safeDecodeParam(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return null;
+  }
 }
 
 async function readJson(request) {
@@ -286,7 +294,12 @@ async function handleUpload(request, env) {
   if (auth.error) return auth.error;
   if (!env.MEDIA) return error("Media storage not configured", request, env, 500);
 
-  const form = await request.formData();
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return error("Invalid multipart form data", request, env, 400);
+  }
   const file = form.get("file");
   if (!file || typeof file === "string") return error("file required", request, env);
 
@@ -323,8 +336,8 @@ async function handleUpload(request, env) {
 
 async function handleMediaGet(request, env, key) {
   if (!env.MEDIA) return error("Not found", request, env, 404);
-  const decoded = decodeURIComponent(key);
-  if (decoded.includes("..")) return error("Not found", request, env, 404);
+  const decoded = safeDecodeParam(key);
+  if (!decoded || decoded.includes("..")) return error("Not found", request, env, 404);
   const obj = await env.MEDIA.get(decoded);
   if (!obj) return error("Not found", request, env, 404);
   const headers = new Headers(corsHeaders(request, env));
@@ -763,7 +776,9 @@ async function handleCharacterTopCards(request, env, characterId) {
 }
 
 async function handleBandTopCharacters(request, env, bandFolder) {
-  const folder = decodeURIComponent(bandFolder || "").slice(0, 64);
+  const decodedFolder = safeDecodeParam(bandFolder || "");
+  if (decodedFolder === null) return error("Invalid band", request, env, 400);
+  const folder = decodedFolder.slice(0, 64);
   if (!folder) return error("Invalid band", request, env);
   const url = new URL(request.url);
   const limit = Math.min(12, Math.max(1, Number(url.searchParams.get("limit")) || 3));
@@ -862,10 +877,11 @@ async function handleMonthlyChampionship(request, env) {
     });
   }
 
+  const currentMonth = monthKey();
   return json(
     {
       month,
-      isFinal: day >= 28 || month === previousMonthKey(),
+      isFinal: month < currentMonth || (month === currentMonth && day >= 28),
       characterCardChamps,
       bandCharacterChamps: [...bandBest.entries()].map(([bandFolder, v]) => ({
         bandFolder,
@@ -942,11 +958,11 @@ const worker = {
       }
 
       const cardCommentsMatch = url.pathname.match(/^\/cards\/([^/]+)\/comments$/);
-      if (cardCommentsMatch && request.method === "GET") {
-        return handleCardCommentsList(request, env, decodeURIComponent(cardCommentsMatch[1]));
-      }
-      if (cardCommentsMatch && request.method === "POST") {
-        return handleCardCommentCreate(request, env, decodeURIComponent(cardCommentsMatch[1]));
+      if (cardCommentsMatch && (request.method === "GET" || request.method === "POST")) {
+        const cardId = safeDecodeParam(cardCommentsMatch[1]);
+        if (!cardId) return error("Invalid card id", request, env, 400);
+        if (request.method === "GET") return handleCardCommentsList(request, env, cardId);
+        return handleCardCommentCreate(request, env, cardId);
       }
 
       const commentDeleteMatch = url.pathname.match(/^\/cards\/comments\/([a-zA-Z0-9]+)$/);
@@ -969,7 +985,9 @@ const worker = {
 
       const cardViewMatch = url.pathname.match(/^\/cards\/([^/]+)\/view$/);
       if (cardViewMatch && request.method === "POST") {
-        return handleCardView(request, env, decodeURIComponent(cardViewMatch[1]));
+        const cardId = safeDecodeParam(cardViewMatch[1]);
+        if (!cardId) return error("Invalid card id", request, env, 400);
+        return handleCardView(request, env, cardId);
       }
 
       const charTopCardsMatch = url.pathname.match(/^\/characters\/(\d+)\/top-cards$/);

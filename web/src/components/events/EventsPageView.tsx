@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -40,14 +40,19 @@ export function EventsPageView({ events }: { events: EventCatalogEntry[] }) {
   const search = useSearchParams();
   const initial = search.get("server") === "jp" ? "jp" : "cn";
   const [server, setServer] = useState<"cn" | "jp">(initial);
-  const [now] = useState(() => Date.now());
+  const [now, setNow] = useState<number | null>(null);
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => setNow(Date.now()));
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
 
   const list = useMemo(() => {
     return events
       .filter((event) => Boolean(event.schedules[server]))
       .map((event) => {
         const sk = event.schedules[server]!;
-        return { event, sk, status: statusOf(sk.startAt, sk.endAt, now) };
+        return { event, sk, status: now === null ? ("ended" as const) : statusOf(sk.startAt, sk.endAt, now) };
       })
       .sort((a, b) => {
         const rank = { active: 0, upcoming: 1, ended: 2 } as const;

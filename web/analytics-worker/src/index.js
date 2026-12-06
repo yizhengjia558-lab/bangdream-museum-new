@@ -2,7 +2,7 @@
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Allow-Headers": "Content-Type, X-Stats-Token",
   "Access-Control-Max-Age": "86400",
 };
 
@@ -109,11 +109,12 @@ async function writeFavorites(env, token, payload) {
 
 const worker = {
   async fetch(request, env) {
-    const url = new URL(request.url);
+    try {
+      const url = new URL(request.url);
 
-    if (request.method === "OPTIONS") {
-      return new Response(null, { headers: corsHeaders(request, env) });
-    }
+      if (request.method === "OPTIONS") {
+        return new Response(null, { headers: corsHeaders(request, env) });
+      }
 
     if (url.pathname === "/hit" && request.method === "POST") {
       let body = {};
@@ -204,7 +205,11 @@ const worker = {
       return json({ ok: true, count: keys.length, updatedAt }, request, env);
     }
 
-    return json({ error: "Not found" }, request, env, 404);
+      return json({ error: "Not found" }, request, env, 404);
+    } catch (err) {
+      console.error(err);
+      return json({ error: "Internal error" }, request, env, 500);
+    }
   },
 };
 

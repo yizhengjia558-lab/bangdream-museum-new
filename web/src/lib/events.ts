@@ -96,12 +96,21 @@ export function getEventsForServer(server: "jp" | "cn", mode: "active" | "all" =
       const aEnd = a.schedules[server]?.endAt || "";
       const bEnd = b.schedules[server]?.endAt || "";
       return bEnd.localeCompare(aEnd);
-    });
+    })
+    .map(withResolvedBanner);
 }
 
 export function resolveEventBanner(event: Pick<EventCatalogEntry, "banner" | "bannerRemote" | "id">): string {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") ?? "";
-  if (event.banner) return `${basePath}${event.banner}`;
+  if (event.banner) {
+    if (event.banner.startsWith("http://") || event.banner.startsWith("https://")) {
+      return event.banner;
+    }
+    if (basePath && event.banner.startsWith(`${basePath}/`)) {
+      return event.banner;
+    }
+    return `${basePath}${event.banner}`;
+  }
   if (event.bannerRemote) return `${basePath}/bestdori-assets/${event.bannerRemote}`;
   return "";
 }

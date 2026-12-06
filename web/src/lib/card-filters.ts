@@ -78,10 +78,10 @@ export function filterCards(cards: CardData[], filters: CardFilterState): CardDa
   if (isEmptyFilters(filters)) return cards;
 
   return cards.filter((card) => {
-    if (filters.bands.length && card.band && !filters.bands.includes(card.band as BandFilterId)) {
+    if (filters.bands.length && (!card.band || !filters.bands.includes(card.band as BandFilterId))) {
       return false;
     }
-    if (filters.members.length && card.character_id && !filters.members.includes(card.character_id)) {
+    if (filters.members.length && (!card.character_id || !filters.members.includes(card.character_id))) {
       return false;
     }
     if (filters.stars.length) {

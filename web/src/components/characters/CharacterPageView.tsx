@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { expandCardDisplays } from "@/lib/cards";
 import { CharacterCardArchive } from "@/components/characters/CharacterCardArchive";
@@ -32,6 +32,14 @@ export function CharacterPageView({
   const displays = useMemo(() => expandCardDisplays(character.cards), [character.cards]);
   const [visible, setVisible] = useState(16);
   const [highlightKey, setHighlightKey] = useState<string | null>(null);
+  const jumpTimersRef = useRef<number[]>([]);
+
+  const clearJumpTimers = useCallback(() => {
+    jumpTimersRef.current.forEach((id) => window.clearTimeout(id));
+    jumpTimersRef.current = [];
+  }, []);
+
+  useEffect(() => clearJumpTimers, [clearJumpTimers]);
 
   const featuredCards = character.cards.filter((c) => c.rarity.includes("4") || c.rarity.includes("5")).slice(0, 6);
   const featured = expandCardDisplays(featuredCards);
@@ -41,21 +49,29 @@ export function CharacterPageView({
       const index = displays.findIndex((d) => d.key === key);
       if (index < 0) return;
 
+      clearJumpTimers();
       setVisible((v) => Math.max(v, index + 1));
       setHighlightKey(key);
 
-      window.setTimeout(() => {
-        document.getElementById("character-archive")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        window.setTimeout(() => {
-          document.getElementById(`card-tile-${key}`)?.scrollIntoView({
+      const t1 = window.setTimeout(() => {
+        const archiveEl = document.getElementById("character-archive");
+        archiveEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const t2 = window.setTimeout(() => {
+          const target =
+            archiveEl?.querySelector(`[id="card-tile-${CSS.escape(key)}"]`) ??
+            document.getElementById(`card-tile-${key}`);
+          target?.scrollIntoView({
             behavior: "smooth",
             block: "center",
           });
-          window.setTimeout(() => setHighlightKey(null), 2600);
+          const t3 = window.setTimeout(() => setHighlightKey(null), 2600);
+          jumpTimersRef.current.push(t3);
         }, 280);
+        jumpTimersRef.current.push(t2);
       }, 80);
+      jumpTimersRef.current.push(t1);
     },
-    [displays]
+    [displays, clearJumpTimers]
   );
 
   const jumpToCardId = useCallback(
@@ -130,6 +146,7 @@ export function CharacterPageView({
                 index={i}
                 themeColor={primary}
                 highlight={false}
+                disableAnchorId
                 onClick={() => jumpToCard(item.key)}
               />
             ))}

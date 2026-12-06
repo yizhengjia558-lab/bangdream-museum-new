@@ -44,6 +44,7 @@ function formatBirthday(md: string, locale: Locale) {
     return new Intl.DateTimeFormat(locale === "ja" ? "ja-JP" : locale === "en" ? "en-US" : "zh-CN", {
       month: "short",
       day: "numeric",
+      timeZone: "UTC",
     }).format(new Date(Date.UTC(2020, mm - 1, dd)));
   } catch {
     return md;

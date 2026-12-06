@@ -34,11 +34,17 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [oshiBand, setOshiBandState] = useState<OshiBandId>("default");
 
   useEffect(() => {
-    const stored = localStorage.getItem("bd-theme") as Theme | null;
+    let stored: Theme | null = null;
+    let storedOshi: string | null = null;
+    try {
+      stored = localStorage.getItem("bd-theme") as Theme | null;
+      storedOshi = localStorage.getItem(OSHI_STORAGE_KEY);
+    } catch {
+      /* ignore restricted storage */
+    }
     const nextTheme: Theme = stored === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", nextTheme);
 
-    const storedOshi = localStorage.getItem(OSHI_STORAGE_KEY);
     const nextOshi: OshiBandId = isValidOshiBand(storedOshi) ? storedOshi : "default";
     applyOshiAttribute(nextOshi);
 
@@ -52,7 +58,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const toggleTheme = () => {
     setTheme((prev) => {
       const next = prev === "light" ? "dark" : "light";
-      localStorage.setItem("bd-theme", next);
+      try {
+        localStorage.setItem("bd-theme", next);
+      } catch {
+        /* ignore restricted storage */
+      }
       document.documentElement.setAttribute("data-theme", next);
       return next;
     });

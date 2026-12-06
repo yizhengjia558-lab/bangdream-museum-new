@@ -42,8 +42,12 @@ function payloadOf(keys: string[], records: FavoriteRecord[], updatedAt = Date.n
 }
 
 export function FavoritesProvider({ children }: { children: React.ReactNode }) {
-  const [favorites, setFavorites] = useState<string[]>([]);
-  const [records, setRecords] = useState<FavoriteRecord[]>([]);
+  const [store, setStore] = useState<{ keys: string[]; records: FavoriteRecord[] }>({
+    keys: [],
+    records: [],
+  });
+  const favorites = store.keys;
+  const records = store.records;
   const [ready, setReady] = useState(false);
   const hydratedRef = useRef(false);
   const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -64,8 +68,7 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
     (next: FavoritesPayload, opts?: { syncCloud?: boolean }) => {
       latestRef.current = next;
       skipNextPersistRef.current = true;
-      setFavorites(next.keys);
-      setRecords(next.records);
+      setStore({ keys: next.keys, records: next.records });
       void persist(next, opts);
     },
     [persist]
@@ -104,37 +107,41 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
       skipNextPersistRef.current = false;
       return;
     }
-    const next = payloadOf(favorites, records, Date.now());
+    const next = payloadOf(store.keys, store.records, Date.now());
     void persist(next);
-  }, [favorites, records, ready, persist]);
+  }, [store, ready, persist]);
 
   const isFavorite = useCallback((key: string) => favorites.includes(key), [favorites]);
 
   const toggleFavorite = useCallback((key: string, card?: CardData, variant?: CardVariant) => {
-    setFavorites((prevKeys) => {
-      const exists = prevKeys.includes(key);
-      const nextKeys = exists ? prevKeys.filter((k) => k !== key) : [...prevKeys, key];
-
-      setRecords((prevRecords) => {
-        if (exists) return prevRecords.filter((r) => r.key !== key);
-        const record =
-          card && variant
-            ? makeFavoriteRecord(card, variant)
-            : prevRecords.find((r) => r.key === key) || {
-                key,
-                variant: key.endsWith("-trained") ? ("trained" as const) : ("untrained" as const),
-                cardId: key.replace(/-(untrained|trained)$/, ""),
-              };
-        return [...prevRecords.filter((r) => r.key !== key), record];
-      });
-
-      return nextKeys;
+    setStore((prev) => {
+      const exists = prev.keys.includes(key);
+      if (exists) {
+        return {
+          keys: prev.keys.filter((k) => k !== key),
+          records: prev.records.filter((r) => r.key !== key),
+        };
+      }
+      const record =
+        card && variant
+          ? makeFavoriteRecord(card, variant)
+          : prev.records.find((r) => r.key === key) || {
+              key,
+              variant: key.endsWith("-trained") ? ("trained" as const) : ("untrained" as const),
+              cardId: key.replace(/-(untrained|trained)$/, ""),
+            };
+      return {
+        keys: [...prev.keys, key],
+        records: [...prev.records.filter((r) => r.key !== key), record],
+      };
     });
   }, []);
 
   const removeFavorite = useCallback((key: string) => {
-    setFavorites((prev) => prev.filter((k) => k !== key));
-    setRecords((prev) => prev.filter((r) => r.key !== key));
+    setStore((prev) => ({
+      keys: prev.keys.filter((k) => k !== key),
+      records: prev.records.filter((r) => r.key !== key),
+    }));
   }, []);
 
   const reconcileWithDisplays = useCallback(

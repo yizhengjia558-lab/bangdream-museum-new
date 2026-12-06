@@ -106,8 +106,17 @@ export function CardDetailModal({
   const isKirafes = item?.card.card_kind === "kirafes";
   const showKirafesDynamic = Boolean(isKirafes && kirafesMode === "dynamic");
 
-  const activeSrc = item ? getCardVariantSrc(item.card, variant) : "";
-  const activeKey = item ? displayKey(item.card.id, variant) : "";
+  const effectiveVariant: CardVariant = useMemo(() => {
+    if (!item) return variant;
+    if (getCardVariantSrc(item.card, variant)) return variant;
+    if (availability.trained) return "trained";
+    if (availability.untrained) return "untrained";
+    return variant;
+  }, [item, variant, availability.trained, availability.untrained]);
+
+  const activeSrc = item ? getCardVariantSrc(item.card, effectiveVariant) : "";
+  const activeKey = item ? displayKey(item.card.id, effectiveVariant) : "";
+  const canRender = Boolean(item && (activeSrc || item.card.live2d_asset_bundle_name));
   const characterId = item?.card.character_id ?? 0;
   const accentColor = resolveCardAccent(item?.card, themeColor);
   const palette = useCardPalette(activeSrc, accentColor);
@@ -126,13 +135,17 @@ export function CardDetailModal({
     return () => window.cancelAnimationFrame(raf);
   }, [item, availability.both, availability.trained, availability.untrained]);
 
+  const itemCardId = item?.card.id;
+  const itemCardCharId = item?.card.character_id;
+  const itemCardBandFolder = item?.card.band_folder;
+
   useEffect(() => {
-    if (!item || !isCommunityEnabled()) return;
-    void recordCardView(item.card.id, {
-      characterId: item.card.character_id ?? characterId,
-      bandFolder: item.card.band_folder ?? "",
+    if (!itemCardId || !isCommunityEnabled()) return;
+    void recordCardView(itemCardId, {
+      characterId: itemCardCharId ?? characterId,
+      bandFolder: itemCardBandFolder ?? "",
     });
-  }, [item?.card.id, item?.card.character_id, item?.card.band_folder, characterId]);
+  }, [itemCardId, itemCardCharId, itemCardBandFolder, characterId]);
 
   const navIndex = useMemo(
     () => (item && items.length ? items.findIndex((entry) => entry.key === item.key) : -1),
@@ -151,7 +164,7 @@ export function CardDetailModal({
   };
 
   useEffect(() => {
-    if (!item) return;
+    if (!canRender) return;
     document.body.classList.add("card-detail-open");
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -159,10 +172,10 @@ export function CardDetailModal({
       document.body.classList.remove("card-detail-open");
       document.body.style.overflow = prevOverflow;
     };
-  }, [item]);
+  }, [canRender]);
 
   useEffect(() => {
-    if (!item) return;
+    if (!canRender) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (isTypingTarget(e.target)) return;
 
@@ -207,11 +220,10 @@ export function CardDetailModal({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [item, fullscreen, onClose, canNavigate, navIndex, items, onSelectItem, availability.both, showKirafesDynamic]);
+  }, [canRender, fullscreen, onClose, canNavigate, navIndex, items, onSelectItem, availability.both, showKirafesDynamic]);
 
   // Allow opening from costume gallery even when image paths are missing but Live2D exists.
-  if (!item) return null;
-  if (!activeSrc && !item.card.live2d_asset_bundle_name) return null;
+  if (!item || !canRender) return null;
 
   const showToggle = availability.both;
   const cardName = getCardName(item.card, locale);
@@ -428,7 +440,8 @@ export function CardDetailModal({
                                   variant === mode && "card-detail-variant-btn--active"
                                 )}
                                 onClick={() => {
-                                  if (variant !== mode) {
+                                  setCompareMode(false);
+                                  if (effectiveVariant !== mode) {
                                     setVariant(mode);
                                     setTrainingFlash((n) => n + 1);
                                   }

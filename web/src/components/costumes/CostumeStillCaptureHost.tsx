@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getCostumeStill, setCostumeStill } from "@/lib/costume-still-cache";
 
 const Live2DViewer = dynamic(
@@ -52,40 +52,49 @@ export function requestCostumeStill(bundle: string): Promise<string | null> {
  */
 export function CostumeStillCaptureHost() {
   const [job, setJob] = useState<Job | null>(null);
+  const activeJobRef = useRef<Job | null>(null);
 
-  useEffect(() => {
-    const takeNext = () => {
-      setJob((current) => {
-        if (current) return current;
-        while (queue.length) {
-          const next = queue.shift()!;
-          const cached = getCostumeStill(next.bundle);
-          if (cached) {
-            next.resolve(cached);
-            continue;
-          }
-          return next;
-        }
-        return null;
-      });
-    };
-
-    pumpListeners.add(takeNext);
-    takeNext();
-    return () => {
-      pumpListeners.delete(takeNext);
-    };
+  const takeNext = useCallback(() => {
+    if (activeJobRef.current) return;
+    while (queue.length) {
+      const next = queue.shift()!;
+      const cached = getCostumeStill(next.bundle);
+      if (cached) {
+        next.resolve(cached);
+        continue;
+      }
+      activeJobRef.current = next;
+      setJob(next);
+      return;
+    }
   }, []);
 
-  const finish = (url: string | null) => {
-    setJob((current) => {
-      if (!current) return null;
+  useEffect(() => {
+    pumpListeners.add(takeNext);
+    const raf = window.requestAnimationFrame(takeNext);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      pumpListeners.delete(takeNext);
+      const pending = activeJobRef.current;
+      activeJobRef.current = null;
+      if (pending) {
+        pending.resolve(null);
+      }
+    };
+  }, [takeNext]);
+
+  const finish = useCallback(
+    (url: string | null) => {
+      const current = activeJobRef.current;
+      if (!current) return;
+      activeJobRef.current = null;
+      setJob(null);
       if (url) setCostumeStill(current.bundle, url);
       current.resolve(url);
       queueMicrotask(emitPump);
-      return null;
-    });
-  };
+    },
+    []
+  );
 
   if (!job) return null;
 

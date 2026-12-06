@@ -46,7 +46,7 @@ export function HeroBannerCarousel({
 
   if (!slides.length) return null;
 
-  const slide = slides[index];
+  const slide = slides[index % slides.length];
   const activeCover = randomCovers[slide.band.slug] || slide.coverImage;
 
   return (
