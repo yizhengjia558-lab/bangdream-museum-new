@@ -17044,3 +17044,73 @@ textarea:focus-visible {
     height: 22px;
   }
 }
+
+/* ==========================================================================
+   GBP FORMATION POLISH: Dreamy CiRCLE Backdrop, Frameless Chibis & Full Art Picker
+   ========================================================================== */
+
+.gbp-form-page {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 138, 178, 0.34), transparent 52%),
+    radial-gradient(ellipse at 82% 18%, rgba(162, 196, 255, 0.32), transparent 52%),
+    linear-gradient(180deg, #fff2f7 0%, #ffe6f0 55%, #f5eeff 100%) !important;
+}
+
+[data-theme="dark"] .gbp-form-page {
+  background:
+    radial-gradient(ellipse at 22% 12%, rgba(255, 90, 140, 0.24), transparent 52%),
+    radial-gradient(ellipse at 78% 18%, rgba(120, 140, 255, 0.22), transparent 54%),
+    linear-gradient(180deg, #1b1328 0%, #241735 58%, #1a1529 100%) !important;
+}
+
+.gbp-form-bg__watermark {
+  color: rgba(255, 90, 140, 0.08) !important;
+}
+
+[data-theme="dark"] .gbp-form-bg__watermark {
+  color: rgba(255, 220, 240, 0.05) !important;
+}
+
+.gbp-form-bg__floor {
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    rgba(255, 110, 155, 0.2) 0%,
+    rgba(255, 110, 155, 0.05) 55%,
+    transparent 80%
+  ) !important;
+  border-top: 0 !important;
+}
+
+.gbp-form-stage__chibi {
+  height: 156px !important;
+  margin-bottom: -18px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.gbp-form-stage__chibi-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 6px 10px rgba(38, 18, 42, 0.28));
+  pointer-events: none;
+  user-select: none;
+}
+
+.formation-picker-count {
+  margin-left: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cd-ink-soft);
+}
+
+.formation-picker-card__art {
+  background: color-mix(in srgb, var(--cd-ink) 8%, var(--cd-cream));
+  padding: 3px;
+}
+
+[data-theme="dark"] .formation-picker-card__art {
+  background: #14101e;
+}

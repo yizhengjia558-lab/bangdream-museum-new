@@ -3,12 +3,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { BandBackButton } from "@/components/bands/BandBackButton";
-import { CardSdFigurePreview } from "@/components/characters/CharacterChibiAvatar";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { fetchCardsCatalog, fetchSongsCatalog, getCharacterSummaries } from "@/lib/data";
 import { getCardAttrColor, getCardStarCount } from "@/lib/card-attrs";
 import { getBandName, getCardName, getCharacterName } from "@/lib/i18n/display";
 import { cardImageUrl } from "@/lib/card-image";
+import { getCharacterSdCandidates } from "@/lib/bestdori-assets";
+import { extractAllSdPoses, SD_DEFAULT_POSE } from "@/lib/sd-sheet";
 import { getSongTitle } from "@/lib/songs";
 import { BAND_THEMES } from "@/lib/themes";
 import type { CardData, SongData } from "@/lib/data-types";
@@ -114,6 +115,71 @@ function drawRoundedRect(
   ctx.closePath();
 }
 
+const chibiCache = new Map<string, string>();
+
+function StageChibiStand({
+  characterId,
+  sdResourceName,
+  alt,
+}: {
+  characterId: number;
+  sdResourceName?: string | null;
+  alt: string;
+}) {
+  const cacheKey = `${characterId}:${sdResourceName || "default"}`;
+  const [dataUrl, setDataUrl] = useState<string | null>(() => chibiCache.get(cacheKey) ?? null);
+
+  useEffect(() => {
+    const cached = chibiCache.get(cacheKey);
+    if (cached) {
+      const raf = window.requestAnimationFrame(() => setDataUrl(cached));
+      return () => window.cancelAnimationFrame(raf);
+    }
+
+    let cancelled = false;
+    const candidates = getCharacterSdCandidates(characterId, sdResourceName);
+
+    void (async () => {
+      for (const url of candidates) {
+        try {
+          const poses = await extractAllSdPoses(url, [SD_DEFAULT_POSE], 360);
+          const hit = poses[0]?.dataUrl;
+          if (hit) {
+            chibiCache.set(cacheKey, hit);
+            if (!cancelled) setDataUrl(hit);
+            return;
+          }
+        } catch {
+          // try next candidate
+        }
+      }
+      if (!cancelled) setDataUrl(null);
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [cacheKey, characterId, sdResourceName]);
+
+  if (!dataUrl) {
+    return (
+      <span className="gbp-form-stage__empty" aria-hidden>
+        ★
+      </span>
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={dataUrl}
+      alt={alt}
+      className="gbp-form-stage__chibi-img"
+      draggable={false}
+    />
+  );
+}
+
 export function FormationPageView() {
   const { locale, t } = useLocale();
   const [catalog, setCatalog] = useState<CardData[] | null>(null);
@@ -126,6 +192,7 @@ export function FormationPageView() {
   const [filterBand, setFilterBand] = useState<string>("all");
   const [filterChar, setFilterChar] = useState<string>("all");
   const [filterAttr, setFilterAttr] = useState<string>("all");
+  const [filterStar, setFilterStar] = useState<string>("all");
   const [searchText, setSearchText] = useState("");
   const [exporting, setExporting] = useState(false);
   const [toast, setToast] = useState("");
@@ -333,7 +400,7 @@ export function FormationPageView() {
     updateActiveDeck({ cardIds: [null, null, null, null, null] });
   };
 
-  const pickerCards = useMemo(() => {
+  const pickerCardsAll = useMemo(() => {
     if (!catalog || pickerSlot === null) return [];
     const q = searchText.trim().toLowerCase();
     return catalog
@@ -342,6 +409,7 @@ export function FormationPageView() {
         if (filterBand !== "all" && c.band_folder !== filterBand) return false;
         if (filterChar !== "all" && String(c.character_id) !== filterChar) return false;
         if (filterAttr !== "all" && (c.attribute || "").toLowerCase() !== filterAttr) return false;
+        if (filterStar !== "all" && String(getCardStarCount(c)) !== filterStar) return false;
         if (q) {
           const hay = [c.card_name, c.card_name_jp, c.character_name_cn, c.character_name_jp, c.band]
             .filter(Boolean)
@@ -351,9 +419,10 @@ export function FormationPageView() {
         }
         return true;
       })
-      .sort((a, b) => getCardStarCount(b) - getCardStarCount(a))
-      .slice(0, 60);
-  }, [catalog, pickerSlot, filterBand, filterChar, filterAttr, searchText]);
+      .sort((a, b) => getCardStarCount(b) - getCardStarCount(a));
+  }, [catalog, pickerSlot, filterBand, filterChar, filterAttr, filterStar, searchText]);
+
+  const pickerCards = useMemo(() => pickerCardsAll.slice(0, 120), [pickerCardsAll]);
 
   const exportNamecardPng = async () => {
     if (exporting) return;
@@ -767,7 +836,7 @@ export function FormationPageView() {
               <div key={i} className="gbp-form-stage__spot">
                 <div className="gbp-form-stage__chibi">
                   {card?.character_id ? (
-                    <CardSdFigurePreview
+                    <StageChibiStand
                       characterId={card.character_id}
                       sdResourceName={card.sd_resource_name}
                       alt={card.character_name_cn || card.character_name_jp || ""}
@@ -798,6 +867,7 @@ export function FormationPageView() {
             <div className="formation-picker-head">
               <h3>
                 选择槽位 {pickerSlot + 1} {pickerSlot === 2 ? "（队长）" : ""} 成员卡面
+                <span className="formation-picker-count">（共 {pickerCardsAll.length} 张）</span>
               </h3>
               <button
                 type="button"
@@ -857,6 +927,18 @@ export function FormationPageView() {
                 <option value="pure">Pure (绿)</option>
                 <option value="happy">Happy (橙)</option>
               </select>
+              <select
+                value={filterStar}
+                onChange={(e) => setFilterStar(e.target.value)}
+                className="formation-picker-select"
+              >
+                <option value="all">全部星级</option>
+                <option value="5">★★★★★ (5★)</option>
+                <option value="4">★★★★ (4★)</option>
+                <option value="3">★★★ (3★)</option>
+                <option value="2">★★ (2★)</option>
+                <option value="1">★ (1★)</option>
+              </select>
             </div>
 
             <div className="formation-picker-grid">
@@ -880,7 +962,7 @@ export function FormationPageView() {
                       alt={getCardName(c, locale)}
                       fill
                       variant="thumb"
-                      className="object-cover"
+                      className="object-contain"
                     />
                   </span>
                   <span className="formation-picker-card__meta">
