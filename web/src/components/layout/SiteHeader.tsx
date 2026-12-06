@@ -21,6 +21,7 @@ export function SiteHeader() {
   const favoriteCount = cardFavoriteCount + favoriteIds.length;
 
   const MOBILE_EXTRA = [
+    { href: "/formation/", label: locale === "en" ? "Formation" : locale === "ja" ? "バンド編成" : "编成", match: (p: string) => p.startsWith("/formation") },
     { href: "/gacha/", label: t("nav.gacha"), match: (p: string) => p.startsWith("/gacha") },
     { href: "/events/", label: t("nav.events"), match: (p: string) => p.startsWith("/events") },
     {
@@ -37,6 +38,7 @@ export function SiteHeader() {
     { href: "/music/", label: t("nav.music"), match: (p: string) => p.startsWith("/music") },
     { href: "/costumes/", label: t("nav.costumes"), match: (p: string) => p.startsWith("/costumes") },
     { href: "/events/", label: t("nav.events"), match: (p: string) => p.startsWith("/events") },
+    { href: "/formation/", label: locale === "en" ? "Formation" : locale === "ja" ? "編成" : "编成", match: (p: string) => p.startsWith("/formation") },
     { href: "/gacha/", label: t("nav.gacha"), match: (p: string) => p.startsWith("/gacha") },
     {
       href: "/championship/",

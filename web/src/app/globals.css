@@ -15792,3 +15792,577 @@ textarea:focus-visible {
   font-weight: 600;
   color: var(--text-secondary);
 }
+
+/* ==========================================================================
+   GBP BAND FORMATION STUDIO (/formation/) & OSHI NAMECARD EXPORT
+   ========================================================================== */
+
+.formation-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 110, 148, 0.16), transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(255, 180, 150, 0.16), transparent 48%),
+    var(--cd-cream);
+}
+
+.formation-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.formation-name-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.formation-name-bar__tag {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--brand-pink-cta);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.formation-name-input {
+  min-width: 160px;
+  padding: 0.42rem 0.85rem;
+  border-radius: 12px;
+  border: 2px solid var(--cd-line);
+  background: var(--cd-card);
+  color: var(--cd-ink);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.formation-main-btn {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 2px solid var(--cd-line);
+  border-bottom: 3px solid var(--cd-line-depth);
+  background: var(--cd-card);
+  color: var(--cd-ink-soft);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.formation-main-btn.is-main {
+  background: #fff0f5;
+  color: var(--brand-pink-ink);
+  border-color: var(--brand-pink);
+}
+
+.formation-deck-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.formation-deck-tab {
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 12px;
+  border: 2px solid var(--cd-line);
+  border-bottom: 3px solid var(--cd-line-depth);
+  background: var(--cd-card);
+  color: var(--cd-ink-soft);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.formation-deck-tab.is-active {
+  background: var(--brand-pink-cta);
+  color: #ffffff;
+  border-color: rgba(43, 34, 51, 0.12);
+}
+
+/* Main GBP White Formation Panel */
+.formation-board {
+  background: var(--cd-card);
+  border: 2.5px solid var(--cd-line);
+  border-bottom: 5px solid var(--cd-line-depth);
+  border-radius: 24px;
+  padding: 1.25rem;
+  box-shadow: 0 14px 32px rgba(43, 34, 51, 0.1);
+}
+
+.formation-board__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .formation-board__top {
+    grid-template-columns: minmax(0, 1fr) 236px;
+  }
+}
+
+.formation-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.formation-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid var(--cd-line);
+  border-bottom: 4px solid var(--cd-line-depth);
+  background: var(--cd-cream);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.formation-slot:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-pink);
+}
+
+.formation-slot--leader {
+  border-color: var(--brand-pink);
+  border-bottom-color: var(--brand-pink-cta);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--brand-pink) 24%, transparent);
+}
+
+.formation-slot__leader-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  padding: 0.14rem 0.55rem;
+  border-bottom-right-radius: 10px;
+  background: var(--brand-pink-cta);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.formation-slot__art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--brand-pink) 8%, var(--cd-cream));
+}
+
+.formation-slot__empty {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--cd-ink-soft);
+}
+
+.formation-slot__attr {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.formation-slot__foot {
+  display: flex;
+  flex-direction: column;
+  padding: 0.42rem 0.5rem;
+  gap: 0.1rem;
+}
+
+.formation-slot__name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--cd-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.formation-slot__stars {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #e69d12;
+}
+
+/* Right-Side GBP Power Stats */
+.formation-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: var(--cd-cream);
+  border: 1.5px solid var(--cd-line);
+}
+
+.formation-stats__total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 0.45rem;
+  border-bottom: 1.5px solid var(--cd-line);
+}
+
+.formation-stats__total-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--brand-pink-ink);
+}
+
+.formation-stats__total-val {
+  font-size: 1.35rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-pink-ink);
+}
+
+.formation-stats__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.formation-stats__pill {
+  min-width: 58px;
+  text-align: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.formation-stats__pill--perf {
+  background: #e9487c;
+}
+
+.formation-stats__pill--tech {
+  background: #2b9be0;
+}
+
+.formation-stats__pill--vis {
+  background: #e59a16;
+}
+
+.formation-stats__num {
+  font-size: 0.9rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--cd-ink);
+}
+
+/* Pink Synergy Bonus Bar */
+.formation-bonus-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  align-items: center;
+  margin-top: 0.85rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--brand-pink) 10%, var(--cd-cream));
+  border: 1.5px solid color-mix(in srgb, var(--brand-pink) 30%, var(--cd-line));
+}
+
+.formation-bonus-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  text-align: center;
+}
+
+.formation-bonus-cell {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--brand-pink-ink);
+}
+
+.formation-bonus-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  background: var(--brand-pink-cta);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+/* Action Row & Namecard Export */
+.formation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.formation-action-btn {
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 12px;
+  border: 2px solid var(--cd-line);
+  border-bottom: 4px solid var(--cd-line-depth);
+  background: var(--cd-card);
+  color: var(--cd-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.formation-action-btn:hover {
+  border-color: var(--brand-pink);
+}
+
+.formation-namecard-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  flex: 1 1 240px;
+}
+
+.formation-song-select,
+.formation-tagline-input {
+  flex: 1 1 140px;
+  min-height: 40px;
+  padding: 0.4rem 0.7rem;
+  border-radius: 12px;
+  border: 2px solid var(--cd-line);
+  background: var(--cd-cream);
+  color: var(--cd-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.formation-export-btn {
+  min-height: 42px;
+  padding: 0.5rem 1.2rem;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 4px solid color-mix(in srgb, var(--brand-pink-cta) 68%, #2b2233);
+  background: var(--brand-pink-cta);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.formation-toast {
+  margin: 0.65rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--brand-pink-ink);
+}
+
+/* Bottom Live Stage with 5 Standing SD Chibis on Pink Pedestals */
+.formation-stage {
+  margin-top: 2rem;
+  padding: 1.5rem 1rem 1.75rem;
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--brand-pink) 18%, transparent), transparent 68%),
+    var(--cd-card);
+  border: 2px solid var(--cd-line);
+  border-bottom: 4px solid var(--cd-line-depth);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.formation-stage__spot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.formation-stage__chibi {
+  position: relative;
+  z-index: 2;
+  width: min(132px, 100%);
+  height: 132px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: -14px;
+}
+
+.formation-stage__chibi .card-sd-preview {
+  width: 100%;
+  height: 100%;
+}
+
+.formation-stage__placeholder {
+  font-size: 1.5rem;
+  color: var(--cd-ink-soft);
+  margin-bottom: 1.5rem;
+}
+
+.formation-stage__disc {
+  width: min(124px, 92%);
+  height: 28px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, #ffffff 34%, #f4ecf2 62%, #ff4f7b 66%, #ff4f7b 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 14px rgba(255, 79, 123, 0.28);
+}
+
+/* Card Picker Modal */
+.formation-picker-modal {
+  width: min(920px, 94vw);
+  max-height: 86dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.25rem;
+  border-radius: 24px;
+  background: var(--cd-card);
+  border: 2px solid var(--cd-line);
+  box-shadow: 0 24px 56px rgba(43, 34, 51, 0.28);
+}
+
+.formation-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.formation-picker-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--cd-ink);
+}
+
+.formation-picker-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 2px solid var(--cd-line);
+  background: var(--cd-cream);
+  color: var(--cd-ink);
+  font-size: 1.3rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.formation-picker-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.5rem;
+}
+
+.formation-picker-input,
+.formation-picker-select {
+  min-height: 40px;
+  padding: 0.4rem 0.7rem;
+  border-radius: 12px;
+  border: 2px solid var(--cd-line);
+  background: var(--cd-cream);
+  color: var(--cd-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.formation-picker-grid {
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 0.65rem;
+  padding-right: 0.25rem;
+}
+
+.formation-picker-clear {
+  min-height: 112px;
+  border-radius: 14px;
+  border: 2px dashed var(--cd-line);
+  background: var(--cd-cream);
+  color: var(--cd-ink-soft);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.formation-picker-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--cd-line);
+  background: var(--cd-cream);
+  cursor: pointer;
+  text-align: left;
+}
+
+.formation-picker-card:hover {
+  border-color: var(--brand-pink);
+}
+
+.formation-picker-card__art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.formation-picker-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.74rem;
+  color: var(--cd-ink);
+}
+
+.formation-picker-card__meta span {
+  color: #e69d12;
+}
+
+@media (max-width: 767px) {
+  .formation-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .formation-slots .formation-slot--leader {
+    grid-column: 1 / -1;
+  }
+
+  .formation-bonus-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .formation-stage {
+    gap: 0.35rem;
+    padding: 1rem 0.5rem 1.25rem;
+  }
+
+  .formation-stage__chibi {
+    height: 82px;
+  }
+
+  .formation-stage__disc {
+    height: 18px;
+  }
+}
