@@ -8,7 +8,7 @@ import { getCardAttrColor, getCardStarCount } from "@/lib/card-attrs";
 import { getBandName, getCardName, getCharacterName } from "@/lib/i18n/display";
 import { cardImageUrl } from "@/lib/card-image";
 import { getCharacterSdCandidates } from "@/lib/bestdori-assets";
-import { extractAllSdPoses, SD_DEFAULT_POSE } from "@/lib/sd-sheet";
+import { extractStageChibiPose } from "@/lib/sd-sheet";
 import { getSongTitle } from "@/lib/songs";
 import { BAND_THEMES } from "@/lib/themes";
 import type { CardData, SongData } from "@/lib/data-types";
@@ -16,6 +16,80 @@ import { cn } from "@/lib/utils";
 
 const STORAGE_KEY = "bd-formations-v1";
 const DECK_COUNT = 5;
+
+type RecommendPriority = "total" | "bonus" | "perf" | "tech" | "vis";
+type RecommendMinStar = "all" | "5" | "4" | "3";
+
+interface RecommendOptions {
+  attr: "all" | "powerful" | "cool" | "pure" | "happy";
+  band: string;
+  priority: RecommendPriority;
+  minStar: RecommendMinStar;
+  trainedOnly: boolean;
+  preferSpecial: boolean;
+}
+
+const DEFAULT_RECOMMEND_OPTIONS: RecommendOptions = {
+  attr: "all",
+  band: "all",
+  priority: "total",
+  minStar: "all",
+  trainedOnly: false,
+  preferSpecial: false,
+};
+
+const RECOMMEND_ATTRS: Array<{
+  id: RecommendOptions["attr"];
+  label: string;
+  color: string;
+}> = [
+  { id: "all", label: "不指定", color: "var(--brand-pink)" },
+  { id: "powerful", label: "Powerful", color: "#ff3b5c" },
+  { id: "cool", label: "Cool", color: "#3b8bff" },
+  { id: "pure", label: "Pure", color: "#34c759" },
+  { id: "happy", label: "Happy", color: "#ff9f1a" },
+];
+
+const RECOMMEND_PRIORITIES: Array<{
+  id: RecommendPriority;
+  label: string;
+}> = [
+  { id: "total", label: "综合能力优先" },
+  { id: "bonus", label: "活动加成优先" },
+  { id: "perf", label: "演出优先" },
+  { id: "tech", label: "技巧优先" },
+  { id: "vis", label: "形象优先" },
+];
+
+function scoreCardForRecommend(card: CardData, opts: RecommendOptions): number {
+  const st = calcCardStats(card);
+  let base =
+    opts.priority === "perf"
+      ? st.perf * 3 + st.tech + st.vis
+      : opts.priority === "tech"
+        ? st.tech * 3 + st.perf + st.vis
+        : opts.priority === "vis"
+          ? st.vis * 3 + st.perf + st.tech
+          : st.perf + st.tech + st.vis;
+
+  if (opts.minStar !== "all") {
+    const min = Number(opts.minStar);
+    if (getCardStarCount(card) >= min) base += 12000;
+  }
+  if (opts.trainedOnly && (card.trained_file || card.trained_image)) {
+    base += 8000;
+  }
+  if (
+    opts.preferSpecial &&
+    (card.card_kind === "kirafes" ||
+      card.card_kind === "limited" ||
+      card.card_kind === "birthday" ||
+      card.card_kind === "collab")
+  ) {
+    base += 9000;
+  }
+  return base;
+}
 
 interface BandDeck {
   name: string;
@@ -239,7 +313,7 @@ function StageChibiStand({
   sdResourceName?: string | null;
   alt: string;
 }) {
-  const cacheKey = `${characterId}:${sdResourceName || "default"}`;
+  const cacheKey = `${characterId}:${sdResourceName || "default"}:stage-tl`;
   const [dataUrl, setDataUrl] = useState<string | null>(() => chibiCache.get(cacheKey) ?? null);
 
   useEffect(() => {
@@ -258,8 +332,8 @@ function StageChibiStand({
     void (async () => {
       for (const url of candidates) {
         try {
-          const poses = await extractAllSdPoses(url, [SD_DEFAULT_POSE], 360);
-          const hit = poses[0]?.dataUrl;
+          const pose = await extractStageChibiPose(url, "tl", 360);
+          const hit = pose.dataUrl;
           if (hit) {
             chibiCache.set(cacheKey, hit);
             if (!cancelled) setDataUrl(hit);
@@ -305,6 +379,8 @@ export function FormationPageView() {
   const [mainDeckIdx, setMainDeckIdx] = useState(0);
   const [decks, setDecks] = useState<BandDeck[]>(makeDefaultDecks);
   const [pickerSlot, setPickerSlot] = useState<number | null>(null);
+  const [recommendOpen, setRecommendOpen] = useState(false);
+  const [recommendOpts, setRecommendOpts] = useState<RecommendOptions>(DEFAULT_RECOMMEND_OPTIONS);
   const [exportOpen, setExportOpen] = useState(false);
   const [filterBand, setFilterBand] = useState<string>("all");
   const [filterChar, setFilterChar] = useState<string>("all");
@@ -442,18 +518,21 @@ export function FormationPageView() {
   }, [allMembers, catalog, storageReady, hasStoredData]);
 
   useEffect(() => {
-    if (pickerSlot === null) return;
+    if (pickerSlot === null && !recommendOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setPickerSlot(null);
+      if (e.key === "Escape") {
+        if (recommendOpen) setRecommendOpen(false);
+        else setPickerSlot(null);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [pickerSlot]);
+  }, [pickerSlot, recommendOpen]);
 
   const activeDeck = decks[activeDeckIdx] ?? decks[0];
   const slotCards = useMemo(
@@ -524,26 +603,109 @@ export function FormationPageView() {
     setPickerSlot(null);
   };
 
-  const autoRecommendBand = () => {
+  const applyRecommendedBand = (opts: RecommendOptions) => {
     if (!catalog?.length) return;
-    const band = BAND_THEMES[Math.floor(Math.random() * BAND_THEMES.length)];
-    const members = allMembers.filter((m) => m.band_folder === band.folder).slice(0, 5);
-    const chosen = members.map((m) => {
-      const pool = catalog.filter((c) => c.character_id === m.id && getCardArt(c) && getCardStarCount(c) >= 4);
-      const fallback = catalog.filter((c) => c.character_id === m.id && getCardArt(c));
-      const list = pool.length ? pool : fallback;
-      return list[Math.floor(Math.random() * list.length)]?.id ?? null;
-    });
-    updateActiveDeck({
-      name: getBandName(band, locale),
-      cardIds: [
-        chosen[1] ?? null,
-        chosen[2] ?? null,
-        chosen[0] ?? null,
-        chosen[3] ?? null,
-        chosen[4] ?? null,
-      ],
-    });
+
+    const minStarNum = opts.minStar === "all" ? 0 : Number(opts.minStar);
+    const matchesHardFilters = (c: CardData, strictAttr: boolean, strictStar: boolean, strictTrained: boolean) => {
+      if (!getCardArt(c)) return false;
+      if (opts.band !== "all" && c.band_folder !== opts.band) return false;
+      if (strictAttr && opts.attr !== "all" && normalizeAttr(c.attribute) !== opts.attr) return false;
+      if (strictStar && minStarNum > 0 && getCardStarCount(c) < minStarNum) return false;
+      if (strictTrained && opts.trainedOnly && !(c.trained_file || c.trained_image)) return false;
+      return true;
+    };
+
+    const pickBestCardForMember = (memberId: number, targetAttr: string | null) => {
+      const tiers = [
+        catalog.filter(
+          (c) =>
+            c.character_id === memberId &&
+            matchesHardFilters(c, true, true, true) &&
+            (!targetAttr || normalizeAttr(c.attribute) === targetAttr)
+        ),
+        catalog.filter((c) => c.character_id === memberId && matchesHardFilters(c, true, false, true)),
+        catalog.filter((c) => c.character_id === memberId && matchesHardFilters(c, true, false, false)),
+        catalog.filter((c) => c.character_id === memberId && matchesHardFilters(c, false, false, false)),
+      ];
+      const list = tiers.find((t) => t.length > 0) ?? [];
+      if (!list.length) return null;
+      return [...list].sort((a, b) => scoreCardForRecommend(b, opts) - scoreCardForRecommend(a, opts))[0];
+    };
+
+    // Determine target band & attribute for bonus-priority mode when unspecified.
+    let targetBand = opts.band !== "all" ? opts.band : null;
+    let targetAttr: "powerful" | "cool" | "pure" | "happy" | null = opts.attr !== "all" ? opts.attr : null;
+
+    if (opts.priority === "bonus" && !targetBand) {
+      let bestBandScore = -1;
+      const allAttrs = ["powerful", "cool", "pure", "happy"] as const;
+      for (const b of BAND_THEMES) {
+        const bMembers = allMembers.filter((m) => m.band_folder === b.folder).slice(0, 5);
+        const attrCandidates = targetAttr ? ([targetAttr] as const) : allAttrs;
+        for (const a of attrCandidates) {
+          let sum = 0;
+          for (const m of bMembers) {
+            const c = pickBestCardForMember(m.id, a);
+            if (c) sum += scoreCardForRecommend(c, { ...opts, attr: a });
+          }
+          if (sum > bestBandScore) {
+            bestBandScore = sum;
+            targetBand = b.folder;
+            if (opts.attr === "all") targetAttr = a;
+          }
+        }
+      }
+    }
+
+    let orderedIds: Array<string | null> = [null, null, null, null, null];
+    let nextName = activeDeck.name;
+
+    if (targetBand) {
+      const bandTheme = BAND_THEMES.find((b) => b.folder === targetBand);
+      const members = allMembers.filter((m) => m.band_folder === targetBand).slice(0, 5);
+      const picked = members.map((m) => pickBestCardForMember(m.id, targetAttr)?.id ?? null);
+      // Place vocalist / 1st member in center leader slot (index 2).
+      orderedIds = [
+        picked[1] ?? null,
+        picked[2] ?? null,
+        picked[0] ?? null,
+        picked[3] ?? null,
+        picked[4] ?? null,
+      ];
+      if (bandTheme) nextName = getBandName(bandTheme, locale);
+    } else {
+      // Cross-band optimal: pick top 5 distinct characters matching criteria.
+      const bestPerMember = allMembers
+        .map((m) => pickBestCardForMember(m.id, targetAttr))
+        .filter((c): c is CardData => Boolean(c))
+        .sort((a, b) => scoreCardForRecommend(b, opts) - scoreCardForRecommend(a, opts))
+        .slice(0, 5);
+
+      const ids = bestPerMember.map((c) => c.id);
+      orderedIds = [
+        ids[1] ?? null,
+        ids[2] ?? null,
+        ids[0] ?? null,
+        ids[3] ?? null,
+        ids[4] ?? null,
+      ];
+      const attrLabel = RECOMMEND_ATTRS.find((a) => a.id === opts.attr)?.label;
+      nextName =
+        opts.attr !== "all" && attrLabel
+          ? `${attrLabel} 最优队`
+          : locale === "en"
+            ? "Recommended Band"
+            : locale === "ja"
+              ? "おすすめ編成"
+              : "推荐最优队";
+    }
+
+    updateActiveDeck({ name: nextName, cardIds: orderedIds });
+    setRecommendOpen(false);
+    const priLabel = RECOMMEND_PRIORITIES.find((p) => p.id === opts.priority)?.label ?? "综合能力优先";
+    const attrTag = opts.attr === "all" ? "全属性" : RECOMMEND_ATTRS.find((a) => a.id === opts.attr)?.label ?? "";
+    setToast(`已完成推荐编组：${attrTag} · ${priLabel}`);
   };
 
   const randomDreamTeam = () => {
@@ -913,7 +1075,11 @@ export function FormationPageView() {
             {/* Bottom Compact Game Buttons + Dark Event/Namecard Bar */}
             <div className="gbp-form-footer">
               <div className="gbp-form-btn-group">
-                <button type="button" className="gbp-form-soft-btn" onClick={autoRecommendBand}>
+                <button
+                  type="button"
+                  className="gbp-form-soft-btn gbp-form-soft-btn--accent"
+                  onClick={() => setRecommendOpen(true)}
+                >
                   推荐编组
                 </button>
                 <button type="button" className="gbp-form-soft-btn" onClick={randomDreamTeam}>
@@ -1003,6 +1169,186 @@ export function FormationPageView() {
           </div>
         </div>
       </section>
+
+      {/* GBP Auto-Recommend Filter Modal */}
+      {recommendOpen ? (
+        <div className="card-detail-backdrop" onClick={() => setRecommendOpen(false)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="推荐编组筛选条件"
+            className="gbp-rec-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="gbp-rec-modal__head">
+              <div>
+                <span className="gbp-rec-modal__badge">AUTO FORMATION</span>
+                <h3 className="gbp-rec-modal__title">推荐编组条件设定</h3>
+              </div>
+              <button
+                type="button"
+                className="formation-picker-close"
+                aria-label={t("common.close")}
+                onClick={() => setRecommendOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="gbp-rec-modal__body">
+              <div className="gbp-rec-section">
+                <p className="gbp-rec-section__label">属性类型（Type）</p>
+                <div className="gbp-rec-chips">
+                  {RECOMMEND_ATTRS.map((attr) => {
+                    const active = recommendOpts.attr === attr.id;
+                    return (
+                      <button
+                        key={attr.id}
+                        type="button"
+                        className={cn("gbp-rec-chip", active && "is-active")}
+                        style={active ? { borderColor: attr.color, color: attr.color } : undefined}
+                        onClick={() => setRecommendOpts((prev) => ({ ...prev, attr: attr.id }))}
+                      >
+                        {attr.id !== "all" ? (
+                          <span className="gbp-rec-chip__dot" style={{ background: attr.color }} aria-hidden>
+                            <AttrGlyph attr={attr.id} />
+                          </span>
+                        ) : null}
+                        <span>{attr.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="gbp-rec-section">
+                <p className="gbp-rec-section__label">指定乐队（Band）</p>
+                <div className="gbp-rec-chips">
+                  <button
+                    type="button"
+                    className={cn("gbp-rec-chip", recommendOpts.band === "all" && "is-active")}
+                    onClick={() => setRecommendOpts((prev) => ({ ...prev, band: "all" }))}
+                  >
+                    不指定（跨团最优）
+                  </button>
+                  {BAND_THEMES.map((b) => {
+                    const active = recommendOpts.band === b.folder;
+                    return (
+                      <button
+                        key={b.slug}
+                        type="button"
+                        className={cn("gbp-rec-chip", active && "is-active")}
+                        style={active ? { borderColor: b.colors.primary, color: b.colors.primary } : undefined}
+                        onClick={() => setRecommendOpts((prev) => ({ ...prev, band: b.folder }))}
+                      >
+                        <span
+                          className="gbp-rec-chip__swatch"
+                          style={{ background: b.colors.primary }}
+                          aria-hidden
+                        />
+                        <span>{getBandName(b, locale)}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="gbp-rec-section">
+                <p className="gbp-rec-section__label">编组优先方针（Priority）</p>
+                <div className="gbp-rec-chips">
+                  {RECOMMEND_PRIORITIES.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className={cn("gbp-rec-chip", recommendOpts.priority === p.id && "is-active")}
+                      onClick={() => setRecommendOpts((prev) => ({ ...prev, priority: p.id }))}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="gbp-rec-row">
+                <div className="gbp-rec-section">
+                  <p className="gbp-rec-section__label">稀有度偏好</p>
+                  <div className="gbp-rec-chips">
+                    {(
+                      [
+                        ["all", "不限"],
+                        ["5", "★5 优先"],
+                        ["4", "★4 以上"],
+                        ["3", "★3 以上"],
+                      ] as const
+                    ).map(([val, label]) => (
+                      <button
+                        key={val}
+                        type="button"
+                        className={cn("gbp-rec-chip", recommendOpts.minStar === val && "is-active")}
+                        onClick={() => setRecommendOpts((prev) => ({ ...prev, minStar: val }))}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="gbp-rec-section">
+                  <p className="gbp-rec-section__label">附加偏好</p>
+                  <div className="gbp-rec-toggles">
+                    <label className="gbp-rec-toggle">
+                      <input
+                        type="checkbox"
+                        checked={recommendOpts.trainedOnly}
+                        onChange={(e) =>
+                          setRecommendOpts((prev) => ({ ...prev, trainedOnly: e.target.checked }))
+                        }
+                      />
+                      <span>优先已特训（觉醒卡面）</span>
+                    </label>
+                    <label className="gbp-rec-toggle">
+                      <input
+                        type="checkbox"
+                        checked={recommendOpts.preferSpecial}
+                        onChange={(e) =>
+                          setRecommendOpts((prev) => ({ ...prev, preferSpecial: e.target.checked }))
+                        }
+                      />
+                      <span>优先限定 / Fes / 闪卡</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="gbp-rec-modal__foot">
+              <button
+                type="button"
+                className="gbp-form-soft-btn"
+                onClick={() => setRecommendOpts(DEFAULT_RECOMMEND_OPTIONS)}
+              >
+                重置条件
+              </button>
+              <div className="gbp-rec-modal__actions">
+                <button
+                  type="button"
+                  className="gbp-form-soft-btn"
+                  onClick={() => setRecommendOpen(false)}
+                >
+                  取消
+                </button>
+                <button
+                  type="button"
+                  className="gbp-rec-confirm-btn"
+                  onClick={() => applyRecommendedBand(recommendOpts)}
+                >
+                  ★ 决定编组
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {/* Card Picker Modal */}
       {pickerSlot !== null ? (

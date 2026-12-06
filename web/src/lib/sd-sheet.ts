@@ -222,6 +222,64 @@ export async function extractAllSdPoses(sheetSrc: string, poses: SdPose[] = SD_P
   return poses.map((pose) => extractPoseFromImage(img, pose, outSize));
 }
 
+/**
+ * Extract a single standing chibi for the 5-member formation stage.
+ * Uses a uniform cell-relative scale (instead of per-character bbox stretching)
+ * and bottom-aligns the feet so all 5 chibis share identical proportions and stance.
+ */
+export async function extractStageChibiPose(
+  sheetSrc: string,
+  pose: SdPose = "tl",
+  outSize = 360
+): Promise<ExtractedSdPose> {
+  const img = await loadSheetImage(sheetSrc);
+  const cellW = Math.floor(img.naturalWidth / 2);
+  const cellH = Math.floor(img.naturalHeight / 2);
+  const [col, row] = POSE_CELL[pose];
+
+  const cell = document.createElement("canvas");
+  cell.width = cellW;
+  cell.height = cellH;
+  const cellCtx = cell.getContext("2d", { willReadFrequently: true });
+  if (!cellCtx) throw new Error("Canvas unsupported");
+
+  cellCtx.clearRect(0, 0, cellW, cellH);
+  cellCtx.drawImage(img, col * cellW, row * cellH, cellW, cellH, 0, 0, cellW, cellH);
+  keepLargestBlob(cellCtx, cellW, cellH);
+
+  const rawBounds = opaqueBounds(cellCtx, cellW, cellH);
+  const out = document.createElement("canvas");
+  out.width = outSize;
+  out.height = outSize;
+  const outCtx = out.getContext("2d");
+  if (!outCtx) throw new Error("Canvas unsupported");
+  outCtx.clearRect(0, 0, outSize, outSize);
+
+  if (!rawBounds) return { pose, dataUrl: out.toDataURL("image/png") };
+
+  const margin = Math.max(4, Math.round(Math.max(rawBounds.w, rawBounds.h) * 0.03));
+  const bbox = expandBounds(rawBounds, margin, cellW, cellH);
+
+  // Uniform scale relative to the standard 512px sheet cell so all 5 characters
+  // keep identical head/body proportions regardless of hats or instruments.
+  const uniformScale = (outSize * 0.9) / (cellH * 0.78);
+  const maxFitW = (outSize * 0.96) / bbox.w;
+  const maxFitH = (outSize * 0.92) / bbox.h;
+  const scale = Math.min(uniformScale, maxFitW, maxFitH);
+
+  const dw = bbox.w * scale;
+  const dh = bbox.h * scale;
+  const dx = (outSize - dw) / 2;
+  const baselineY = outSize * 0.95;
+  const dy = Math.max(outSize * 0.02, baselineY - dh);
+
+  outCtx.imageSmoothingEnabled = true;
+  outCtx.imageSmoothingQuality = "high";
+  outCtx.drawImage(cell, bbox.x, bbox.y, bbox.w, bbox.h, dx, dy, dw, dh);
+
+  return { pose, dataUrl: out.toDataURL("image/png") };
+}
+
 export function downloadDataUrl(dataUrl: string, filename: string) {
   const anchor = document.createElement("a");
   anchor.href = dataUrl;
