@@ -12,6 +12,7 @@ import { useMusicPlayer } from "@/components/music/MusicPlayerProvider";
 import { SongJacketImage } from "@/components/music/SongJacketImage";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getBandName, getBandSlogan } from "@/lib/i18n/display";
+import { assetUrl } from "@/lib/utils";
 import { flattenBandCards } from "@/lib/card-filters";
 import { fetchSongsCatalog } from "@/lib/data";
 import type { CharacterData, SongData } from "@/lib/data-types";
@@ -58,7 +59,11 @@ export function BandDetailView({
       <BandBackButton color={band.colors.primary} />
 
       <section className="band-stage page-section relative pt-28 pb-10 sm:pt-32 sm:pb-14">
-        <div className="band-skin-backdrop" aria-hidden />
+        <div
+          className="band-skin-backdrop"
+          style={{ ["--band-emblem-url" as string]: `url("${assetUrl(`/icons/bands/${band.slug}.svg`)}")` }}
+          aria-hidden
+        />
         <div
           className="band-stage__glow pointer-events-none absolute inset-0"
           style={{

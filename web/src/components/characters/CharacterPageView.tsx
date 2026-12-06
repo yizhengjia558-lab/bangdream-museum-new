@@ -13,6 +13,7 @@ import { BandBackButton } from "@/components/bands/BandBackButton";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import type { CharacterData, CharacterSummary } from "@/lib/data-types";
 import type { BandTheme } from "@/lib/themes";
+import { assetUrl } from "@/lib/utils";
 
 export function CharacterPageView({
   character,
@@ -73,7 +74,15 @@ export function CharacterPageView({
 
   return (
     <>
-      <div className="band-skin-backdrop band-skin-backdrop--character" aria-hidden />
+      <div
+        className="band-skin-backdrop band-skin-backdrop--character"
+        style={
+          theme
+            ? { ["--band-emblem-url" as string]: `url("${assetUrl(`/icons/bands/${theme.slug}.svg`)}")` }
+            : undefined
+        }
+        aria-hidden
+      />
       <BandBackButton color={primary} fallbackHref={fallbackHref} />
       <CharacterHero
         character={character}

@@ -17274,3 +17274,22 @@ textarea:focus-visible {
   color: var(--brand-pink-ink);
   flex-shrink: 0;
 }
+
+/* ==========================================================================
+   OFFICIAL BESTDORI BAND EMBLEM TILED BACKDROP (All 8 Bands + Character Pages)
+   ========================================================================== */
+
+.band-skin-scope .band-skin-backdrop::after {
+  inset: -16% !important;
+  background-image: var(--band-emblem-url) !important;
+  background-repeat: repeat !important;
+  background-size: 86px 86px !important;
+  background-position: center !important;
+  transform: rotate(-12deg);
+  opacity: 0.14;
+  filter: saturate(1.1);
+}
+
+[data-theme="dark"] .band-skin-scope .band-skin-backdrop::after {
+  opacity: 0.11;
+}
