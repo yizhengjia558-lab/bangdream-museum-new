@@ -17185,3 +17185,92 @@ textarea:focus-visible {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ==========================================================================
+   HOMEPAGE QUICK-ACCESS HUB (Events & 10-Pull Gacha — keeps Header lean)
+   ========================================================================== */
+
+.home-quick-hub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .home-quick-hub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.home-quick-hub__card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.2rem;
+  border-radius: 20px;
+  text-decoration: none;
+  background: var(--cd-card);
+  border: 2px solid var(--cd-line);
+  border-bottom: 4px solid var(--cd-line-depth);
+  color: var(--cd-ink);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.home-quick-hub__card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-pink);
+}
+
+.home-quick-hub__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.home-quick-hub__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.home-quick-hub__card--events .home-quick-hub__icon {
+  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+}
+
+.home-quick-hub__card--gacha .home-quick-hub__icon {
+  background: linear-gradient(135deg, #ff4f7b 0%, #ffb347 100%);
+}
+
+.home-quick-hub__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.home-quick-hub__copy strong {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--cd-ink);
+}
+
+.home-quick-hub__copy span {
+  font-size: 0.78rem;
+  color: var(--cd-ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-quick-hub__go {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--brand-pink-ink);
+  flex-shrink: 0;
+}

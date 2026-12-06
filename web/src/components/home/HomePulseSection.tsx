@@ -96,6 +96,35 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
   return (
     <section className="home-pulse home-pulse--console page-section relative pt-2 pb-6 lg:pt-4 lg:pb-8">
       <div className="relative page-container">
+        <div className="home-quick-hub">
+          <Link href={`/events/?server=${server}`} className="home-quick-hub__card home-quick-hub__card--events">
+            <span className="home-quick-hub__icon" aria-hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="3" />
+                <path d="M16 3v4M8 3v4M3 10h18" />
+              </svg>
+            </span>
+            <span className="home-quick-hub__copy">
+              <strong>{t("nav.events")}</strong>
+              <span>{locale === "en" ? "CN & JP live schedule and reward cards" : locale === "ja" ? "イベント日程・報酬カード一覧" : "查看国服 / 日服全部活动日程与奖励卡"}</span>
+            </span>
+            <span className="home-quick-hub__go" aria-hidden>→</span>
+          </Link>
+
+          <Link href="/gacha/" className="home-quick-hub__card home-quick-hub__card--gacha">
+            <span className="home-quick-hub__icon" aria-hidden>
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.4l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 16.5l-5.6 3.1 1.2-6.3L3 9l6.3-.8L12 2.4Z" />
+              </svg>
+            </span>
+            <span className="home-quick-hub__copy">
+              <strong>{t("nav.gacha")}</strong>
+              <span>{locale === "en" ? "10× pull simulator with DreamFes 2× rate" : locale === "ja" ? "ドリフェス2倍・10連ガチャ体験" : "模拟十连抽卡 · Fes 双倍池与一键收藏"}</span>
+            </span>
+            <span className="home-quick-hub__go" aria-hidden>→</span>
+          </Link>
+        </div>
+
         <div className="home-pulse__server-bar">
           <div className="home-pulse__server-copy">
             <h2 className="home-pulse__title">{t("pulse.serverSwitchTitle")}</h2>
