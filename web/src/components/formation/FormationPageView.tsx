@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { AssetImage } from "@/components/ui/AssetImage";
 import { BandBackButton } from "@/components/bands/BandBackButton";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { fetchCardsCatalog, fetchSongsCatalog, getCharacterSummaries } from "@/lib/data";
@@ -50,6 +49,55 @@ function normalizeAttr(attr?: string | null): string {
 
 function getCardArt(card: CardData): string {
   return card.trained_file || card.trained_image || card.untrained_file || card.untrained_image || "";
+}
+
+function getCardThumbCandidates(card: CardData): string[] {
+  const urls: string[] = [];
+  const numId = Number(card.id);
+  const resName = card.sd_resource_name?.replace(/^sd/i, "res");
+  const isTrained = Boolean(card.trained_file || card.trained_image);
+  const suffix = isTrained ? "after_training" : "normal";
+
+  if (Number.isFinite(numId) && numId > 0 && resName) {
+    const group = String(Math.floor(numId / 50)).padStart(5, "0");
+    urls.push(`https://bestdori.com/assets/jp/thumb/chara/card${group}_rip/${resName}_${suffix}.png`);
+    if (numId % 50 === 0 && numId >= 50) {
+      const prevGroup = String(Math.floor((numId - 1) / 50)).padStart(5, "0");
+      urls.push(`https://bestdori.com/assets/jp/thumb/chara/card${prevGroup}_rip/${resName}_${suffix}.png`);
+    }
+    urls.push(`https://bestdori.com/assets/cn/thumb/chara/card${group}_rip/${resName}_${suffix}.png`);
+  }
+  const fallback = getCardArt(card);
+  if (fallback) urls.push(cardImageUrl(fallback, "thumb"));
+  return [...new Set(urls)];
+}
+
+function GbpCardThumb({ card, alt }: { card: CardData; alt: string }) {
+  const candidates = useMemo(() => getCardThumbCandidates(card), [card]);
+  const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => setIdx(0));
+    return () => window.cancelAnimationFrame(raf);
+  }, [card.id]);
+
+  const src = candidates[idx];
+  if (!src) return null;
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
+      className="gbp-card-thumb-img"
+      onError={() => {
+        if (idx + 1 < candidates.length) setIdx((n) => n + 1);
+      }}
+    />
+  );
 }
 
 function calcCardStats(card: CardData | null) {
@@ -681,13 +729,7 @@ export function FormationPageView() {
 
                       <span className="gbp-card-slot__square">
                         {card ? (
-                          <AssetImage
-                            src={getCardArt(card)}
-                            alt={getCardName(card, locale)}
-                            fill
-                            variant="mobile"
-                            className="object-cover"
-                          />
+                          <GbpCardThumb card={card} alt={getCardName(card, locale)} />
                         ) : (
                           <span className="gbp-card-slot__plus">+</span>
                         )}
@@ -958,28 +1000,53 @@ export function FormationPageView() {
               >
                 清空此槽位
               </button>
-              {pickerCards.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className="formation-picker-card"
-                  onClick={() => setSlotCard(pickerSlot, c.id)}
-                >
-                  <span className="formation-picker-card__art">
-                    <AssetImage
-                      src={getCardArt(c)}
-                      alt={getCardName(c, locale)}
-                      fill
-                      variant="thumb"
-                      className="object-contain"
-                    />
-                  </span>
-                  <span className="formation-picker-card__meta">
-                    <strong>{c.character_name_cn || c.character_name_jp}</strong>
-                    <span>{"★".repeat(getCardStarCount(c))}</span>
-                  </span>
-                </button>
-              ))}
+              {pickerCards.map((c) => {
+                const attrColor = getCardAttrColor(c.attribute);
+                const stars = getCardStarCount(c);
+                const trained = Boolean(c.trained_file || c.trained_image);
+                const bandShort = c.band_folder?.slice(0, 1).toUpperCase() || "★";
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={cn("formation-picker-card", stars >= 4 && "formation-picker-card--holo")}
+                    onClick={() => setSlotCard(pickerSlot, c.id)}
+                    title={`${c.character_name_cn || c.character_name_jp} - ${getCardName(c, locale)}`}
+                  >
+                    <span className="formation-picker-card__art">
+                      <GbpCardThumb card={c} alt={getCardName(c, locale)} />
+                      <span className="gbp-card-slot__band-mark" aria-hidden>
+                        {bandShort}
+                      </span>
+                      {attrColor ? (
+                        <span
+                          className="gbp-card-slot__attr"
+                          style={{ background: attrColor }}
+                          aria-hidden
+                        >
+                          <AttrGlyph attr={c.attribute} />
+                        </span>
+                      ) : null}
+                      {stars > 0 ? (
+                        <span
+                          className={cn(
+                            "gbp-card-slot__stars",
+                            trained && "gbp-card-slot__stars--rainbow"
+                          )}
+                          aria-hidden
+                        >
+                          {Array.from({ length: stars }, (_, sIdx) => (
+                            <i key={sIdx}>★</i>
+                          ))}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="formation-picker-card__meta">
+                      <strong>{c.character_name_cn || c.character_name_jp}</strong>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
