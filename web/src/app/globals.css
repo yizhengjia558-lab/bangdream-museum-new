@@ -19384,13 +19384,9 @@ textarea:focus-visible {
   transition: left 0.14s ease, bottom 0.14s ease, transform 0.14s ease;
 }
 
-.studio-actor.is-selected::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 18px;
-  border: 2px dashed rgba(255, 255, 255, 0.72);
-  pointer-events: none;
+.studio-live2d-box--embed {
+  border-radius: 16px;
+  overflow: hidden;
 }
 
 .studio-actor__inner.is-flipped {

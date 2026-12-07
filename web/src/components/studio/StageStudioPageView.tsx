@@ -17,6 +17,11 @@ const Live2DViewer = dynamic(
   { ssr: false }
 );
 
+const BestdoriLive2DEmbed = dynamic(
+  () => import("@/components/live2d/BestdoriLive2DEmbed").then((m) => m.BestdoriLive2DEmbed),
+  { ssr: false }
+);
+
 type StageBgId = "circle" | "starry" | "sakura" | "sunset" | "transparent";
 type SlotDisplayMode = "chibi" | "live2d" | "hidden";
 
@@ -133,10 +138,34 @@ function StudioChibiFigure({
 const DEFAULT_SLOTS: StudioSlot[] = [
   { characterId: 2, cardId: null, mode: "chibi", x: 14, y: 6, scale: 1, flip: false, z: 2 },
   { characterId: 3, cardId: null, mode: "chibi", x: 32, y: 6, scale: 1, flip: false, z: 3 },
-  { characterId: 1, cardId: null, mode: "live2d", x: 50, y: 6, scale: 1.08, flip: false, z: 5 },
+  { characterId: 1, cardId: null, mode: "chibi", x: 50, y: 6, scale: 1, flip: false, z: 5 },
   { characterId: 4, cardId: null, mode: "chibi", x: 68, y: 6, scale: 1, flip: false, z: 3 },
   { characterId: 5, cardId: null, mode: "chibi", x: 86, y: 6, scale: 1, flip: false, z: 2 },
 ];
+
+function StudioLive2DFigure({ bundle }: { bundle: string }) {
+  const [fallbackToBestdori, setFallbackToBestdori] = useState(false);
+
+  if (fallbackToBestdori) {
+    return (
+      <div className="studio-live2d-box studio-live2d-box--embed">
+        <BestdoriLive2DEmbed assetBundleName={bundle} mode="bestdori" zoom={1} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="studio-live2d-box">
+      <Live2DViewer
+        key={bundle}
+        assetBundleName={bundle}
+        className="studio-live2d-viewer"
+        motionProfile="idle"
+        onError={() => setFallbackToBestdori(true)}
+      />
+    </div>
+  );
+}
 
 export function StageStudioPageView() {
   const { locale } = useLocale();
@@ -511,14 +540,7 @@ export function StageStudioPageView() {
                 >
                   <div className={cn("studio-actor__inner", slot.flip && "is-flipped")}>
                     {slot.mode === "live2d" && live2dBundle ? (
-                      <div className="studio-live2d-box">
-                        <Live2DViewer
-                          key={`${idx}-${live2dBundle}`}
-                          assetBundleName={live2dBundle}
-                          className="studio-live2d-viewer"
-                          motionProfile="idle"
-                        />
-                      </div>
+                      <StudioLive2DFigure key={`${idx}-${live2dBundle}`} bundle={live2dBundle} />
                     ) : (
                       <div
                         className={cn(
