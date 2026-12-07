@@ -5,8 +5,9 @@ import Link from "next/link";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { CardCornerBadges } from "@/components/cards/CardCornerBadges";
 import { CardDetailModal } from "@/components/cards/CardDetailModal";
+import { BirthdayCelebrationWall } from "@/components/home/BirthdayCelebrationWall";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { getCardName, getCharacterName } from "@/lib/i18n/display";
+import { getCardName } from "@/lib/i18n/display";
 import type { CardDisplayItem } from "@/lib/cards";
 import type { HomePulseData } from "@/lib/home-pulse";
 import type { Locale } from "@/lib/i18n/types";
@@ -29,26 +30,6 @@ function formatCountdown(endAt: string, locale: Locale, nowMs: number | null) {
   if (locale === "ja") return `残り ${days}日 ${hours}時間`;
   if (locale === "en") return `${days}d ${hours}h left`;
   return `剩余 ${days} 天 ${hours} 小时`;
-}
-
-function isTodayBirthday(md: string, nowMs: number | null) {
-  if (nowMs === null) return false;
-  const [mm, dd] = md.split("-").map(Number);
-  const d = new Date(nowMs);
-  return d.getMonth() + 1 === mm && d.getDate() === dd;
-}
-
-function formatBirthday(md: string, locale: Locale) {
-  const [mm, dd] = md.split("-").map(Number);
-  try {
-    return new Intl.DateTimeFormat(locale === "ja" ? "ja-JP" : locale === "en" ? "en-US" : "zh-CN", {
-      month: "short",
-      day: "numeric",
-      timeZone: "UTC",
-    }).format(new Date(Date.UTC(2020, mm - 1, dd)));
-  } catch {
-    return md;
-  }
 }
 
 function cardArt(card: HomePulseData["recentByServer"]["cn"][number]["card"]) {
@@ -124,6 +105,35 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
             </span>
             <span className="home-quick-hub__go" aria-hidden>→</span>
           </Link>
+
+          <Link href="/profile/" className="home-quick-hub__card home-quick-hub__card--profile">
+            <span className="home-quick-hub__icon" aria-hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+                <circle cx="9" cy="11" r="2.5" />
+                <path d="M14.5 9.5h4M14.5 13h3M6.5 17c.8-1.6 2-2.2 2.5-2.2s1.7.6 2.5 2.2" />
+              </svg>
+            </span>
+            <span className="home-quick-hub__copy">
+              <strong>{locale === "en" ? "Oshi Profile Card" : locale === "ja" ? "プロフィール名刺" : "我的邦邦名片"}</strong>
+              <span>{locale === "en" ? "Export portrait/landscape fan card & full backup" : locale === "ja" ? "横縦プロフィール画像生成＆データバックアップ" : "横竖版高清应援名片生成 · 全站存档一键备份"}</span>
+            </span>
+            <span className="home-quick-hub__go" aria-hidden>→</span>
+          </Link>
+
+          <Link href="/studio/" className="home-quick-hub__card home-quick-hub__card--studio">
+            <span className="home-quick-hub__icon" aria-hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 7h3l2-2h6l2 2h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Z" />
+                <circle cx="12" cy="13" r="3.5" />
+              </svg>
+            </span>
+            <span className="home-quick-hub__copy">
+              <strong>{locale === "en" ? "5-Member Stage Studio" : locale === "ja" ? "5人ステージ撮影" : "5人舞台合影工坊"}</strong>
+              <span>{locale === "en" ? "Mix Live2D & Chibis on one live stage + snapshot" : locale === "ja" ? "Live2D＆ちびキャラ5人集合ステージ撮影" : "5位角色同台合影 · 每人可切换 Live2D 与编成同款 Q版"}</span>
+            </span>
+            <span className="home-quick-hub__go" aria-hidden>→</span>
+          </Link>
         </div>
 
         <div className="home-pulse__server-bar">
@@ -192,51 +202,9 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
           )}
         </div>
 
-        <div className="home-pulse__row">
-          {pulse.birthdays.length > 0 ? (
-            <div className="home-pulse__birthdays">
-              <div className="home-pulse__head">
-                <h2 className="home-pulse__title">{t("pulse.birthdayTitle")}</h2>
-              </div>
-              <ul className="home-pulse__birthday-list">
-                {pulse.birthdays.map((entry) => {
-                  const isToday = isTodayBirthday(entry.birthday, nowMs);
-                  return (
-                    <li key={entry.id}>
-                      <Link
-                        href={`/characters/${entry.member.slug}/`}
-                        className={cn("home-pulse__birthday", isToday && "home-pulse__birthday--today")}
-                      >
-                        <span className="home-pulse__birthday-avatar">
-                          <AssetImage
-                            src={entry.member.portrait || entry.member.standing}
-                            alt=""
-                            variant="thumb"
-                            className="home-pulse__birthday-img"
-                          />
-                        </span>
-                        <span className="home-pulse__birthday-copy">
-                          <span className="home-pulse__birthday-name">
-                            {getCharacterName(entry.member, locale)}
-                            {isToday ? (
-                              <span className="home-pulse__birthday-today-badge">
-                                {locale === "ja" ? "今日" : locale === "en" ? "Today" : "今日生日"}
-                              </span>
-                            ) : null}
-                          </span>
-                          <span className="home-pulse__birthday-date">
-                            {formatBirthday(entry.birthday, locale)}
-                          </span>
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ) : null}
+        <BirthdayCelebrationWall />
 
-          <div className="home-pulse__servers">
+        <div className="home-pulse__servers">
             <div className="home-pulse__head">
               <h2 className="home-pulse__title">{t("pulse.serverTitle")}</h2>
             </div>
@@ -270,7 +238,6 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
                 ))}
               </ul>
             )}
-          </div>
         </div>
       </div>
 

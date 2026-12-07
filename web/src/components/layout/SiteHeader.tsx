@@ -22,6 +22,8 @@ export function SiteHeader() {
 
   const MOBILE_EXTRA = [
     { href: "/formation/", label: locale === "en" ? "Formation" : locale === "ja" ? "バンド編成" : "编成", match: (p: string) => p.startsWith("/formation") },
+    { href: "/studio/", label: locale === "en" ? "Stage Studio" : locale === "ja" ? "5人撮影" : "舞台合影", match: (p: string) => p.startsWith("/studio") },
+    { href: "/profile/", label: locale === "en" ? "Profile Card" : locale === "ja" ? "名刺作成" : "邦邦名片", match: (p: string) => p.startsWith("/profile") },
     { href: "/gacha/", label: t("nav.gacha"), match: (p: string) => p.startsWith("/gacha") },
     { href: "/events/", label: t("nav.events"), match: (p: string) => p.startsWith("/events") },
     {
