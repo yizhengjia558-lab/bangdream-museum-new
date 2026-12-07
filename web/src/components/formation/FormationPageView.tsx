@@ -522,6 +522,7 @@ export function FormationPageView() {
 
   useEffect(() => {
     if (pickerSlot === null && !recommendOpen) return;
+    document.body.classList.add("card-detail-open");
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
@@ -532,6 +533,7 @@ export function FormationPageView() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      document.body.classList.remove("card-detail-open");
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -638,14 +640,15 @@ export function FormationPageView() {
 
     // Determine target band & attribute for bonus-priority mode when unspecified.
     let targetBand = opts.band !== "all" ? opts.band : null;
-    let targetAttr: "powerful" | "cool" | "pure" | "happy" | null = opts.attr !== "all" ? opts.attr : null;
+    const fixedAttr: "powerful" | "cool" | "pure" | "happy" | null = opts.attr !== "all" ? opts.attr : null;
+    let targetAttr: "powerful" | "cool" | "pure" | "happy" | null = fixedAttr;
 
     if (opts.priority === "bonus" && !targetBand) {
       let bestBandScore = -1;
       const allAttrs = ["powerful", "cool", "pure", "happy"] as const;
+      const attrCandidates = fixedAttr ? ([fixedAttr] as const) : allAttrs;
       for (const b of BAND_THEMES) {
         const bMembers = allMembers.filter((m) => m.band_folder === b.folder).slice(0, 5);
-        const attrCandidates = targetAttr ? ([targetAttr] as const) : allAttrs;
         for (const a of attrCandidates) {
           let sum = 0;
           for (const m of bMembers) {
@@ -655,7 +658,7 @@ export function FormationPageView() {
           if (sum > bestBandScore) {
             bestBandScore = sum;
             targetBand = b.folder;
-            if (opts.attr === "all") targetAttr = a;
+            targetAttr = a;
           }
         }
       }

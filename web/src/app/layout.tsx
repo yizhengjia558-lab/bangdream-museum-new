@@ -14,6 +14,7 @@ import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { VisitTracker } from "@/components/analytics/VisitTracker";
 import { MusicPlayerProvider } from "@/components/music/MusicPlayerProvider";
 import { MusicPlayerDock } from "@/components/music/MusicPlayerDock";
+import { assetUrl } from "@/lib/utils";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -30,10 +31,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "BanG Dream! — Digital Character Museum",
   description: "An immersive digital museum for BanG Dream! Girls Band Party!",
-  manifest: "./manifest.webmanifest",
+  manifest: assetUrl("/manifest.webmanifest"),
   icons: {
-    icon: "./icon.svg",
-    apple: "./icon.svg",
+    icon: assetUrl("/icon.svg"),
+    apple: assetUrl("/icon.svg"),
   },
   appleWebApp: {
     capable: true,
