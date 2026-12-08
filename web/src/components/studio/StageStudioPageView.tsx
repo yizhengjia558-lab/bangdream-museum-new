@@ -22,7 +22,7 @@ const BestdoriLive2DEmbed = dynamic(
   { ssr: false }
 );
 
-type StageBgId = "circle" | "starry" | "sakura" | "sunset" | "transparent";
+type StageBgId = "circle" | "starry" | "sunset" | "sakura" | "gothic";
 type SlotDisplayMode = "chibi" | "live2d" | "hidden";
 
 interface StudioSlot {
@@ -36,13 +36,23 @@ interface StudioSlot {
   z: number; // 1..5
 }
 
-const STAGE_BGS: Array<{ id: StageBgId; label: string }> = [
-  { id: "circle", label: "CiRCLE 舞台" },
-  { id: "starry", label: "星空 Live" },
-  { id: "sakura", label: "樱花粉光" },
-  { id: "sunset", label: "夕阳暮色" },
-  { id: "transparent", label: "透明底" },
+const STAGE_BGS: Array<{ id: StageBgId; label: string; src: string }> = [
+  { id: "circle", label: "CiRCLE 协力舞台", src: "/images/stages/circle-live.jpg" },
+  { id: "starry", label: "星空音乐节", src: "/images/stages/starry-fes.svg" },
+  { id: "sunset", label: "夕阳天台", src: "/images/stages/sunset-rooftop.jpg" },
+  { id: "sakura", label: "樱花礼堂", src: "/images/stages/sakura-hall.jpg" },
+  { id: "gothic", label: "哥特霓虹", src: "/images/stages/gothic-neon.svg" },
 ];
+
+function loadStageImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new window.Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
 
 const FORMATION_PRESETS: Record<
   "line" | "vshape" | "depth",
@@ -303,7 +313,7 @@ export function StageStudioPageView() {
     }
   };
 
-  const exportSnapshot = () => {
+  const exportSnapshot = async () => {
     const stageEl = stageRef.current;
     if (!stageEl) return;
     setExporting(true);
@@ -317,34 +327,19 @@ export function StageStudioPageView() {
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("No 2D context");
 
-      // Paint selected stage background
-      if (stageBg !== "transparent") {
+      // Paint selected illustrated 16:9 stage background (cover-fit)
+      const bgInfo = STAGE_BGS.find((b) => b.id === stageBg) ?? STAGE_BGS[0];
+      const bgImg = await loadStageImage(assetUrl(bgInfo.src));
+      if (bgImg && bgImg.naturalWidth > 0) {
+        const scale = Math.max(W / bgImg.naturalWidth, H / bgImg.naturalHeight);
+        const dw = bgImg.naturalWidth * scale;
+        const dh = bgImg.naturalHeight * scale;
+        ctx.drawImage(bgImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      } else {
         const g = ctx.createLinearGradient(0, 0, 0, H);
-        if (stageBg === "starry") {
-          g.addColorStop(0, "#10132e");
-          g.addColorStop(0.65, "#1f1b47");
-          g.addColorStop(1, "#121024");
-        } else if (stageBg === "sakura") {
-          g.addColorStop(0, "#ffe4ef");
-          g.addColorStop(0.6, "#fff2f8");
-          g.addColorStop(1, "#f7dcff");
-        } else if (stageBg === "sunset") {
-          g.addColorStop(0, "#4b1f3a");
-          g.addColorStop(0.55, "#b03a56");
-          g.addColorStop(1, "#381b2f");
-        } else {
-          g.addColorStop(0, "#241634");
-          g.addColorStop(0.58, "#381d46");
-          g.addColorStop(1, "#1e132b");
-        }
+        g.addColorStop(0, "#1c1330");
+        g.addColorStop(1, "#2a1b42");
         ctx.fillStyle = g;
-        ctx.fillRect(0, 0, W, H);
-
-        // Soft top stage spotlight
-        const spot = ctx.createRadialGradient(W * 0.5, H * 0.08, 20, W * 0.5, H * 0.15, W * 0.55);
-        spot.addColorStop(0, "rgba(255, 160, 210, 0.28)");
-        spot.addColorStop(1, "transparent");
-        ctx.fillStyle = spot;
         ctx.fillRect(0, 0, W, H);
       }
 
@@ -502,8 +497,29 @@ export function StageStudioPageView() {
           </div>
 
           {/* Shared 5-Character Interactive Stage */}
+          {(() => {
+            const activeBg = STAGE_BGS.find((b) => b.id === stageBg) ?? STAGE_BGS[0];
+            const centerMember = memberById.get(slots[2]?.characterId ?? 1);
+            const centerBand = centerMember ? getBandByFolder(centerMember.band_folder) : undefined;
+            return (
           <div ref={stageRef} className={cn("studio-stage", `studio-stage--${stageBg}`)}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={assetUrl(activeBg.src)}
+              alt=""
+              className="studio-stage__bg-img"
+              draggable={false}
+            />
             <div className="studio-stage__lights" aria-hidden />
+            {centerBand ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={assetUrl(`/icons/bands/${centerBand.slug}.svg`)}
+                alt=""
+                className="studio-stage__floor-emblem"
+                draggable={false}
+              />
+            ) : null}
             <div className="studio-stage__floor" aria-hidden />
 
             {slots.map((slot, idx) => {
@@ -517,7 +533,7 @@ export function StageStudioPageView() {
               const actorStyle = {
                 left: `${slot.x}%`,
                 bottom: `${slot.y}%`,
-                zIndex: slot.z,
+                zIndex: slot.z + 2,
                 transform: `translateX(-50%) scale(${slot.scale})`,
                 ["--pedestal-primary" as string]: bandTheme?.colors.primary ?? "var(--brand-pink)",
                 ["--pedestal-secondary" as string]: bandTheme?.colors.secondary ?? "var(--brand-pink-light)",
@@ -601,6 +617,8 @@ export function StageStudioPageView() {
               );
             })}
           </div>
+            );
+          })()}
 
           {/* 5 Slot Selector Tabs */}
           <div className="studio-slot-tabs" role="tablist" aria-label="舞台 5 个角色槽位">

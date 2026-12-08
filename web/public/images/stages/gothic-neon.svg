@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090717"/>
+      <stop offset="52%" stop-color="#171033"/>
+      <stop offset="84%" stop-color="#1e1542"/>
+      <stop offset="100%" stop-color="#0c0818"/>
+    </linearGradient>
+    <radialGradient id="roseWin" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.55"/>
+      <stop offset="48%" stop-color="#3b82f6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#140d2b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="laserCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="laserViolet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c1538"/>
+      <stop offset="45%" stop-color="#281d52"/>
+      <stop offset="100%" stop-color="#0d091c"/>
+    </linearGradient>
+    <radialGradient id="mist" cx="50%" cy="62%" r="56%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#a855f7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#090717" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="neon" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Gothic Cyber Hall -->
+  <rect width="1600" height="900" fill="url(#gBg)"/>
+
+  <!-- 3 Tall Stained-Glass Gothic Arches -->
+  <g>
+    <!-- Center Rose Arch -->
+    <path d="M 610 590 L 610 270 Q 610 110 800 55 Q 990 110 990 270 L 990 590 Z" fill="url(#roseWin)" stroke="#6d4aff" stroke-width="5" opacity="0.88"/>
+    <circle cx="800" cy="245" r="102" fill="none" stroke="#93c5fd" stroke-width="3" opacity="0.62"/>
+    <circle cx="800" cy="245" r="64" fill="none" stroke="#c084fc" stroke-width="2.5" opacity="0.68"/>
+    <g stroke="#93c5fd" stroke-width="2" opacity="0.45">
+      <line x1="800" y1="143" x2="800" y2="347"/><line x1="698" y1="245" x2="902" y2="245"/>
+      <line x1="728" y1="173" x2="872" y2="317"/><line x1="872" y1="173" x2="728" y2="317"/>
+    </g>
+
+    <!-- Left Arch -->
+    <path d="M 220 590 L 220 310 Q 220 185 375 130 Q 530 185 530 310 L 530 590 Z" fill="url(#roseWin)" stroke="#4f46e5" stroke-width="4" opacity="0.68"/>
+    <line x1="375" y1="145" x2="375" y2="590" stroke="#818cf8" stroke-width="2" opacity="0.35"/>
+
+    <!-- Right Arch -->
+    <path d="M 1070 590 L 1070 310 Q 1070 185 1225 130 Q 1380 185 1380 310 L 1380 590 Z" fill="url(#roseWin)" stroke="#4f46e5" stroke-width="4" opacity="0.68"/>
+    <line x1="1225" y1="145" x2="1225" y2="590" stroke="#818cf8" stroke-width="2" opacity="0.35"/>
+  </g>
+
+  <!-- Overhead Cyber Lighting Truss -->
+  <rect x="0" y="0" width="1600" height="44" fill="#0d0a1f"/>
+  <line x1="0" y1="44" x2="1600" y2="44" stroke="#38bdf8" stroke-width="2.5" opacity="0.7"/>
+
+  <!-- Crisscrossing Neon Laser Beams -->
+  <g filter="url(#neon)" opacity="0.82">
+    <polygon points="180,44 620,650 560,650" fill="url(#laserCyan)"/>
+    <polygon points="440,44 920,650 860,650" fill="url(#laserViolet)"/>
+    <polygon points="800,44 920,650 680,650" fill="url(#laserCyan)" opacity="0.6"/>
+    <polygon points="1160,44 740,650 680,650" fill="url(#laserViolet)"/>
+    <polygon points="1420,44 1040,650 980,650" fill="url(#laserCyan)"/>
+  </g>
+
+  <!-- Stage Mist -->
+  <rect width="1600" height="900" fill="url(#mist)"/>
+
+  <!-- Dark Glossy Concert Stage Floor -->
+  <polygon points="120,590 1480,590 1600,840 0,840" fill="url(#gFloor)"/>
+  <!-- Cyber Perspective Floor Grid Lines -->
+  <g stroke="#38bdf8" stroke-width="1.5" opacity="0.28">
+    <line x1="120" y1="590" x2="1480" y2="590"/>
+    <line x1="80" y1="650" x2="1520" y2="650"/>
+    <line x1="40" y1="720" x2="1560" y2="720"/>
+    <line x1="0" y1="800" x2="1600" y2="800"/>
+    <line x1="800" y1="590" x2="800" y2="840"/>
+    <line x1="560" y1="590" x2="410" y2="840"/>
+    <line x1="1040" y1="590" x2="1190" y2="840"/>
+    <line x1="340" y1="590" x2="90" y2="840"/>
+    <line x1="1260" y1="590" x2="1510" y2="840"/>
+  </g>
+
+  <!-- Glowing Stage Rim & Floating Neon Petals/Sparks -->
+  <rect x="0" y="838" width="1600" height="62" fill="#070512"/>
+  <line x1="0" y1="840" x2="1600" y2="840" stroke="#38bdf8" stroke-width="3.5" filter="url(#neon)"/>
+  <g fill="#7dd3fc" opacity="0.72" filter="url(#neon)">
+    <ellipse cx="260" cy="360" rx="7" ry="3.5" transform="rotate(-25 260 360)"/>
+    <ellipse cx="520" cy="420" rx="6" ry="3" transform="rotate(20 520 420)"/>
+    <ellipse cx="1090" cy="390" rx="7" ry="3.5" transform="rotate(-18 1090 390)"/>
+    <ellipse cx="1340" cy="330" rx="6" ry="3" transform="rotate(32 1340 330)"/>
+  </g>
+  <g fill="#d8b4fe" opacity="0.7" filter="url(#neon)">
+    <circle cx="380" cy="270" r="3"/><circle cx="710" cy="310" r="2.5"/>
+    <circle cx="920" cy="285" r="3"/><circle cx="1210" cy="430" r="2.5"/>
+  </g>
+</svg>

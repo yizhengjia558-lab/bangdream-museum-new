@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070b22"/>
+      <stop offset="48%" stop-color="#141845"/>
+      <stop offset="82%" stop-color="#281d54"/>
+      <stop offset="100%" stop-color="#120d26"/>
+    </linearGradient>
+    <radialGradient id="nebula1" cx="28%" cy="24%" r="36%">
+      <stop offset="0%" stop-color="#ff66b2" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ff66b2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebula2" cx="74%" cy="22%" r="38%">
+      <stop offset="0%" stop-color="#48c6ff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#48c6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beamCyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7ef2ff" stop-opacity="0.52"/>
+      <stop offset="70%" stop-color="#4ab8ff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#4ab8ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamPink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff8ed0" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#ff5aa8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ff5aa8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff0a6" stop-opacity="0.48"/>
+      <stop offset="72%" stop-color="#ffbe55" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffbe55" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2f2558"/>
+      <stop offset="28%" stop-color="#463578"/>
+      <stop offset="72%" stop-color="#2c214c"/>
+      <stop offset="100%" stop-color="#140e24"/>
+    </linearGradient>
+    <radialGradient id="floorGlow" cx="50%" cy="18%" r="54%">
+      <stop offset="0%" stop-color="#ffe7c7" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#a88cff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#140e24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fwPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#ff7ac6" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#ff3b8e" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ff3b8e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fwCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#7ef2ff" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#38b6ff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38b6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fwGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#ffe47a" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#ff9f2e" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ff9f2e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Night Galaxy Sky -->
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#nebula1)"/>
+  <rect width="1600" height="900" fill="url(#nebula2)"/>
+
+  <!-- Stars -->
+  <g fill="#ffffff" opacity="0.82">
+    <circle cx="140" cy="110" r="2.2"/><circle cx="240" cy="70" r="1.5"/><circle cx="330" cy="150" r="2.6"/>
+    <circle cx="460" cy="90" r="1.8"/><circle cx="580" cy="130" r="2"/><circle cx="690" cy="76" r="2.4"/>
+    <circle cx="810" cy="118" r="1.6"/><circle cx="930" cy="84" r="2.5"/><circle cx="1050" cy="138" r="1.8"/>
+    <circle cx="1180" cy="92" r="2.2"/><circle cx="1310" cy="146" r="2"/><circle cx="1440" cy="104" r="2.6"/>
+    <circle cx="205" cy="215" r="1.4"/><circle cx="410" cy="235" r="1.6"/><circle cx="640" cy="195" r="1.5"/>
+    <circle cx="980" cy="205" r="1.7"/><circle cx="1220" cy="220" r="1.5"/><circle cx="1390" cy="240" r="1.8"/>
+  </g>
+
+  <!-- Festival Fireworks -->
+  <g opacity="0.9">
+    <circle cx="340" cy="210" r="120" fill="url(#fwPink)"/>
+    <g stroke="#ff9ad5" stroke-width="2.2" stroke-dasharray="6 10" opacity="0.85">
+      <line x1="340" y1="210" x2="340" y2="108"/><line x1="340" y1="210" x2="412" y2="138"/>
+      <line x1="340" y1="210" x2="442" y2="210"/><line x1="340" y1="210" x2="412" y2="282"/>
+      <line x1="340" y1="210" x2="340" y2="312"/><line x1="340" y1="210" x2="268" y2="282"/>
+      <line x1="340" y1="210" x2="238" y2="210"/><line x1="340" y1="210" x2="268" y2="138"/>
+    </g>
+
+    <circle cx="1250" cy="190" r="130" fill="url(#fwCyan)"/>
+    <g stroke="#8cf5ff" stroke-width="2.2" stroke-dasharray="6 10" opacity="0.85">
+      <line x1="1250" y1="190" x2="1250" y2="80"/><line x1="1250" y1="190" x2="1328" y2="112"/>
+      <line x1="1250" y1="190" x2="1360" y2="190"/><line x1="1250" y1="190" x2="1328" y2="268"/>
+      <line x1="1250" y1="190" x2="1250" y2="300"/><line x1="1250" y1="190" x2="1172" y2="268"/>
+      <line x1="1250" y1="190" x2="1140" y2="190"/><line x1="1250" y1="190" x2="1172" y2="112"/>
+    </g>
+
+    <circle cx="800" cy="165" r="110" fill="url(#fwGold)"/>
+    <g stroke="#ffe88c" stroke-width="2" stroke-dasharray="5 9" opacity="0.8">
+      <line x1="800" y1="165" x2="800" y2="75"/><line x1="800" y1="165" x2="864" y2="101"/>
+      <line x1="800" y1="165" x2="890" y2="165"/><line x1="800" y1="165" x2="864" y2="229"/>
+      <line x1="800" y1="165" x2="800" y2="255"/><line x1="800" y1="165" x2="736" y2="229"/>
+      <line x1="800" y1="165" x2="710" y2="165"/><line x1="800" y1="165" x2="736" y2="101"/>
+    </g>
+  </g>
+
+  <!-- Grand Outdoor Stage Arch Truss -->
+  <g stroke="#2a3060" stroke-width="10" fill="none">
+    <path d="M 90 610 L 145 120 Q 800 -20 1455 120 L 1510 610"/>
+    <path d="M 145 610 L 195 165 Q 800 35 1405 165 L 1455 610" stroke-width="6"/>
+  </g>
+  <g stroke="#4b5ba8" stroke-width="2.5" opacity="0.7" fill="none">
+    <path d="M 145 120 Q 800 -20 1455 120"/>
+    <path d="M 195 165 Q 800 35 1405 165"/>
+    <line x1="280" y1="95" x2="310" y2="138"/><line x1="460" y1="68" x2="480" y2="112"/>
+    <line x1="640" y1="52" x2="650" y2="98"/><line x1="800" y1="48" x2="800" y2="94"/>
+    <line x1="960" y1="52" x2="950" y2="98"/><line x1="1140" y1="68" x2="1120" y2="112"/>
+    <line x1="1320" y1="95" x2="1290" y2="138"/>
+  </g>
+
+  <!-- Crisscrossing Festival Spotlight Beams -->
+  <polygon points="260,135 560,670 360,670" fill="url(#beamCyan)"/>
+  <polygon points="480,105 900,670 700,670" fill="url(#beamPink)"/>
+  <polygon points="800,90 1010,670 590,670" fill="url(#beamGold)"/>
+  <polygon points="1120,105 900,670 700,670" fill="url(#beamCyan)"/>
+  <polygon points="1340,135 1240,670 1040,670" fill="url(#beamPink)"/>
+
+  <!-- Top Truss Light Fixtures -->
+  <g filter="url(#glow)">
+    <circle cx="260" cy="135" r="11" fill="#aef8ff"/>
+    <circle cx="480" cy="105" r="11" fill="#ffb8e6"/>
+    <circle cx="640" cy="95" r="10" fill="#fff5b8"/>
+    <circle cx="800" cy="90" r="13" fill="#ffffff"/>
+    <circle cx="960" cy="95" r="10" fill="#fff5b8"/>
+    <circle cx="1120" cy="105" r="11" fill="#aef8ff"/>
+    <circle cx="1340" cy="135" r="11" fill="#ffb8e6"/>
+  </g>
+
+  <!-- Left & Right PA Speaker Towers -->
+  <g fill="#191633" stroke="#454c88" stroke-width="3">
+    <rect x="30" y="290" width="135" height="295" rx="10"/>
+    <rect x="1435" y="290" width="135" height="295" rx="10"/>
+  </g>
+  <g fill="#2d3464" stroke="#78e8ff" stroke-width="3" opacity="0.85">
+    <circle cx="97" cy="365" r="38"/><circle cx="97" cy="495" r="42"/>
+    <circle cx="1503" cy="365" r="38"/><circle cx="1503" cy="495" r="42"/>
+  </g>
+  <g fill="#d6faff" opacity="0.9">
+    <circle cx="97" cy="365" r="14"/><circle cx="97" cy="495" r="16"/>
+    <circle cx="1503" cy="365" r="14"/><circle cx="1503" cy="495" r="16"/>
+  </g>
+
+  <!-- Rear Stage Backline Silhouette -->
+  <g fill="#171330" opacity="0.82">
+    <ellipse cx="800" cy="560" rx="52" ry="44"/>
+    <rect x="700" y="545" width="38" height="45" rx="4"/>
+    <rect x="862" y="545" width="38" height="45" rx="4"/>
+    <rect x="460" y="535" width="140" height="58" rx="6"/>
+    <rect x="1000" y="535" width="140" height="58" rx="6"/>
+  </g>
+
+  <!-- Perspective Reflective Festival Stage Floor -->
+  <polygon points="150,580 1450,580 1600,820 0,820" fill="url(#floorGrad)"/>
+  <polygon points="150,580 1450,580 1600,820 0,820" fill="url(#floorGlow)"/>
+  <line x1="150" y1="580" x2="1450" y2="580" stroke="#9ea8ff" stroke-width="3" opacity="0.55"/>
+
+  <!-- Stage Front Edge & Crowd Penlight Sea Bokeh -->
+  <rect x="0" y="815" width="1600" height="85" fill="#0c0818"/>
+  <line x1="0" y1="818" x2="1600" y2="818" stroke="#ff6eb4" stroke-width="4" opacity="0.7"/>
+  <g opacity="0.65" filter="url(#glow)">
+    <circle cx="120" cy="862" r="12" fill="#ff5a9e"/><circle cx="240" cy="872" r="10" fill="#5ad8ff"/>
+    <circle cx="380" cy="860" r="13" fill="#ffe166"/><circle cx="520" cy="870" r="11" fill="#ff5a9e"/>
+    <circle cx="680" cy="864" r="12" fill="#70f5c8"/><circle cx="820" cy="872" r="13" fill="#ff74b8"/>
+    <circle cx="960" cy="860" r="11" fill="#5ad8ff"/><circle cx="1110" cy="870" r="12" fill="#ffe166"/>
+    <circle cx="1260" cy="862" r="12" fill="#c084fc"/><circle cx="1420" cy="870" r="11" fill="#ff5a9e"/>
+  </g>
+</svg>
