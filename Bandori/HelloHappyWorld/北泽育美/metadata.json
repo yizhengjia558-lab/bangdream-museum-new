@@ -714,6 +714,16 @@
       "resource_set_name": "res013085"
     },
     {
+      "card_id": 2574,
+      "card_name": "ラッキーチャーム",
+      "rarity": "2-Star",
+      "event": "紡ぐえがおの物語",
+      "release_date": "2026-12-10",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res013089_rip/card_normal.png",
+      "trained_image": "",
+      "resource_set_name": "res013089"
+    },
+    {
       "card_id": 90013,
       "card_name": "Wonder∞Smile!",
       "rarity": "2-Star",

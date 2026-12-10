@@ -764,6 +764,16 @@
       "resource_set_name": "res012089"
     },
     {
+      "card_id": 2575,
+      "card_name": "ふたりの怪盗",
+      "rarity": "4-Star",
+      "event": "ゆるやかな午後、ヒミツのアソビガチャ",
+      "release_date": "2026-12-10",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res012093_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res012093_rip/card_after_training.png",
+      "resource_set_name": "res012093"
+    },
+    {
       "card_id": 5004,
       "card_name": "楚楚可憐",
       "rarity": "2-Star",

@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-08T23:07:25.548338+00:00",
-  "matched": 2399,
-  "total": 2399,
+  "generated_at": "2026-12-10T02:24:43.041478+00:00",
+  "matched": 2404,
+  "total": 2404,
   "cards": {
     "1|奋不顾身向前冲！": {
       "character_id": 1,
@@ -10494,6 +10494,19 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
+    "11|絵本大作戦！": {
+      "character_id": 11,
+      "bestdori_card_id": 2573,
+      "stars": 3,
+      "attribute": "happy",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2492,
+      "sd_resource_name": "sd011096",
+      "live2d_asset_bundle_name": "011_live_event_351_sr",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "event"
+    },
     "11|gbp盃": {
       "character_id": 11,
       "bestdori_card_id": 275,
@@ -11521,6 +11534,19 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
+    "12|ふたりの怪盗": {
+      "character_id": 12,
+      "bestdori_card_id": 2575,
+      "stars": 4,
+      "attribute": "pure",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2494,
+      "sd_resource_name": "sd012093",
+      "live2d_asset_bundle_name": "012_live_event_351_ssr",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "special"
+    },
     "12|楚楚可憐": {
       "character_id": 12,
       "bestdori_card_id": 5004,
@@ -12469,6 +12495,19 @@
       "live2d_asset_bundle_name": "013_live_event_331_ur",
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
+    },
+    "13|ラッキーチャーム": {
+      "character_id": 13,
+      "bestdori_card_id": 2574,
+      "stars": 2,
+      "attribute": "power",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2493,
+      "sd_resource_name": "sd013089",
+      "live2d_asset_bundle_name": "013_live_event_351_r",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "event"
     },
     "13|wonder∞smile!": {
       "character_id": 13,
@@ -13444,6 +13483,19 @@
       "live2d_asset_bundle_name": "014_live_event_331_r",
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
+    },
+    "14|空に描く世界": {
+      "character_id": 14,
+      "bestdori_card_id": 2571,
+      "stars": 5,
+      "attribute": "pure",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2490,
+      "sd_resource_name": "sd014092",
+      "live2d_asset_bundle_name": "014_live_event_351_ur",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "special"
     },
     "14|輕柔可愛": {
       "character_id": 14,
@@ -14445,6 +14497,19 @@
       "live2d_asset_bundle_name": "015_live_event_331_ur",
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
+    },
+    "15|変わった世界で共に": {
+      "character_id": 15,
+      "bestdori_card_id": 2572,
+      "stars": 5,
+      "attribute": "pure",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2491,
+      "sd_resource_name": "sd015092",
+      "live2d_asset_bundle_name": "015_live_event_351_ur",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "special"
     },
     "15|wonder∞smile!": {
       "character_id": 15,
