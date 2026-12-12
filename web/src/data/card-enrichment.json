@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T05:18:08.904199+00:00",
+  "generated_at": "2026-12-12T05:06:23.376915+00:00",
   "matched": 2404,
   "total": 2404,
   "cards": {
@@ -4709,7 +4709,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "limited"
     },
-    "5|夏、氷が溶けるまで": {
+    "5|夏天，直到冰塊融化為止": {
       "character_id": 5,
       "bestdori_card_id": 2496,
       "stars": 5,
@@ -11456,7 +11456,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "12|儚いドライブへの誘い": {
+    "12|虛幻兜風的邀請": {
       "character_id": 12,
       "bestdori_card_id": 2495,
       "stars": 4,
@@ -13380,7 +13380,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "limited"
     },
-    "14|ぐるぐるパニック": {
+    "14|團團轉大恐慌": {
       "character_id": 14,
       "bestdori_card_id": 2493,
       "stars": 3,
@@ -15525,7 +15525,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "16|海辺に咲く一輪": {
+    "16|綻放於海邊的一朵花": {
       "character_id": 16,
       "bestdori_card_id": 2494,
       "stars": 2,
@@ -16526,7 +16526,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
-    "17|あたしたちを繋ぐもの": {
+    "17|連繫著我們的事物": {
       "character_id": 17,
       "bestdori_card_id": 2491,
       "stars": 5,
@@ -20400,7 +20400,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "21|激闘！真夏の決戦！": {
+    "21|激鬥！真夏的決戰！": {
       "character_id": 21,
       "bestdori_card_id": 2492,
       "stars": 5,
@@ -25717,7 +25717,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
-    "27|夢中の天才": {
+    "27|全神貫注的天才": {
       "character_id": 27,
       "bestdori_card_id": 2497,
       "stars": 5,
