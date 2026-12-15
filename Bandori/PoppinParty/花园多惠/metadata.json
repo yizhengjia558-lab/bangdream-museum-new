@@ -624,16 +624,6 @@
       "resource_set_name": "res002078"
     },
     {
-      "card_id": 2458,
-      "card_name": "熱血彩排",
-      "rarity": "5-Star",
-      "event": "チャペルに響く旅立ちの鐘ガチャ",
-      "release_date": "2026-05-31",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res002082_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res002082_rip/card_after_training.png",
-      "resource_set_name": "res002082"
-    },
-    {
       "card_id": 2356,
       "card_name": "绽放的笑容与花朵",
       "rarity": "2-Star",
@@ -672,6 +662,16 @@
       "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res002084_rip/card_normal.png",
       "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res002084_rip/card_after_training.png",
       "resource_set_name": "res002084"
+    },
+    {
+      "card_id": 2458,
+      "card_name": "热血排练",
+      "rarity": "5-Star",
+      "event": "响彻礼堂的启程之钟招募",
+      "release_date": "2026-12-14",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res002082_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res002082_rip/card_after_training.png",
+      "resource_set_name": "res002082"
     },
     {
       "card_id": 90002,
