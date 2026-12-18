@@ -754,6 +754,16 @@
       "resource_set_name": "res005092"
     },
     {
+      "card_id": 2576,
+      "card_name": "５人で１つ",
+      "rarity": "5-Star",
+      "event": "星灯りが導く先へガチャ",
+      "release_date": "2026-12-20",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res005095_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res005095_rip/card_after_training.png",
+      "resource_set_name": "res005095"
+    },
+    {
       "card_id": 90005,
       "card_name": "Poppin'☆Miracle",
       "rarity": "2-Star",

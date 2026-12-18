@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-17T17:41:23.887096+00:00",
-  "matched": 2404,
-  "total": 2404,
+  "generated_at": "2026-12-18T17:25:11.298237+00:00",
+  "matched": 2409,
+  "total": 2409,
   "cards": {
     "1|奋不顾身向前冲！": {
       "character_id": 1,
@@ -1056,6 +1056,19 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
+    "1|絵馬に懸ける想い": {
+      "character_id": 1,
+      "bestdori_card_id": 2578,
+      "stars": 3,
+      "attribute": "happy",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2497,
+      "sd_resource_name": "sd001104",
+      "live2d_asset_bundle_name": "001_live_event_352_sr",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "event"
+    },
     "1|gbp盃": {
       "character_id": 1,
       "bestdori_card_id": 271,
@@ -1979,6 +1992,19 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "limited"
     },
+    "2|スターリィナイト": {
+      "character_id": 2,
+      "bestdori_card_id": 2579,
+      "stars": 2,
+      "attribute": "pure",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2498,
+      "sd_resource_name": "sd002085",
+      "live2d_asset_bundle_name": "002_live_event_352_r",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "event"
+    },
     "2|poppin'☆miracle": {
       "character_id": 2,
       "bestdori_card_id": 90002,
@@ -2863,6 +2889,19 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
+    "3|お菓子の楽園": {
+      "character_id": 3,
+      "bestdori_card_id": 2580,
+      "stars": 4,
+      "attribute": "cool",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2499,
+      "sd_resource_name": "sd003083",
+      "live2d_asset_bundle_name": "003_live_event_352_ssr",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "special"
+    },
     "3|poppin'☆miracle": {
       "character_id": 3,
       "bestdori_card_id": 90003,
@@ -3733,6 +3772,19 @@
       "live2d_asset_bundle_name": "004_live_event_332_ur",
       "animation_asset_bundle_name": null,
       "bestdori_type": "limited"
+    },
+    "4|夕陽にきらめくお守り": {
+      "character_id": 4,
+      "bestdori_card_id": 2577,
+      "stars": 5,
+      "attribute": "cool",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2496,
+      "sd_resource_name": "sd004083",
+      "live2d_asset_bundle_name": "004_live_event_352_ur",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "special"
     },
     "4|楚楚可憐": {
       "character_id": 4,
@@ -4747,6 +4799,19 @@
       "live2d_asset_bundle_name": "005_live_event_332_ssr",
       "animation_asset_bundle_name": null,
       "bestdori_type": "limited"
+    },
+    "5|５人で１つ": {
+      "character_id": 5,
+      "bestdori_card_id": 2576,
+      "stars": 5,
+      "attribute": "cool",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2495,
+      "sd_resource_name": "sd005095",
+      "live2d_asset_bundle_name": "005_live_event_352_ur",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "special"
     },
     "5|poppin'☆miracle": {
       "character_id": 5,
@@ -27940,7 +28005,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "31|乙女のひみつルーム": {
+    "31|少女的祕密房間": {
       "character_id": 31,
       "bestdori_card_id": 2501,
       "stars": 2,
@@ -28525,7 +28590,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
-    "32|魅惑のエスニック": {
+    "32|魅惑的異國風情": {
       "character_id": 32,
       "bestdori_card_id": 2502,
       "stars": 4,
@@ -29058,7 +29123,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "33|やってやろうぜ": {
+    "33|來幹一場吧": {
       "character_id": 33,
       "bestdori_card_id": 2498,
       "stars": 5,
@@ -29565,7 +29630,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
-    "34|一番近くて遠いひと": {
+    "34|最近卻也最遙遠的人": {
       "character_id": 34,
       "bestdori_card_id": 2499,
       "stars": 5,

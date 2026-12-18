@@ -674,6 +674,16 @@
       "resource_set_name": "res002082"
     },
     {
+      "card_id": 2579,
+      "card_name": "スターリィナイト",
+      "rarity": "2-Star",
+      "event": "Stars in my heart",
+      "release_date": "2026-12-20",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res002085_rip/card_normal.png",
+      "trained_image": "",
+      "resource_set_name": "res002085"
+    },
+    {
       "card_id": 90002,
       "card_name": "Poppin'☆Miracle",
       "rarity": "2-Star",

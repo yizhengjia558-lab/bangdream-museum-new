@@ -654,6 +654,16 @@
       "resource_set_name": "res004081"
     },
     {
+      "card_id": 2577,
+      "card_name": "夕陽にきらめくお守り",
+      "rarity": "5-Star",
+      "event": "星灯りが導く先へガチャ",
+      "release_date": "2026-12-20",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res004083_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res004083_rip/card_after_training.png",
+      "resource_set_name": "res004083"
+    },
+    {
       "card_id": 5005,
       "card_name": "楚楚可憐",
       "rarity": "2-Star",
