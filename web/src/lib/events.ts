@@ -111,6 +111,6 @@ export function resolveEventBanner(event: Pick<EventCatalogEntry, "banner" | "ba
     }
     return `${basePath}${event.banner}`;
   }
-  if (event.bannerRemote) return `${basePath}/bestdori-assets/${event.bannerRemote}`;
+  if (event.bannerRemote) return `https://bestdori.com/assets/${event.bannerRemote.replace(/^\/+/, "")}`;
   return "";
 }

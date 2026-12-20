@@ -1,4 +1,4 @@
-import { getBestdoriAssetProxyUrl } from "@/lib/live2d-proxy";
+import { getBestdoriAssetProxyUrl, hasSameOriginAssetProxy } from "@/lib/live2d-proxy";
 
 /** Bestdori livesd/sdchara.png is a 2×2 sheet (1024→4×512 cells). */
 export type SdPose = "tl" | "tr" | "bl" | "br";
@@ -25,14 +25,21 @@ function bestdoriAssetPath(src: string): string | null {
   return null;
 }
 
-/** Prefer same-origin proxy, then CORS image proxy, then original URL. */
+/** Prefer same-origin proxy (when available), then CORS image proxy (images.weserv.nl), then direct URL. */
 export function sheetUrlsForCanvas(src: string): string[] {
   const path = bestdoriAssetPath(src);
   const urls: string[] = [];
   if (path) {
-    urls.push(getBestdoriAssetProxyUrl(path));
     const bare = `bestdori.com/assets/${path}`;
-    urls.push(`https://images.weserv.nl/?url=${encodeURIComponent(bare)}&n=-1`);
+    const weservUrl = `https://images.weserv.nl/?url=${encodeURIComponent(bare)}&n=-1`;
+    const proxyUrl = getBestdoriAssetProxyUrl(path);
+    if (hasSameOriginAssetProxy() && proxyUrl) {
+      urls.push(proxyUrl, weservUrl);
+    } else {
+      // On GitHub Pages static hosting, go straight to images.weserv.nl to avoid 404s.
+      urls.push(weservUrl);
+      if (proxyUrl) urls.push(proxyUrl);
+    }
     urls.push(`https://bestdori.com/assets/${path}`);
   }
   if (!urls.includes(src)) urls.push(src);

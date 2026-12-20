@@ -38,7 +38,8 @@ export function getLivesdImageCandidates(sdResourceName: string, regions: Bestdo
     urls.push(`https://images.weserv.nl/?url=${encodeURIComponent(bare)}&n=-1`);
   }
   for (const region of regions) {
-    urls.push(getBestdoriAssetProxyUrl(livesdAssetPath(sdResourceName, region)));
+    const proxied = getBestdoriAssetProxyUrl(livesdAssetPath(sdResourceName, region));
+    if (proxied) urls.push(proxied);
   }
   return [...new Set(urls)];
 }

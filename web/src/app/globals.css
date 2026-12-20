@@ -5278,6 +5278,22 @@ body.live2d-embed-route main {
   z-index: 70;
 }
 
+/* Narrow desktop / tablet (768px–1279px): drop floating Back button below the centered header dock to prevent overlap */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .band-back-btn.band-back-btn--fixed {
+    top: calc(max(1rem, env(safe-area-inset-top, 0px)) + 4.25rem);
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    min-height: 2.35rem;
+    padding: 0.5rem 1.05rem;
+    font-size: 0.8125rem;
+  }
+
+  body:has(.band-back-btn--fixed) .theme-toggle-fixed {
+    top: calc(max(1rem, env(safe-area-inset-top, 0px)) + 4.25rem + 2.85rem);
+    right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+}
+
 /* Must come AFTER .band-back-btn--fixed so top/bottom don't both stick (full-height stretch). */
 @media (max-width: 767px), (orientation: landscape) and (max-height: 520px) {
   .band-back-btn.band-back-btn--fixed {

@@ -1,5 +1,10 @@
 import type { BestdoriRegion } from "@/lib/bestdori-assets";
-import { getLive2DBundleAssetProxyUrl, getLive2DBuildDataProxyUrl } from "@/lib/live2d-proxy";
+import {
+  getLive2DBundleAssetProxyUrl,
+  getLive2DBuildDataProxyUrl,
+  isLive2DProxyAvailable,
+  markLive2DProxyUnavailable,
+} from "@/lib/live2d-proxy";
 
 type BundleRef = {
   bundleName: string;
@@ -40,6 +45,9 @@ function refToProxyUrl(ref: BundleRef, region: BestdoriRegion) {
 async function fetchBuildData(
   assetBundleName: string
 ): Promise<{ base: BuildDataBase; region: BestdoriRegion }> {
+  if (!isLive2DProxyAvailable()) {
+    throw new Error("Live2D proxy unavailable");
+  }
   // Prefer CN first for bili_* collab bundles — JP often serves SPA HTML instead.
   const regions: BestdoriRegion[] = /^bili_/i.test(assetBundleName)
     ? ["cn", "jp", "en"]
@@ -48,8 +56,27 @@ async function fetchBuildData(
 
   for (const region of regions) {
     try {
-      const res = await fetch(getLive2DBuildDataProxyUrl(assetBundleName, region));
-      if (!res.ok) throw new Error(`buildData ${res.status}`);
+      const url = getLive2DBuildDataProxyUrl(assetBundleName, region);
+      if (!url) {
+        markLive2DProxyUnavailable();
+        throw new Error("Live2D proxy unavailable");
+      }
+      const res = await fetch(url);
+      if (!res.ok) {
+        const ct = res.headers.get("Content-Type") ?? "";
+        // If our Worker/host itself does not have the /bestdori-assets/ route deployed yet
+        // (JSON {"error":"Not found"} or HTML 404 without X-Bestdori-Proxy), stop retrying
+        // across all regions and cards to avoid flooding the console with 404s.
+        if (
+          res.status === 404 &&
+          !res.headers.get("X-Bestdori-Proxy") &&
+          (ct.includes("application/json") || ct.includes("text/html"))
+        ) {
+          markLive2DProxyUnavailable();
+          throw new Error("Live2D proxy route not deployed");
+        }
+        throw new Error(`buildData ${res.status}`);
+      }
       const contentType = res.headers.get("Content-Type") ?? "";
       const text = await res.text();
       if (contentType.includes("text/html") || !text.trimStart().startsWith("{")) {
@@ -60,6 +87,7 @@ async function fetchBuildData(
       return { base: parsed.Base, region };
     } catch (error) {
       lastError = error instanceof Error ? error : new Error("buildData failed");
+      if (!isLive2DProxyAvailable()) break;
     }
   }
 

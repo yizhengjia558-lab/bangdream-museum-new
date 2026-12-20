@@ -894,6 +894,45 @@ async function handleMonthlyChampionship(request, env) {
   );
 }
 
+async function handleBestdoriAssetProxy(request, env, assetPath) {
+  const clean = assetPath.replace(/^\/+/, "");
+  if (!clean || clean.includes("..") || !/^(jp|cn|en|kr|tw)\//i.test(clean)) {
+    return error("Bad request", request, env, 400);
+  }
+  const upstream = `https://bestdori.com/assets/${clean}`;
+  const res = await fetch(upstream, {
+    headers: { "User-Agent": "BangDream-Museum/1.0" },
+  });
+  if (!res.ok) {
+    return new Response("Not found", {
+      status: res.status,
+      headers: {
+        ...corsHeaders(request, env),
+        "X-Bestdori-Proxy": "1",
+      },
+    });
+  }
+  const contentType = res.headers.get("Content-Type") ?? "";
+  if (contentType.includes("text/html")) {
+    return new Response("Not found", {
+      status: 404,
+      headers: {
+        ...corsHeaders(request, env),
+        "X-Bestdori-Proxy": "1",
+      },
+    });
+  }
+  return new Response(res.body, {
+    status: res.status,
+    headers: {
+      "Content-Type": contentType || "application/octet-stream",
+      "Cache-Control": "public, max-age=604800, immutable",
+      "X-Bestdori-Proxy": "1",
+      ...corsHeaders(request, env),
+    },
+  });
+}
+
 const worker = {
   /** @param {Request} request @param {Env} env */
   async fetch(request, env) {
@@ -904,6 +943,10 @@ const worker = {
     }
 
     try {
+      if (url.pathname.startsWith("/bestdori-assets/") && request.method === "GET") {
+        return handleBestdoriAssetProxy(request, env, url.pathname.slice("/bestdori-assets/".length));
+      }
+
       if (url.pathname === "/health" && request.method === "GET") {
         return json({ ok: true }, request, env);
       }

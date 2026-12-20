@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { requestCostumeStill } from "@/components/costumes/CostumeStillCaptureHost";
 import { getCostumeStill, getCostumeThumbDirectUrl } from "@/lib/costume-still-cache";
-import { getBestdoriAssetProxyUrl } from "@/lib/live2d-proxy";
+import { getBestdoriAssetProxyUrl, hasSameOriginAssetProxy, isLive2DProxyAvailable } from "@/lib/live2d-proxy";
 import { preferLive2DRegion } from "@/lib/bestdori-assets";
 import { cn } from "@/lib/utils";
 
@@ -60,6 +60,7 @@ export function CostumeLiveStillPoster({
         window.cancelAnimationFrame(raf);
       };
     }
+    if (!isLive2DProxyAvailable()) return;
     void requestCostumeStill(assetBundleName).then((url) => {
       if (!cancelled && url) setFrame(url);
     });
@@ -71,12 +72,15 @@ export function CostumeLiveStillPoster({
   const region = preferLive2DRegion(assetBundleName);
   const thumbDirect =
     costumeId != null ? getCostumeThumbDirectUrl(costumeId, assetBundleName, region) : null;
-  const thumbProxy =
+  const thumbRelPath =
     costumeId != null
-      ? getBestdoriAssetProxyUrl(
-          `${region}/thumb/costume/group${Math.floor(costumeId / 50)}_rip/${assetBundleName}.png`
-        )
+      ? `${region}/thumb/costume/group${Math.floor(costumeId / 50)}_rip/${assetBundleName}.png`
       : null;
+  const thumbProxy = thumbRelPath
+    ? hasSameOriginAssetProxy()
+      ? getBestdoriAssetProxyUrl(thumbRelPath)
+      : `https://images.weserv.nl/?url=${encodeURIComponent(`bestdori.com/assets/${thumbRelPath}`)}&n=-1`
+    : null;
 
   return (
     <div ref={setHostEl} className={cn("costume-tile__still", className)}>

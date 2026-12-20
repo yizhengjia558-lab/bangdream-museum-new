@@ -14,7 +14,7 @@ export function BandCard({ band }: { band: BandTheme; index?: number }) {
 
   return (
     <li className="h-full">
-      <Link href={`/bands/${band.slug}/`} className="group block h-full">
+      <Link href={`/bands/${band.slug}/`} prefetch={false} className="group block h-full">
         <GlassPanel
           className="band-card-shell h-full overflow-hidden p-8 sm:p-10"
           style={{ "--band-accent": band.colors.primary } as CSSProperties}

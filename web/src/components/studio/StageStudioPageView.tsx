@@ -4,7 +4,12 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BandBackButton } from "@/components/bands/BandBackButton";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { getCharacterSdCandidates } from "@/lib/bestdori-assets";
+import {
+  getCardTrimAssetPath,
+  getCardTrimDirectUrl,
+  getCharacterSdCandidates,
+} from "@/lib/bestdori-assets";
+import { isLive2DProxyAvailable } from "@/lib/live2d-proxy";
 import { fetchCardsCatalog, getCharacterSummaries } from "@/lib/data";
 import type { CardData } from "@/lib/data-types";
 import { getBandName, getCardName, getCharacterName } from "@/lib/i18n/display";
@@ -14,11 +19,6 @@ import { assetUrl, cn } from "@/lib/utils";
 
 const Live2DViewer = dynamic(
   () => import("@/components/live2d/Live2DViewer").then((m) => m.Live2DViewer),
-  { ssr: false }
-);
-
-const BestdoriLive2DEmbed = dynamic(
-  () => import("@/components/live2d/BestdoriLive2DEmbed").then((m) => m.BestdoriLive2DEmbed),
   { ssr: false }
 );
 
@@ -153,13 +153,51 @@ const DEFAULT_SLOTS: StudioSlot[] = [
   { characterId: 5, cardId: null, mode: "chibi", x: 86, y: 6, scale: 1, flip: false, z: 2 },
 ];
 
-function StudioLive2DFigure({ bundle }: { bundle: string }) {
-  const [fallbackToBestdori, setFallbackToBestdori] = useState(false);
+function StudioLive2DFigure({
+  bundle,
+  sdResourceName,
+  characterId,
+  alt,
+}: {
+  bundle: string;
+  sdResourceName?: string | null;
+  characterId: number;
+  alt: string;
+}) {
+  const [live2dFailed, setLive2dFailed] = useState(() => !isLive2DProxyAvailable());
+  const [fallbackIdx, setFallbackIdx] = useState(0);
 
-  if (fallbackToBestdori) {
+  const trimCandidates = useMemo(() => {
+    const sd = sdResourceName || `sd${String(characterId).padStart(3, "0")}001`;
+    const urls: string[] = [];
+    for (const variant of ["after_training", "normal"] as const) {
+      const rel = getCardTrimAssetPath(sd, variant, "jp");
+      urls.push(`https://images.weserv.nl/?url=${encodeURIComponent(`bestdori.com/assets/${rel}`)}&n=-1`);
+      urls.push(getCardTrimDirectUrl(sd, variant, "jp"));
+    }
+    return [...new Set(urls)];
+  }, [sdResourceName, characterId]);
+
+  if (live2dFailed) {
+    const src = trimCandidates[fallbackIdx];
+    if (src) {
+      return (
+        <div className="studio-live2d-box flex items-end justify-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt={alt}
+            crossOrigin="anonymous"
+            className="studio-live2d-fallback-img h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_10px_22px_rgba(0,0,0,0.45)]"
+            draggable={false}
+            onError={() => setFallbackIdx((i) => i + 1)}
+          />
+        </div>
+      );
+    }
     return (
-      <div className="studio-live2d-box studio-live2d-box--embed">
-        <BestdoriLive2DEmbed assetBundleName={bundle} mode="bestdori" zoom={1} />
+      <div className="studio-live2d-box flex items-end justify-center">
+        <StudioChibiFigure characterId={characterId} sdResourceName={sdResourceName} alt={alt} />
       </div>
     );
   }
@@ -171,7 +209,7 @@ function StudioLive2DFigure({ bundle }: { bundle: string }) {
         assetBundleName={bundle}
         className="studio-live2d-viewer"
         motionProfile="idle"
-        onError={() => setFallbackToBestdori(true)}
+        onError={() => setLive2dFailed(true)}
       />
     </div>
   );
@@ -354,6 +392,7 @@ export function StageStudioPageView() {
         const flipped = actor.dataset.studioFlip === "1";
         const visual =
           actor.querySelector<HTMLCanvasElement>("canvas") ??
+          actor.querySelector<HTMLImageElement>("img.studio-live2d-fallback-img") ??
           actor.querySelector<HTMLImageElement>("img.studio-chibi-img");
         if (!visual) continue;
         const vRect = visual.getBoundingClientRect();
@@ -556,7 +595,13 @@ export function StageStudioPageView() {
                 >
                   <div className={cn("studio-actor__inner", slot.flip && "is-flipped")}>
                     {slot.mode === "live2d" && live2dBundle ? (
-                      <StudioLive2DFigure key={`${idx}-${live2dBundle}`} bundle={live2dBundle} />
+                      <StudioLive2DFigure
+                        key={`${idx}-${live2dBundle}`}
+                        bundle={live2dBundle}
+                        sdResourceName={card?.sd_resource_name}
+                        characterId={slot.characterId}
+                        alt={member ? getCharacterName(member, locale) : ""}
+                      />
                     ) : (
                       <div
                         className={cn(

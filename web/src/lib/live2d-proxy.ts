@@ -1,6 +1,13 @@
 import type { BestdoriRegion } from "@/lib/bestdori-assets";
 
-function resolveProxyOrigin() {
+let live2dProxyDisabledForSession = false;
+
+export function isGitHubPagesHost() {
+  if (typeof window === "undefined") return false;
+  return window.location.hostname.endsWith(".github.io");
+}
+
+function resolveDevProxyOrigin() {
   if (typeof window === "undefined") return "";
   const { hostname, port, protocol } = window.location;
   if (hostname === "localhost" || hostname === "127.0.0.1" || port === "3000") {
@@ -9,14 +16,47 @@ function resolveProxyOrigin() {
   return "";
 }
 
-/** Same-origin proxy (dev :3002, Cloudflare Pages Function in production). */
+function resolveCommunityWorkerOrigin() {
+  return process.env.NEXT_PUBLIC_COMMUNITY_API?.replace(/\/$/, "") ?? "";
+}
+
+/** Whether a same-origin `/bestdori-assets/` proxy exists (local :3002 or Cloudflare Pages). */
+export function hasSameOriginAssetProxy() {
+  if (resolveDevProxyOrigin()) return true;
+  if (isGitHubPagesHost()) return false;
+  return true;
+}
+
+/** Whether any CORS-capable Live2D asset proxy is available in this runtime. */
+export function isLive2DProxyAvailable() {
+  if (live2dProxyDisabledForSession) return false;
+  if (resolveDevProxyOrigin()) return true;
+  if (isGitHubPagesHost()) return Boolean(resolveCommunityWorkerOrigin());
+  return true;
+}
+
+/** Short-circuit further Live2D proxy fetches if the remote proxy route is not deployed yet. */
+export function markLive2DProxyUnavailable() {
+  live2dProxyDisabledForSession = true;
+}
+
+/**
+ * Bestdori CORS asset proxy URL:
+ * - Local dev (:3000) -> local :3002 proxy
+ * - GitHub Pages (*.github.io) -> Cloudflare Worker (`NEXT_PUBLIC_COMMUNITY_API/bestdori-assets/...`)
+ * - Cloudflare Pages / self-hosted -> same-origin `${basePath}/bestdori-assets/...`
+ */
 export function getBestdoriAssetProxyUrl(assetPath: string) {
   const normalized = assetPath.replace(/^\/+/, "");
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") ?? "";
-  const devOrigin = resolveProxyOrigin();
+  const devOrigin = resolveDevProxyOrigin();
   if (devOrigin) {
     return `${devOrigin}/bestdori-assets/${normalized}`;
   }
+  if (isGitHubPagesHost()) {
+    const workerOrigin = resolveCommunityWorkerOrigin();
+    return workerOrigin ? `${workerOrigin}/bestdori-assets/${normalized}` : "";
+  }
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") ?? "";
   return `${basePath}/bestdori-assets/${normalized}`;
 }
 
