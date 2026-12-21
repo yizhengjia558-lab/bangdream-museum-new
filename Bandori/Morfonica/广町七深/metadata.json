@@ -374,16 +374,6 @@
       "resource_set_name": "res028043"
     },
     {
-      "card_id": 2463,
-      "card_name": "泡沫之夢",
-      "rarity": "5-Star",
-      "event": "ドリームフェスティバルガチャ",
-      "release_date": "2026-05-31",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res028048_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res028048_rip/card_after_training.png",
-      "resource_set_name": "res028048"
-    },
-    {
       "card_id": 2471,
       "card_name": "犒勞的片刻時光",
       "rarity": "3-Star",
@@ -442,6 +432,16 @@
       "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res028047_rip/card_normal.png",
       "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res028047_rip/card_after_training.png",
       "resource_set_name": "res028047"
+    },
+    {
+      "card_id": 2463,
+      "card_name": "泡沫之梦",
+      "rarity": "5-Star",
+      "event": "年末庆典Dream Festival招募",
+      "release_date": "2026-12-14",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res028048_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res028048_rip/card_after_training.png",
+      "resource_set_name": "res028048"
     },
     {
       "card_id": 90028,

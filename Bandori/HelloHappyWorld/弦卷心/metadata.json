@@ -744,6 +744,16 @@
       "resource_set_name": "res011093"
     },
     {
+      "card_id": 2573,
+      "card_name": "絵本大作戦！",
+      "rarity": "3-Star",
+      "event": "紡ぐえがおの物語",
+      "release_date": "2026-12-10",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res011096_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res011096_rip/card_after_training.png",
+      "resource_set_name": "res011096"
+    },
+    {
       "card_id": 275,
       "card_name": "GBP盃",
       "rarity": "4-Star",

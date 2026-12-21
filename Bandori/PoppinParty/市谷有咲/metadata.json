@@ -714,18 +714,8 @@
       "resource_set_name": "res005088"
     },
     {
-      "card_id": 2461,
-      "card_name": "追求百分之百",
-      "rarity": "4-Star",
-      "event": "チャペルに響く旅立ちの鐘ガチャ",
-      "release_date": "2026-05-31",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res005092_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res005092_rip/card_after_training.png",
-      "resource_set_name": "res005092"
-    },
-    {
       "card_id": 2496,
-      "card_name": "夏、氷が溶けるまで",
+      "card_name": "夏天，直到冰塊融化為止",
       "rarity": "5-Star",
       "event": "ドリームフェスティバルガチャ",
       "release_date": "2026-07-31",
@@ -752,6 +742,26 @@
       "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res005094_rip/card_normal.png",
       "trained_image": "",
       "resource_set_name": "res005094"
+    },
+    {
+      "card_id": 2461,
+      "card_name": "向着100%前进",
+      "rarity": "4-Star",
+      "event": "响彻礼堂的启程之钟招募",
+      "release_date": "2026-12-14",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res005092_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res005092_rip/card_after_training.png",
+      "resource_set_name": "res005092"
+    },
+    {
+      "card_id": 2576,
+      "card_name": "５人で１つ",
+      "rarity": "5-Star",
+      "event": "星灯りが導く先へガチャ",
+      "release_date": "2026-12-20",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res005095_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res005095_rip/card_after_training.png",
+      "resource_set_name": "res005095"
     },
     {
       "card_id": 90005,

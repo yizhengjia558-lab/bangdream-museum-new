@@ -604,16 +604,6 @@
       "resource_set_name": "res004076"
     },
     {
-      "card_id": 2457,
-      "card_name": "那時候的溫暖",
-      "rarity": "5-Star",
-      "event": "チャペルに響く旅立ちの鐘ガチャ",
-      "release_date": "2026-05-31",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res004081_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res004081_rip/card_after_training.png",
-      "resource_set_name": "res004081"
-    },
-    {
       "card_id": 2360,
       "card_name": "被温暖的雪包围",
       "rarity": "5-Star",
@@ -652,6 +642,26 @@
       "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res004080_rip/card_normal.png",
       "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res004080_rip/card_after_training.png",
       "resource_set_name": "res004080"
+    },
+    {
+      "card_id": 2457,
+      "card_name": "那时的温暖",
+      "rarity": "5-Star",
+      "event": "响彻礼堂的启程之钟招募",
+      "release_date": "2026-12-14",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res004081_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res004081_rip/card_after_training.png",
+      "resource_set_name": "res004081"
+    },
+    {
+      "card_id": 2577,
+      "card_name": "夕陽にきらめくお守り",
+      "rarity": "5-Star",
+      "event": "星灯りが導く先へガチャ",
+      "release_date": "2026-12-20",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res004083_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res004083_rip/card_after_training.png",
+      "resource_set_name": "res004083"
     },
     {
       "card_id": 5005,
