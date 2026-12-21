@@ -337,6 +337,78 @@ fs.writeFileSync(
   )}\n`
 );
 
+// Snapshot Bestdori official tracker cutoffs & rates (Tsugu-compatible data source)
+// for active & recent events so static GitHub Pages builds have instant offline-ready tier charts!
+try {
+  const TIER_LIST = {
+    cn: [100, 500, 1000, 2000, 5000],
+    jp: [100, 500, 1000, 2500, 5000, 10000],
+  };
+  const SERVER_NUM = { jp: 0, cn: 3 };
+  const TRACKER_API = "https://bestdori.com/api";
+  const ratesRaw = await fetchJson(`${TRACKER_API}/tracker/rates.json`).catch(() => []);
+  const compactRates = Array.isArray(ratesRaw)
+    ? ratesRaw.filter((r) => r && (r.server === 0 || r.server === 3))
+    : [];
+
+  // Pick active + top 6 recent events per server that have started
+  const targetJobs = [];
+  for (const srv of ["cn", "jp"]) {
+    const started = eventsCatalog
+      .filter((e) => e.schedules[srv] && Date.parse(e.schedules[srv].startAt) <= now + 12 * 3600 * 1000)
+      .sort((a, b) => Date.parse(b.schedules[srv].startAt) - Date.parse(a.schedules[srv].startAt))
+      .slice(0, 6);
+    for (const ev of started) {
+      for (const tier of TIER_LIST[srv]) {
+        targetJobs.push({ srv, serverNum: SERVER_NUM[srv], eventId: ev.id, tier });
+      }
+    }
+  }
+
+  const cutoffsByKey = {};
+  const chunkSize = 10;
+  for (let i = 0; i < targetJobs.length; i += chunkSize) {
+    const batch = targetJobs.slice(i, i + chunkSize);
+    const results = await Promise.all(
+      batch.map(async (job) => {
+        try {
+          const data = await fetchJson(
+            `${TRACKER_API}/tracker/data?server=${job.serverNum}&event=${job.eventId}&tier=${job.tier}`
+          );
+          if (data?.result && Array.isArray(data.cutoffs) && data.cutoffs.length > 0) {
+            return [
+              `${job.srv}:${job.eventId}:${job.tier}`,
+              data.cutoffs.map((c) => [c.time, c.ep]),
+            ];
+          }
+        } catch {
+          /* ignore individual tier fetch failure */
+        }
+        return null;
+      })
+    );
+    for (const item of results) {
+      if (item) cutoffsByKey[item[0]] = item[1];
+    }
+  }
+
+  const publicDataDir = path.join(ROOT, "web", "public", "data");
+  fs.mkdirSync(publicDataDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(publicDataDir, "event-cutoffs.json"),
+    JSON.stringify({
+      generated_at: new Date().toISOString(),
+      rates: compactRates,
+      cutoffs: cutoffsByKey,
+    })
+  );
+  console.log(
+    `Event tracker snapshot: ${Object.keys(cutoffsByKey).length} tier series, ${compactRates.length} rate curves`
+  );
+} catch (err) {
+  console.warn("Event tracker snapshot skipped:", err?.message || err);
+}
+
 console.log(
   `Locale data: ${Object.keys(cardLocale).length} cards, ${Object.keys(characterLocale).length} chars, ${eventsCatalog.length} events, active jp=${activeByServer.jp.length} cn=${activeByServer.cn.length}`
 );

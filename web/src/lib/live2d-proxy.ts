@@ -60,6 +60,20 @@ export function getBestdoriAssetProxyUrl(assetPath: string) {
   return `${basePath}/bestdori-assets/${normalized}`;
 }
 
+export function getBestdoriApiProxyUrl(apiPath: string) {
+  const normalized = apiPath.replace(/^\/+/, "");
+  const devOrigin = resolveDevProxyOrigin();
+  if (devOrigin) {
+    return `${devOrigin}/bestdori-api/${normalized}`;
+  }
+  if (isGitHubPagesHost()) {
+    const workerOrigin = resolveCommunityWorkerOrigin();
+    return workerOrigin ? `${workerOrigin}/bestdori-api/${normalized}` : "";
+  }
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") ?? "";
+  return `${basePath}/bestdori-api/${normalized}`;
+}
+
 /** @deprecated Use getBestdoriAssetProxyUrl */
 export const getLive2DAssetProxyUrl = getBestdoriAssetProxyUrl;
 
