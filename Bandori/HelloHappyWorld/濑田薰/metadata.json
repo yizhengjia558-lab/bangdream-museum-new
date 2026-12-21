@@ -705,7 +705,7 @@
     },
     {
       "card_id": 2495,
-      "card_name": "虛幻兜風的邀請",
+      "card_name": "儚いドライブへの誘い",
       "rarity": "4-Star",
       "event": "魅惑のラグジュアリーナイトガチャ",
       "release_date": "2026-07-31",
@@ -762,16 +762,6 @@
       "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res012089_rip/card_normal.png",
       "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res012089_rip/card_after_training.png",
       "resource_set_name": "res012089"
-    },
-    {
-      "card_id": 2575,
-      "card_name": "ふたりの怪盗",
-      "rarity": "4-Star",
-      "event": "ゆるやかな午後、ヒミツのアソビガチャ",
-      "release_date": "2026-12-10",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res012093_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res012093_rip/card_after_training.png",
-      "resource_set_name": "res012093"
     },
     {
       "card_id": 5004,

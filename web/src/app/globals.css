@@ -20130,3 +20130,61 @@ textarea:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ── Compact Homepage Tier Predictor (fills right slot beside Active Event card) ── */
+.event-tracker--compact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  height: 100%;
+}
+
+.event-tracker--compact .event-tracker__head {
+  margin-bottom: 0.72rem;
+  gap: 0.55rem;
+}
+
+.event-tracker--compact .event-tracker__title {
+  font-size: 1rem;
+}
+
+.event-tracker--compact .event-tracker__tier-btn {
+  padding: 0.24rem 0.52rem;
+  font-size: 0.72rem;
+}
+
+.event-tracker--compact .event-tracker__ext-link {
+  padding: 0.3rem 0.62rem;
+  font-size: 0.72rem;
+}
+
+.event-tracker__metrics--compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.event-tracker--compact .event-tracker__metric {
+  padding: 0.55rem 0.75rem;
+  border-radius: 11px;
+}
+
+.event-tracker--compact .event-tracker__metric-value {
+  font-size: 1.02rem;
+}
+
+.event-tracker--compact .event-tracker__chart-wrap {
+  margin-top: 0.65rem;
+  padding: 0.6rem 0.7rem 0.45rem;
+  border-radius: 12px;
+}
+
+.event-tracker--compact .event-tracker__legend {
+  margin-bottom: 0.3rem;
+  font-size: 0.7rem;
+}
+
+.event-tracker--compact .event-tracker__axis {
+  font-size: 10px;
+}

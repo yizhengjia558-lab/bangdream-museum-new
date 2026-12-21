@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getBestdoriApiProxyUrl, isLive2DProxyAvailable } from "@/lib/live2d-proxy";
 import { assetUrl, cn } from "@/lib/utils";
 
@@ -214,13 +216,20 @@ export function EventTierTracker({
   server,
   startAt,
   endAt,
+  compact = false,
+  detailHref,
 }: {
   eventId: number;
   eventType: string;
   server: "cn" | "jp";
   startAt: string;
   endAt: string;
+  compact?: boolean;
+  detailHref?: string;
 }) {
+  const { locale } = useLocale();
+  const isEn = locale === "en";
+  const isJa = locale === "ja";
   const tiers = TIERS_BY_SERVER[server];
   const [tier, setTier] = useState<number>(() => (server === "cn" ? 500 : 1000));
   const [points, setPoints] = useState<CutoffPoint[]>([]);
@@ -309,12 +318,12 @@ export function EventTierTracker({
   // SVG Chart Geometry
   const chart = useMemo(() => {
     if (!stats || stats.sorted.length < 2) return null;
-    const W = 760;
-    const H = 260;
-    const padL = 72;
-    const padR = 18;
-    const padT = 18;
-    const padB = 34;
+    const W = compact ? 540 : 760;
+    const H = compact ? 132 : 260;
+    const padL = compact ? 62 : 72;
+    const padR = 14;
+    const padT = compact ? 12 : 18;
+    const padB = compact ? 24 : 34;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
 
@@ -359,18 +368,52 @@ export function EventTierTracker({
   const notStarted = nowMs < startMs;
   const bestdoriTrackerUrl = `https://bestdori.com/tool/eventtracker/${server}/t${tier}/${eventId}`;
 
+  const serverLabel =
+    server === "cn"
+      ? isEn
+        ? "CN"
+        : isJa
+          ? "簡体字版"
+          : "国服"
+      : isEn
+        ? "JP"
+        : isJa
+          ? "日本版"
+          : "日服";
+
   return (
-    <div className="event-tracker">
+    <div className={cn("event-tracker", compact && "event-tracker--compact")}>
       <div className="event-tracker__head">
         <div>
           <div className="event-tracker__kicker">
-            <span className="event-tracker__pill">冲榜预测线</span>
+            <span className="event-tracker__pill">
+              {isEn ? "Tier Prediction" : isJa ? "ボーダー予測" : "冲榜预测线"}
+            </span>
             <span className="event-tracker__source">
-              Bestdori / Tsugu 同源数据 · {sourceLabel === "live" ? "实时同步" : sourceLabel === "snapshot" ? "快照数据" : "暂无数据"}
+              Bestdori / Tsugu ·{" "}
+              {sourceLabel === "live"
+                ? isEn
+                  ? "Live"
+                  : isJa
+                    ? "リアルタイム"
+                    : "实时同步"
+                : sourceLabel === "snapshot"
+                  ? isEn
+                    ? "Snapshot"
+                    : isJa
+                      ? "スナップショット"
+                      : "快照数据"
+                  : isEn
+                    ? "No data"
+                    : "暂无数据"}
             </span>
           </div>
           <h2 className="event-tracker__title">
-            {server === "cn" ? "国服" : "日服"} T{tier} 档线走势与预测
+            {isEn
+              ? `${serverLabel} T${tier} Cutoff & Forecast`
+              : isJa
+                ? `${serverLabel} T${tier} ボーダー推移・予測`
+                : `${serverLabel} T${tier} 档线走势与预测`}
           </h2>
         </div>
 
@@ -389,73 +432,103 @@ export function EventTierTracker({
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            className="event-tracker__refresh-btn"
-            onClick={() => void fetchTierData(true)}
-            disabled={loading}
-          >
-            {loading ? "加载中…" : "刷新"}
-          </button>
-          <a
-            href={bestdoriTrackerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="event-tracker__ext-link"
-          >
-            Bestdori 原站 ↗
-          </a>
+          {!compact ? (
+            <>
+              <button
+                type="button"
+                className="event-tracker__refresh-btn"
+                onClick={() => void fetchTierData(true)}
+                disabled={loading}
+              >
+                {loading ? (isEn ? "Loading…" : "加载中…") : isEn ? "Refresh" : "刷新"}
+              </button>
+              <a
+                href={bestdoriTrackerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="event-tracker__ext-link"
+              >
+                Bestdori ↗
+              </a>
+            </>
+          ) : detailHref ? (
+            <Link href={detailHref} prefetch={false} className="event-tracker__ext-link">
+              {isEn ? "Full chart →" : isJa ? "詳細 →" : "完整走势 →"}
+            </Link>
+          ) : null}
         </div>
       </div>
 
       {loading && !stats ? (
-        <div className="event-tracker__empty">正在拉取 T{tier} 档线预测数据…</div>
+        <div className="event-tracker__empty">
+          {isEn ? `Loading T${tier} cutoff forecast…` : `正在拉取 T${tier} 档线预测数据…`}
+        </div>
       ) : !stats ? (
         <div className="event-tracker__empty">
           <p>
             {notStarted
-              ? "活动尚未开始，开榜后将自动展示冲榜分数线与预测走势。"
-              : `暂未收录该活动（${server === "cn" ? "国服" : "日服"} ID: ${eventId}）的 T${tier} 档线数据，可点击右上角前往 Bestdori 查看或部署 Cloudflare Worker 实时拉取。`}
+              ? isEn
+                ? "Event has not started yet. Cutoff tracking begins once the event opens."
+                : "活动尚未开始，开榜后将自动展示冲榜分数线与预测走势。"
+              : isEn
+                ? `No T${tier} tracker data cached yet for ${serverLabel} Event #${eventId}.`
+                : `暂未收录该活动（${serverLabel} ID: ${eventId}）的 T${tier} 档线数据，可前往 Bestdori 查看或部署 Worker 实时拉取。`}
           </p>
         </div>
       ) : (
         <>
-          {/* Tsugu-style 6-metric grid */}
-          <div className="event-tracker__metrics">
+          {/* Tsugu-style metrics grid (4 key metrics in compact mode, full 6 in detail mode) */}
+          <div className={cn("event-tracker__metrics", compact && "event-tracker__metrics--compact")}>
             <div className="event-tracker__metric event-tracker__metric--highlight">
-              <span className="event-tracker__metric-label">预测线</span>
+              <span className="event-tracker__metric-label">
+                {isEn ? "Predicted" : isJa ? "予測線" : "预测线"}
+              </span>
               <strong className="event-tracker__metric-value">{formatNum(stats.predictedEp)}</strong>
             </div>
             <div className="event-tracker__metric">
-              <span className="event-tracker__metric-label">当前时速</span>
+              <span className="event-tracker__metric-label">
+                {isEn ? "Current Speed" : isJa ? "時速" : "当前时速"}
+              </span>
               <strong className="event-tracker__metric-value">
                 {formatNum(stats.speedPerHour)} <small>pt/h</small>
               </strong>
             </div>
             <div className="event-tracker__metric">
-              <span className="event-tracker__metric-label">最新分数线</span>
+              <span className="event-tracker__metric-label">
+                {isEn ? "Latest Cutoff" : isJa ? "最新ボーダー" : "最新分数线"}
+              </span>
               <strong className="event-tracker__metric-value">{formatNum(stats.latest.ep)}</strong>
             </div>
+            {!compact ? (
+              <>
+                <div className="event-tracker__metric">
+                  <span className="event-tracker__metric-label">
+                    {isEn ? "Updated" : isJa ? "更新" : "更新时间"}
+                  </span>
+                  <strong className="event-tracker__metric-value">
+                    {formatRelativeAgo(stats.latest.time, nowMs)}
+                  </strong>
+                </div>
+                <div className="event-tracker__metric">
+                  <span className="event-tracker__metric-label">
+                    {isEn ? "Time Left" : isJa ? "残り時間" : "活动剩余时间"}
+                  </span>
+                  <strong className="event-tracker__metric-value">
+                    {notStarted ? (isEn ? "Upcoming" : "尚未开始") : formatDurationMs(remainingMs)}
+                  </strong>
+                </div>
+              </>
+            ) : null}
             <div className="event-tracker__metric">
-              <span className="event-tracker__metric-label">更新时间</span>
-              <strong className="event-tracker__metric-value">
-                {formatRelativeAgo(stats.latest.time, nowMs)}
-              </strong>
-            </div>
-            <div className="event-tracker__metric">
-              <span className="event-tracker__metric-label">活动剩余时间</span>
-              <strong className="event-tracker__metric-value">
-                {notStarted ? "尚未开始" : formatDurationMs(remainingMs)}
-              </strong>
-            </div>
-            <div className="event-tracker__metric">
-              <span className="event-tracker__metric-label">线性外推</span>
+              <span className="event-tracker__metric-label">
+                {isEn ? "Linear Est." : isJa ? "線形予測" : "线性外推"}
+              </span>
               <strong className="event-tracker__metric-value">{formatNum(stats.linearPred)}</strong>
             </div>
           </div>
 
-          {/* Daily increments bar (exact Tsugu format: 47/53/51/...) */}
-          {stats.dailyWan.length > 0 ? (
+          {/* Daily increments bar (shown in full mode) */}
+          {!compact && stats.dailyWan.length > 0 ? (
             <div className="event-tracker__daily">
               <span className="event-tracker__metric-label">日增速（万 pt）</span>
               <div className="event-tracker__daily-body">

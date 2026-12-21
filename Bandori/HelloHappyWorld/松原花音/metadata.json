@@ -655,7 +655,7 @@
     },
     {
       "card_id": 2493,
-      "card_name": "團團轉大恐慌",
+      "card_name": "ぐるぐるパニック",
       "rarity": "3-Star",
       "event": "Let's Drive and Sea!",
       "release_date": "2026-07-31",
@@ -732,16 +732,6 @@
       "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res014088_rip/card_normal.png",
       "trained_image": "",
       "resource_set_name": "res014088"
-    },
-    {
-      "card_id": 2571,
-      "card_name": "空に描く世界",
-      "rarity": "5-Star",
-      "event": "ゆるやかな午後、ヒミツのアソビガチャ",
-      "release_date": "2026-12-10",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res014092_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res014092_rip/card_after_training.png",
-      "resource_set_name": "res014092"
     },
     {
       "card_id": 5010,

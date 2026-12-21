@@ -6,6 +6,7 @@ import { AssetImage } from "@/components/ui/AssetImage";
 import { CardCornerBadges } from "@/components/cards/CardCornerBadges";
 import { CardDetailModal } from "@/components/cards/CardDetailModal";
 import { BirthdayCelebrationWall } from "@/components/home/BirthdayCelebrationWall";
+import { EventTierTracker } from "@/components/events/EventTierTracker";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getCardName } from "@/lib/i18n/display";
 import type { CardDisplayItem } from "@/lib/cards";
@@ -198,6 +199,17 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
                   </span>
                 </Link>
               ))}
+              {events[0] ? (
+                <EventTierTracker
+                  eventId={events[0].id}
+                  eventType={events[0].eventType ?? ""}
+                  server={server}
+                  startAt={events[0].startAt}
+                  endAt={events[0].endAt}
+                  compact
+                  detailHref={`/events/${events[0].id}/?server=${server}`}
+                />
+              ) : null}
             </div>
           )}
         </div>
