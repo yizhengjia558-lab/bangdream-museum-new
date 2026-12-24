@@ -684,16 +684,6 @@
       "resource_set_name": "res024079"
     },
     {
-      "card_id": 2466,
-      "card_name": "最棒的歌單！",
-      "rarity": "3-Star",
-      "event": "ディープ・ローズ・ホライズン",
-      "release_date": "2026-06-10",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res024086_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res024086_rip/card_after_training.png",
-      "resource_set_name": "res024086"
-    },
-    {
       "card_id": 2330,
       "card_name": "将誓言化为力量",
       "rarity": "4-Star",
@@ -782,6 +772,16 @@
       "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res024085_rip/card_normal.png",
       "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res024085_rip/card_after_training.png",
       "resource_set_name": "res024085"
+    },
+    {
+      "card_id": 2466,
+      "card_name": "最棒的曲目表！",
+      "rarity": "3-Star",
+      "event": "深邃蔷薇的地平线",
+      "release_date": "2026-12-24",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res024086_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res024086_rip/card_after_training.png",
+      "resource_set_name": "res024086"
     },
     {
       "card_id": 90024,

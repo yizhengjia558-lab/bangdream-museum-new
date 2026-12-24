@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:41:52.760696+00:00",
+  "generated_at": "2026-12-24T18:19:40.887583+00:00",
   "matched": 2409,
   "total": 2409,
   "cards": {
@@ -20439,19 +20439,6 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
-    "21|現在我們的音樂": {
-      "character_id": 21,
-      "bestdori_card_id": 2464,
-      "stars": 5,
-      "attribute": "pure",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2383,
-      "sd_resource_name": "sd021086",
-      "live2d_asset_bundle_name": "021_live_event_333_ur",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "permanent"
-    },
     "21|感受交融的热度": {
       "character_id": 21,
       "bestdori_card_id": 2327,
@@ -20542,6 +20529,19 @@
       "live2d_asset_bundle_name": "021_live_event_350_ssr",
       "animation_asset_bundle_name": null,
       "bestdori_type": "special"
+    },
+    "21|我们现在的音乐": {
+      "character_id": 21,
+      "bestdori_card_id": 2464,
+      "stars": 5,
+      "attribute": "pure",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2383,
+      "sd_resource_name": "sd021086",
+      "live2d_asset_bundle_name": "021_live_event_333_ur",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "permanent"
     },
     "21|gbp盃": {
       "character_id": 21,
@@ -21466,19 +21466,6 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "22|現在我們的距離": {
-      "character_id": 22,
-      "bestdori_card_id": 2465,
-      "stars": 5,
-      "attribute": "pure",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2384,
-      "sd_resource_name": "sd022085",
-      "live2d_asset_bundle_name": "022_live_event_333_ur",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "permanent"
-    },
     "22|冰冻的结晶": {
       "character_id": 22,
       "bestdori_card_id": 2329,
@@ -21556,6 +21543,19 @@
       "live2d_asset_bundle_name": "022_collabo_m_1",
       "animation_asset_bundle_name": null,
       "bestdori_type": "limited"
+    },
+    "22|我们现在的距离": {
+      "character_id": 22,
+      "bestdori_card_id": 2465,
+      "stars": 5,
+      "attribute": "pure",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2384,
+      "sd_resource_name": "sd022085",
+      "live2d_asset_bundle_name": "022_live_event_333_ur",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "permanent"
     },
     "22|mysticalbouquet": {
       "character_id": 22,
@@ -22480,19 +22480,6 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "23|約定的場所": {
-      "character_id": 23,
-      "bestdori_card_id": 2468,
-      "stars": 4,
-      "attribute": "pure",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2387,
-      "sd_resource_name": "sd023089",
-      "live2d_asset_bundle_name": "023_live_event_333_ssr",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "permanent"
-    },
     "23|豪华阵容": {
       "character_id": 23,
       "bestdori_card_id": 2328,
@@ -22557,6 +22544,19 @@
       "live2d_asset_bundle_name": "023_collabo_m_2",
       "animation_asset_bundle_name": null,
       "bestdori_type": "limited"
+    },
+    "23|约定之地": {
+      "character_id": 23,
+      "bestdori_card_id": 2468,
+      "stars": 4,
+      "attribute": "pure",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2387,
+      "sd_resource_name": "sd023089",
+      "live2d_asset_bundle_name": "023_live_event_333_ssr",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "permanent"
     },
     "23|輕柔可愛": {
       "character_id": 23,
@@ -23468,19 +23468,6 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
-    "24|最棒的歌單！": {
-      "character_id": 24,
-      "bestdori_card_id": 2466,
-      "stars": 3,
-      "attribute": "happy",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2385,
-      "sd_resource_name": "sd024086",
-      "live2d_asset_bundle_name": "024_live_event_333_sr",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "event"
-    },
     "24|将誓言化为力量": {
       "character_id": 24,
       "bestdori_card_id": 2330,
@@ -23597,6 +23584,19 @@
       "live2d_asset_bundle_name": "024_dream_festival_4_ur",
       "animation_asset_bundle_name": null,
       "bestdori_type": "dreamfes"
+    },
+    "24|最棒的曲目表！": {
+      "character_id": 24,
+      "bestdori_card_id": 2466,
+      "stars": 3,
+      "attribute": "happy",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2385,
+      "sd_resource_name": "sd024086",
+      "live2d_asset_bundle_name": "024_live_event_333_sr",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "event"
     },
     "24|mysticalbouquet": {
       "character_id": 24,
@@ -24469,19 +24469,6 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "limited"
     },
-    "25|純粹・高貴": {
-      "character_id": 25,
-      "bestdori_card_id": 2467,
-      "stars": 2,
-      "attribute": "power",
-      "card_kind": "normal",
-      "release_year": 2026,
-      "costume_id": 2386,
-      "sd_resource_name": "sd025083",
-      "live2d_asset_bundle_name": "025_live_event_333_r",
-      "animation_asset_bundle_name": null,
-      "bestdori_type": "event"
-    },
     "25|一心向前": {
       "character_id": 25,
       "bestdori_card_id": 2326,
@@ -24546,6 +24533,19 @@
       "live2d_asset_bundle_name": "025_collabo_m_2",
       "animation_asset_bundle_name": null,
       "bestdori_type": "limited"
+    },
+    "25|纯洁而高贵": {
+      "character_id": 25,
+      "bestdori_card_id": 2467,
+      "stars": 2,
+      "attribute": "power",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2386,
+      "sd_resource_name": "sd025083",
+      "live2d_asset_bundle_name": "025_live_event_333_r",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "event"
     },
     "25|楚楚可憐": {
       "character_id": 25,

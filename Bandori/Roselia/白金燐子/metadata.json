@@ -664,16 +664,6 @@
       "resource_set_name": "res025078"
     },
     {
-      "card_id": 2467,
-      "card_name": "純粹・高貴",
-      "rarity": "2-Star",
-      "event": "ディープ・ローズ・ホライズン",
-      "release_date": "2026-06-10",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res025083_rip/card_normal.png",
-      "trained_image": "",
-      "resource_set_name": "res025083"
-    },
-    {
       "card_id": 2326,
       "card_name": "一心向前",
       "rarity": "5-Star",
@@ -722,6 +712,16 @@
       "untrained_image": "",
       "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res025085_rip/card_after_training.png",
       "resource_set_name": "res025085"
+    },
+    {
+      "card_id": 2467,
+      "card_name": "纯洁而高贵",
+      "rarity": "2-Star",
+      "event": "深邃蔷薇的地平线",
+      "release_date": "2026-12-24",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res025083_rip/card_normal.png",
+      "trained_image": "",
+      "resource_set_name": "res025083"
     },
     {
       "card_id": 5006,

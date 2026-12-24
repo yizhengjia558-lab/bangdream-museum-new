@@ -684,16 +684,6 @@
       "resource_set_name": "res022081"
     },
     {
-      "card_id": 2465,
-      "card_name": "現在我們的距離",
-      "rarity": "5-Star",
-      "event": "クリムゾンの空想理想ガチャ",
-      "release_date": "2026-06-10",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res022085_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res022085_rip/card_after_training.png",
-      "resource_set_name": "res022085"
-    },
-    {
       "card_id": 2329,
       "card_name": "冰冻的结晶",
       "rarity": "2-Star",
@@ -752,6 +742,16 @@
       "untrained_image": "",
       "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res022088_rip/card_after_training.png",
       "resource_set_name": "res022088"
+    },
+    {
+      "card_id": 2465,
+      "card_name": "我们现在的距离",
+      "rarity": "5-Star",
+      "event": "绯红的空想理想招募",
+      "release_date": "2026-12-24",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res022085_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res022085_rip/card_after_training.png",
+      "resource_set_name": "res022085"
     },
     {
       "card_id": 90022,

@@ -704,16 +704,6 @@
       "resource_set_name": "res023085"
     },
     {
-      "card_id": 2468,
-      "card_name": "約定的場所",
-      "rarity": "4-Star",
-      "event": "クリムゾンの空想理想ガチャ",
-      "release_date": "2026-06-10",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res023089_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res023089_rip/card_after_training.png",
-      "resource_set_name": "res023089"
-    },
-    {
       "card_id": 2328,
       "card_name": "豪华阵容",
       "rarity": "3-Star",
@@ -762,6 +752,16 @@
       "untrained_image": "",
       "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res023091_rip/card_after_training.png",
       "resource_set_name": "res023091"
+    },
+    {
+      "card_id": 2468,
+      "card_name": "约定之地",
+      "rarity": "4-Star",
+      "event": "绯红的空想理想招募",
+      "release_date": "2026-12-24",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res023089_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res023089_rip/card_after_training.png",
+      "resource_set_name": "res023089"
     },
     {
       "card_id": 5008,

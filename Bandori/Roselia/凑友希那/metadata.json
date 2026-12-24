@@ -704,16 +704,6 @@
       "resource_set_name": "res021083"
     },
     {
-      "card_id": 2464,
-      "card_name": "現在我們的音樂",
-      "rarity": "5-Star",
-      "event": "クリムゾンの空想理想ガチャ",
-      "release_date": "2026-06-10",
-      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res021086_rip/card_normal.png",
-      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res021086_rip/card_after_training.png",
-      "resource_set_name": "res021086"
-    },
-    {
       "card_id": 2327,
       "card_name": "感受交融的热度",
       "rarity": "5-Star",
@@ -782,6 +772,16 @@
       "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res021091_rip/card_normal.png",
       "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res021091_rip/card_after_training.png",
       "resource_set_name": "res021091"
+    },
+    {
+      "card_id": 2464,
+      "card_name": "我们现在的音乐",
+      "rarity": "5-Star",
+      "event": "绯红的空想理想招募",
+      "release_date": "2026-12-24",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res021086_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res021086_rip/card_after_training.png",
+      "resource_set_name": "res021086"
     },
     {
       "card_id": 274,
