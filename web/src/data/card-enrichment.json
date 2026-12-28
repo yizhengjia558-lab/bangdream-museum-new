@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T17:48:30.829738+00:00",
+  "generated_at": "2026-12-28T22:01:16.577103+00:00",
   "matched": 2409,
   "total": 2409,
   "cards": {
@@ -8557,7 +8557,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
-    "9|お祭りエンジョイ中！": {
+    "9|正在享受祭典！": {
       "character_id": 9,
       "bestdori_card_id": 2507,
       "stars": 4,
@@ -21492,7 +21492,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "dreamfes"
     },
-    "22|華やぐ夜空の下で": {
+    "22|在華麗夜空之下": {
       "character_id": 22,
       "bestdori_card_id": 2503,
       "stars": 5,
@@ -23507,7 +23507,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
-    "24|魔弾の射手": {
+    "24|魔彈射手": {
       "character_id": 24,
       "bestdori_card_id": 2505,
       "stars": 3,
@@ -25171,7 +25171,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "26|ヨーヨー釣りに挑戦！": {
+    "26|挑戰釣水球！": {
       "character_id": 26,
       "bestdori_card_id": 2504,
       "stars": 5,
@@ -26900,7 +26900,7 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
-    "29|涼やかに、淑やかに": {
+    "29|清爽而端莊": {
       "character_id": 29,
       "bestdori_card_id": 2506,
       "stars": 2,
