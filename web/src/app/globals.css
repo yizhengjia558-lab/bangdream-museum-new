@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ── Light Mode (default) — soft idol-museum cute ── */
+/* ── Light Mode (default) — Twilight Mist lavender-gray (soft, glare-free) ── */
 :root,
 [data-theme="light"] {
   --brand-pink: #ff5a7a;
@@ -8,34 +8,34 @@
   --brand-pink-ink: #c8254c;
   --brand-pink-light: #ff8fab;
   --brand-peach: #ffb4a2;
-  --brand-cream: #fff0f5;
-  --museum-bg: #fff7fb;
-  --museum-bg-mid: #fffbfd;
-  --museum-bg-soft: #ffeff6;
-  --text-primary: #2a1a28;
-  --text-secondary: rgba(42, 26, 40, 0.76);
-  --text-muted: rgba(42, 26, 40, 0.68);
-  --text-on-glass: #2a1a28;
-  --glass-bg: rgba(255, 250, 252, 0.9);
-  --glass-bg-strong: rgba(255, 255, 255, 0.96);
-  --glass-border: rgba(255, 190, 210, 0.55);
-  --glass-border-strong: rgba(255, 160, 190, 0.7);
-  --glass-hover: rgba(255, 90, 122, 0.1);
-  --glass-active: rgba(255, 255, 255, 0.98);
+  --brand-cream: #e8e6f2;
+  --museum-bg: #eae9f2;
+  --museum-bg-mid: #e5e4f0;
+  --museum-bg-soft: #dfdeec;
+  --text-primary: #262033;
+  --text-secondary: rgba(38, 32, 51, 0.78);
+  --text-muted: rgba(38, 32, 51, 0.66);
+  --text-on-glass: #262033;
+  --glass-bg: rgba(246, 245, 251, 0.9);
+  --glass-bg-strong: rgba(249, 248, 253, 0.96);
+  --glass-border: rgba(148, 138, 186, 0.34);
+  --glass-border-strong: rgba(136, 124, 178, 0.48);
+  --glass-hover: rgba(214, 51, 88, 0.09);
+  --glass-active: rgba(252, 251, 255, 0.98);
   --glass-blur: 0px;
-  --glass-shadow: 0 10px 28px rgba(255, 90, 122, 0.1), 0 4px 12px rgba(255, 180, 162, 0.12);
-  --glass-shadow-soft: 0 8px 20px rgba(255, 90, 122, 0.08);
+  --glass-shadow: 0 10px 28px rgba(48, 40, 82, 0.09), 0 4px 12px rgba(214, 51, 88, 0.06);
+  --glass-shadow-soft: 0 8px 20px rgba(48, 40, 82, 0.07);
   --hero-overlay: linear-gradient(
     180deg,
-    rgba(255, 251, 253, 0.7) 0%,
-    rgba(255, 247, 251, 0.84) 45%,
-    rgba(255, 239, 246, 0.92) 100%
+    rgba(234, 233, 242, 0.66) 0%,
+    rgba(229, 228, 240, 0.82) 45%,
+    rgba(223, 222, 236, 0.92) 100%
   );
-  --page-fade-bottom: linear-gradient(to top, #ffeff6, transparent);
-  --chrome-btn-text: #2a1a28;
-  --chrome-btn-bg: rgba(255, 255, 255, 0.82);
-  --chrome-btn-border: rgba(255, 140, 170, 0.35);
-  --chrome-btn-shadow: 0 6px 20px rgba(255, 90, 122, 0.12);
+  --page-fade-bottom: linear-gradient(to top, #dfdeec, transparent);
+  --chrome-btn-text: #262033;
+  --chrome-btn-bg: rgba(246, 245, 252, 0.88);
+  --chrome-btn-border: rgba(148, 138, 186, 0.42);
+  --chrome-btn-shadow: 0 6px 20px rgba(48, 40, 82, 0.1);
 }
 
 /* ── Dark Mode — soft night stage ── */
@@ -172,10 +172,10 @@ body {
   inset: 0;
   background: linear-gradient(
     165deg,
-    #fce4ec 0%,
-    #fff0f3 18%,
-    #ffe8e0 55%,
-    #fff5f8 100%
+    #e4e2f0 0%,
+    #eae8f4 28%,
+    #e3e6f2 64%,
+    #dfdeec 100%
   );
   transition: opacity var(--theme-transition);
 }
@@ -13684,25 +13684,25 @@ html[data-oshi-band] .music-player-mini {
    ========================================================================== */
 
 :root {
-  --cd-cream: #fff9fb;
-  --cd-sky: #f2f7ff;
-  --cd-card: #ffffff;
-  --cd-line: #eadce5;
-  --cd-line-depth: #decbd8;
-  --cd-sky-line: #dbe6f7;
-  --cd-ink: #2b2233;
-  --cd-ink-soft: #6b5e77;
-  --cd-dot-pink: rgba(255, 79, 123, 0.11);
-  --cd-dot-sky: rgba(82, 136, 232, 0.11);
+  --cd-cream: #e8e7f2;
+  --cd-sky: #e2e5f2;
+  --cd-card: #f5f4fa;
+  --cd-line: #d5d2e4;
+  --cd-line-depth: #c5c1d8;
+  --cd-sky-line: #cbd2e8;
+  --cd-ink: #262033;
+  --cd-ink-soft: #5f5670;
+  --cd-dot-pink: rgba(124, 108, 176, 0.14);
+  --cd-dot-sky: rgba(82, 136, 232, 0.12);
 
-  --cd-header-bg: rgba(255, 251, 253, 0.96);
-  --cd-header-border: #eadce5;
+  --cd-header-bg: rgba(243, 242, 249, 0.94);
+  --cd-header-border: #d3cfe3;
   --cd-header-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.95),
-    0 4px 0 rgba(218, 196, 212, 0.65),
-    0 12px 24px rgba(43, 34, 51, 0.08);
-  --cd-key-text: #5f526b;
-  --cd-key-hover-bg: #fff0f5;
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    0 4px 0 rgba(182, 176, 208, 0.58),
+    0 12px 24px rgba(38, 32, 51, 0.08);
+  --cd-key-text: #544b66;
+  --cd-key-hover-bg: #e5e1f2;
   --cd-key-active-bg: var(--brand-pink);
   --cd-key-active-text: #ffffff;
 }
@@ -20187,4 +20187,65 @@ textarea:focus-visible {
 
 .event-tracker--compact .event-tracker__axis {
   font-size: 10px;
+}
+
+/* ── Light Mode (Twilight Mist) polish for Event Tracker & New Card Cards ── */
+:root:not([data-theme="dark"]) .event-tracker {
+  background: linear-gradient(155deg, rgba(246, 245, 252, 0.96), rgba(238, 236, 248, 0.96));
+  border-color: rgba(148, 138, 186, 0.42);
+  box-shadow: 0 12px 28px rgba(42, 34, 72, 0.09);
+}
+
+:root:not([data-theme="dark"]) .event-tracker__title,
+:root:not([data-theme="dark"]) .event-tracker__metric-value,
+:root:not([data-theme="dark"]) .event-tracker__daily-body,
+:root:not([data-theme="dark"]) .event-new-card__title {
+  color: #262033;
+}
+
+:root:not([data-theme="dark"]) .event-tracker__tiers,
+:root:not([data-theme="dark"]) .event-tracker__metric,
+:root:not([data-theme="dark"]) .event-tracker__daily,
+:root:not([data-theme="dark"]) .event-new-card {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(148, 138, 186, 0.32);
+}
+
+:root:not([data-theme="dark"]) .event-tracker__metric--highlight {
+  background: linear-gradient(135deg, rgba(255, 59, 114, 0.14), rgba(255, 107, 150, 0.06));
+  border-color: rgba(214, 51, 88, 0.42);
+}
+
+:root:not([data-theme="dark"]) .event-tracker__metric-label {
+  background: rgba(124, 112, 168, 0.14);
+  color: #4b4260;
+}
+
+:root:not([data-theme="dark"]) .event-tracker__refresh-btn,
+:root:not([data-theme="dark"]) .event-tracker__ext-link {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(148, 138, 186, 0.38);
+  color: #3d3550;
+}
+
+:root:not([data-theme="dark"]) .event-tracker__chart-wrap {
+  background: rgba(232, 230, 244, 0.65);
+  border-color: rgba(148, 138, 186, 0.3);
+}
+
+:root:not([data-theme="dark"]) .event-tracker__grid {
+  stroke: rgba(60, 50, 96, 0.12);
+}
+
+:root:not([data-theme="dark"]) .event-tracker__axis {
+  fill: rgba(46, 38, 68, 0.68);
+}
+
+:root:not([data-theme="dark"]) .event-tracker__hover-readout {
+  background: rgba(214, 51, 88, 0.14);
+  color: #262033;
+}
+
+:root:not([data-theme="dark"]) .event-detail__mode-badge {
+  color: #262033;
 }
