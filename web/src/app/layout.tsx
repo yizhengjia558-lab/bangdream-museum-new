@@ -23,7 +23,7 @@ export const viewport: Viewport = {
   // Hint browsers on high-refresh displays to keep input/compositor responsive.
   interactiveWidget: "resizes-content",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fff7fb" },
+    { media: "(prefers-color-scheme: light)", color: "#eae9f2" },
     { media: "(prefers-color-scheme: dark)", color: "#14101c" },
   ],
 };
