@@ -13,11 +13,11 @@ const BAND_EMBLEMS = [
   "mygo",
 ] as const;
 
-// 8 rows × 10 columns staggered matrix cycling through all 8 band emblems
-const ROWS = 8;
-const COLS = 10;
+// 7 rows × 9 columns staggered matrix cycling through all 8 official band emblems
+const ROWS = 7;
+const COLS = 9;
 
-/** Lightweight page backdrop — Twilight Mist (light) & night Live spotlights (dark) with all-band emblem wallpaper. */
+/** Lightweight page backdrop — Twilight Mist (light) & night Live spotlights (dark) with large all-band emblem wallpaper. */
 export function BangDreamPageBackground() {
   return (
     <div className="bd-page-bg bd-page-bg--lite" aria-hidden>
