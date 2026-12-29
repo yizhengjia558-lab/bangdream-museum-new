@@ -21135,3 +21135,24 @@ body:has(.band-skin-scope) .bd-page-bg__emblems {
     font-size: 1.3rem;
   }
 }
+
+.stamp-card__tag {
+  position: absolute;
+  top: 0.45rem;
+  left: 0.45rem;
+  z-index: 2;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.stamp-card__tag.is-cn {
+  background: linear-gradient(135deg, #ff5a7a, #f97316);
+}
+
+.stamp-card__tag.is-special {
+  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+}

@@ -11,6 +11,8 @@ import { getBandName, getCharacterName } from "@/lib/i18n/display";
 import { BAND_THEMES, getBandBySlug } from "@/lib/themes";
 import { assetUrl, cn } from "@/lib/utils";
 
+type StampCategory = "standard" | "cn_ranking" | "special";
+
 interface StampEntry {
   id: number;
   cn: string | null;
@@ -18,13 +20,18 @@ interface StampEntry {
   jp: string | null;
   en: string | null;
   kr?: string | null;
+  customPath?: string;
   characterId: number | null;
   bandSlug: string | null;
+  category?: StampCategory;
 }
 
 type AssetServer = "cn" | "tw" | "jp" | "en" | "kr";
 
 function getStampCandidates(stamp: StampEntry, server: "cn" | "jp"): string[] {
+  if (stamp.customPath) {
+    return [`https://bestdori.com/assets/${stamp.customPath}`];
+  }
   const order: AssetServer[] =
     server === "cn" ? ["cn", "tw", "jp", "en", "kr"] : ["jp", "cn", "tw", "en", "kr"];
   const urls: string[] = [];
@@ -59,6 +66,7 @@ function handleImgFallback(e: React.SyntheticEvent<HTMLImageElement>, candidates
 export function StampsPageView() {
   const { locale } = useLocale();
   const [stamps, setStamps] = useState<StampEntry[] | null>(null);
+  const [category, setCategory] = useState<"all" | StampCategory>("all");
   const [server, setServer] = useState<"cn" | "jp">("cn");
   const [bandSlug, setBandSlug] = useState<string>("all");
   const [charId, setCharId] = useState<number | "all">("all");
@@ -93,6 +101,17 @@ export function StampsPageView() {
     };
   }, []);
 
+  const catCounts = useMemo(() => {
+    const c = { all: 0, standard: 0, cn_ranking: 0, special: 0 };
+    if (!stamps) return c;
+    c.all = stamps.length;
+    for (const s of stamps) {
+      const cat = s.category || "standard";
+      c[cat] += 1;
+    }
+    return c;
+  }, [stamps]);
+
   const bandMembers = useMemo(() => {
     if (bandSlug === "all" || bandSlug === "other") return [];
     const band = getBandBySlug(bandSlug);
@@ -100,25 +119,43 @@ export function StampsPageView() {
     return members.filter((m) => m.band_folder === band.folder || m.band === band.name);
   }, [bandSlug, members]);
 
-  const filtered = useMemo(() => {
+  const categoryPool = useMemo(() => {
     if (!stamps) return [];
+    if (category === "all") return stamps;
+    return stamps.filter((s) => (s.category || "standard") === category);
+  }, [stamps, category]);
+
+  const bandCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    let other = 0;
+    for (const s of categoryPool) {
+      if (s.bandSlug) {
+        map.set(s.bandSlug, (map.get(s.bandSlug) || 0) + 1);
+      } else {
+        other += 1;
+      }
+    }
+    return { map, other };
+  }, [categoryPool]);
+
+  const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return stamps.filter((s) => {
+    return categoryPool.filter((s) => {
       if (bandSlug === "other" && s.bandSlug !== null) return false;
       if (bandSlug !== "all" && bandSlug !== "other" && s.bandSlug !== bandSlug) return false;
       if (charId !== "all" && s.characterId !== charId) return false;
       if (q) {
         const ch = s.characterId ? memberById.get(s.characterId) : undefined;
-        const hay = `${s.id} ${s.cn || ""} ${s.jp || ""} ${ch?.name_cn || ""} ${ch?.name_jp || ""} ${ch?.name_en || ""}`.toLowerCase();
+        const hay = `${s.id} ${s.cn || ""} ${s.jp || ""} ${s.en || ""} ${ch?.name_cn || ""} ${ch?.name_jp || ""} ${ch?.name_en || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [stamps, bandSlug, charId, query, memberById]);
+  }, [categoryPool, bandSlug, charId, query, memberById]);
 
   useEffect(() => {
     setVisible(48);
-  }, [bandSlug, charId, query, server]);
+  }, [category, bandSlug, charId, query, server]);
 
   const flashToast = (msg: string) => {
     setToast(msg);
@@ -138,7 +175,7 @@ export function StampsPageView() {
       const a = document.createElement("a");
       a.href = url;
       const ch = stamp.characterId ? memberById.get(stamp.characterId) : undefined;
-      a.download = `bangdream-stamp-${ch?.name_en?.replace(/\s+/g, "-") || "group"}-${stamp.id}.png`;
+      a.download = `bangdream-stamp-${ch?.name_en?.replace(/\s+/g, "-") || "special"}-${stamp.id}.png`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -165,29 +202,52 @@ export function StampsPageView() {
             title={locale === "en" ? "Multi-Live Stamp Gallery" : locale === "ja" ? "協力ライブ スタンプ図鑑" : "协力表情包图鉴"}
             subtitle={
               locale === "en"
-                ? "Official Girls Band Party! in-game chat stickers — filter by band or character and save PNGs in one click."
+                ? "Official Girls Band Party! stamps including CN ranking-reward chibi stickers, special collab & April Fools stamps."
                 : locale === "ja"
-                  ? "ガルパ協力ライブのスタンプをバンド・キャラ別に閲覧してワンクリック保存。"
-                  : "收录邦邦手游协力房间的全部 Q 版角色聊天贴纸，支持国服中文 / 日服原版切换与一键保存 PNG 发群聊。"
+                  ? "ガルパ協力ライブスタンプ・簡体字版ランキング限定ちびキャラ・コラボ特別版を完全収録。"
+                  : "收录邦邦手游全部协力表情包，包含国服冲榜奖励 / B站限定 Q 版表情、常规角色贴纸与联动/愚人节特别版，支持一键保存 PNG。"
             }
           />
 
           <GlassPanel className="stamps-toolbar mb-6 p-5 sm:p-6">
             <div className="stamps-toolbar__top">
-              <div className="stamps-search-wrap">
-                <input
-                  type="search"
-                  className="stamps-search-input"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={
-                    locale === "en"
-                      ? "Search by character name or stamp ID..."
-                      : locale === "ja"
-                        ? "キャラ名やIDで検索..."
-                        : "搜索角色名或表情包编号（如：香澄、友希那、爱音）..."
-                  }
-                />
+              <div className="comics-type-tabs" role="tablist" aria-label="Stamp category">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={category === "all"}
+                  className={cn("comics-type-btn", category === "all" && "is-active")}
+                  onClick={() => setCategory("all")}
+                >
+                  {locale === "en" ? "All" : locale === "ja" ? "すべて" : "全部"} ({catCounts.all})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={category === "cn_ranking"}
+                  className={cn("comics-type-btn", category === "cn_ranking" && "is-active")}
+                  onClick={() => setCategory("cn_ranking")}
+                >
+                  {locale === "en" ? "CN Ranking / Chibi" : locale === "ja" ? "国服限定ちび" : "国服冲榜 / Q版限定"} ({catCounts.cn_ranking})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={category === "standard"}
+                  className={cn("comics-type-btn", category === "standard" && "is-active")}
+                  onClick={() => setCategory("standard")}
+                >
+                  {locale === "en" ? "Standard" : locale === "ja" ? "通常スタンプ" : "常规角色表情"} ({catCounts.standard})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={category === "special"}
+                  className={cn("comics-type-btn", category === "special" && "is-active")}
+                  onClick={() => setCategory("special")}
+                >
+                  {locale === "en" ? "Special / Collab" : locale === "ja" ? "特別・コラボ" : "特别版 / 联动"} ({catCounts.special})
+                </button>
               </div>
 
               <div className="stamps-server-toggle" role="tablist" aria-label="Stamp language">
@@ -212,6 +272,22 @@ export function StampsPageView() {
               </div>
             </div>
 
+            <div className="stamps-search-wrap mt-3">
+              <input
+                type="search"
+                className="stamps-search-input"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={
+                  locale === "en"
+                    ? "Search by character name or stamp ID..."
+                    : locale === "ja"
+                      ? "キャラ名やIDで検索..."
+                      : "搜索角色名、乐队或表情包编号（如：香澄、友希那、美咲、爱音）..."
+                }
+              />
+            </div>
+
             <div className="stamps-chip-row">
               <button
                 type="button"
@@ -221,33 +297,38 @@ export function StampsPageView() {
                   setCharId("all");
                 }}
               >
-                {locale === "en" ? "All Bands" : locale === "ja" ? "すべて" : "全部乐队"} ({stamps?.length ?? 0})
+                {locale === "en" ? "All Bands" : locale === "ja" ? "すべて" : "全部乐队"} ({categoryPool.length})
               </button>
-              {BAND_THEMES.map((band) => (
+              {BAND_THEMES.map((band) => {
+                const cnt = bandCounts.map.get(band.slug) || 0;
+                return (
+                  <button
+                    key={band.slug}
+                    type="button"
+                    className={cn("music-page__chip", bandSlug === band.slug && "music-page__chip--active")}
+                    style={bandSlug === band.slug ? { borderColor: band.colors.primary } : undefined}
+                    onClick={() => {
+                      setBandSlug(band.slug);
+                      setCharId("all");
+                    }}
+                  >
+                    <span className="favorites-band-dot" style={{ background: band.colors.primary }} aria-hidden />
+                    {getBandName(band, locale)} ({cnt})
+                  </button>
+                );
+              })}
+              {bandCounts.other > 0 ? (
                 <button
-                  key={band.slug}
                   type="button"
-                  className={cn("music-page__chip", bandSlug === band.slug && "music-page__chip--active")}
-                  style={bandSlug === band.slug ? { borderColor: band.colors.primary } : undefined}
+                  className={cn("music-page__chip", bandSlug === "other" && "music-page__chip--active")}
                   onClick={() => {
-                    setBandSlug(band.slug);
+                    setBandSlug("other");
                     setCharId("all");
                   }}
                 >
-                  <span className="favorites-band-dot" style={{ background: band.colors.primary }} aria-hidden />
-                  {getBandName(band, locale)}
+                  {locale === "en" ? "Group / Other" : locale === "ja" ? "その他・集合" : "全员 / 联动 / 其他"} ({bandCounts.other})
                 </button>
-              ))}
-              <button
-                type="button"
-                className={cn("music-page__chip", bandSlug === "other" && "music-page__chip--active")}
-                onClick={() => {
-                  setBandSlug("other");
-                  setCharId("all");
-                }}
-              >
-                {locale === "en" ? "Group / Other" : locale === "ja" ? "その他・集合" : "联动 / 全员"}
-              </button>
+              ) : null}
             </div>
 
             {bandMembers.length > 0 ? (
@@ -312,10 +393,15 @@ export function StampsPageView() {
                     >
                       <button
                         type="button"
-                        className="stamp-card__preview"
+                        className="stamp-card__preview relative"
                         onClick={() => setActiveStamp(stamp)}
                         aria-label={`Stamp #${stamp.id}`}
                       >
+                        {stamp.category === "cn_ranking" ? (
+                          <span className="stamp-card__tag is-cn">国服Q版</span>
+                        ) : stamp.category === "special" ? (
+                          <span className="stamp-card__tag is-special">特别版</span>
+                        ) : null}
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={imgSrc}
@@ -329,7 +415,7 @@ export function StampsPageView() {
 
                       <div className="stamp-card__footer">
                         <span className="stamp-card__name">
-                          {ch ? getCharacterName(ch, locale) : `#${stamp.id}`}
+                          {ch ? getCharacterName(ch, locale) : stamp.category === "cn_ranking" ? `国服限定 #${stamp.id}` : `#${stamp.id}`}
                         </span>
                         <button
                           type="button"
@@ -392,17 +478,21 @@ export function StampsPageView() {
               <strong>
                 {activeStamp.characterId && memberById.get(activeStamp.characterId)
                   ? getCharacterName(memberById.get(activeStamp.characterId)!, locale)
-                  : "BanG Dream!"}
+                  : activeStamp.category === "cn_ranking"
+                    ? "国服冲榜 / 限定 Q 版"
+                    : "BanG Dream!"}
                 {" · "}#{activeStamp.id}
               </strong>
               <div className="stamp-modal__actions">
-                <button
-                  type="button"
-                  className="stamp-modal__btn"
-                  onClick={() => setServer((s) => (s === "cn" ? "jp" : "cn"))}
-                >
-                  {server === "cn" ? "切换日服原版" : "切换国服中文版"}
-                </button>
+                {!activeStamp.customPath ? (
+                  <button
+                    type="button"
+                    className="stamp-modal__btn"
+                    onClick={() => setServer((s) => (s === "cn" ? "jp" : "cn"))}
+                  >
+                    {server === "cn" ? "切换日服原版" : "切换国服中文版"}
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   className="stamp-modal__btn stamp-modal__btn--primary"
