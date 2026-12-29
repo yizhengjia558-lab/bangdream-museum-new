@@ -9,6 +9,7 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getCharacterSummaries } from "@/lib/data";
 import { getBandName, getCharacterName } from "@/lib/i18n/display";
 import { BAND_THEMES, getBandBySlug } from "@/lib/themes";
+import { getBestdoriAssetProxyUrl, hasSameOriginAssetProxy } from "@/lib/live2d-proxy";
 import { assetUrl, cn } from "@/lib/utils";
 
 type StampCategory = "standard" | "cn_ranking" | "special";
@@ -36,9 +37,17 @@ interface StampEntry {
 
 type AssetServer = "cn" | "tw" | "jp" | "en" | "kr";
 
+function resolveBestdoriAssetUrl(relPath: string): string {
+  if (hasSameOriginAssetProxy()) {
+    const proxied = getBestdoriAssetProxyUrl(relPath);
+    if (proxied) return proxied;
+  }
+  return `https://bestdori.com/assets/${relPath}`;
+}
+
 function getStampCandidates(stamp: StampEntry, server: "cn" | "jp"): string[] {
   if (stamp.customPath) {
-    return [`https://bestdori.com/assets/${stamp.customPath}`];
+    return [resolveBestdoriAssetUrl(stamp.customPath)];
   }
   const order: AssetServer[] =
     server === "cn" ? ["cn", "tw", "jp", "en", "kr"] : ["jp", "cn", "tw", "en", "kr"];
@@ -46,7 +55,7 @@ function getStampCandidates(stamp: StampEntry, server: "cn" | "jp"): string[] {
   for (const srv of order) {
     const file = stamp[srv];
     if (file) {
-      urls.push(`https://bestdori.com/assets/${srv}/stamp/01_rip/${file}.png`);
+      urls.push(resolveBestdoriAssetUrl(`${srv}/stamp/01_rip/${file}.png`));
     }
   }
   return urls;
@@ -55,25 +64,25 @@ function getStampCandidates(stamp: StampEntry, server: "cn" | "jp"): string[] {
 function getStampVoiceUrl(stamp: StampEntry, server: "cn" | "jp"): string | null {
   if (!stamp.voice) return null;
   if (stamp.voice.custom) {
-    return `https://bestdori.com/assets/${stamp.voice.custom}`;
+    return resolveBestdoriAssetUrl(stamp.voice.custom);
   }
   if (server === "cn" && stamp.voice.cn) {
-    return `https://bestdori.com/assets/cn/sound/voice_stamp_rip/${stamp.voice.cn}`;
+    return resolveBestdoriAssetUrl(`cn/sound/voice_stamp_rip/${stamp.voice.cn}`);
   }
   if (server === "jp" && stamp.voice.jp) {
-    return `https://bestdori.com/assets/jp/sound/voice_stamp_rip/${stamp.voice.jp}`;
+    return resolveBestdoriAssetUrl(`jp/sound/voice_stamp_rip/${stamp.voice.jp}`);
   }
   if (stamp.voice.cn) {
-    return `https://bestdori.com/assets/cn/sound/voice_stamp_rip/${stamp.voice.cn}`;
+    return resolveBestdoriAssetUrl(`cn/sound/voice_stamp_rip/${stamp.voice.cn}`);
   }
   if (stamp.voice.jp) {
-    return `https://bestdori.com/assets/jp/sound/voice_stamp_rip/${stamp.voice.jp}`;
+    return resolveBestdoriAssetUrl(`jp/sound/voice_stamp_rip/${stamp.voice.jp}`);
   }
   if (stamp.voice.tw) {
-    return `https://bestdori.com/assets/tw/sound/voice_stamp_rip/${stamp.voice.tw}`;
+    return resolveBestdoriAssetUrl(`tw/sound/voice_stamp_rip/${stamp.voice.tw}`);
   }
   if (stamp.voice.en) {
-    return `https://bestdori.com/assets/en/sound/voice_stamp_rip/${stamp.voice.en}`;
+    return resolveBestdoriAssetUrl(`en/sound/voice_stamp_rip/${stamp.voice.en}`);
   }
   return null;
 }
@@ -82,6 +91,7 @@ function getStampImgUrl(stamp: StampEntry, server: "cn" | "jp", viaProxy = false
   const candidates = getStampCandidates(stamp, server);
   const raw = candidates[0] || "";
   if (!raw) return "";
+  if (raw.startsWith("/")) return raw;
   return viaProxy ? `https://images.weserv.nl/?url=${encodeURIComponent(raw.replace(/^https?:\/\//, ""))}` : raw;
 }
 
@@ -91,7 +101,7 @@ function handleImgFallback(e: React.SyntheticEvent<HTMLImageElement>, candidates
   if (idx < candidates.length) {
     img.dataset.fbIdx = String(idx);
     img.src = candidates[idx];
-  } else if (idx === candidates.length && candidates[0]) {
+  } else if (idx === candidates.length && candidates[0]?.startsWith("http")) {
     img.dataset.fbIdx = String(idx);
     img.src = `https://images.weserv.nl/?url=${encodeURIComponent(candidates[0].replace(/^https?:\/\//, ""))}`;
   }

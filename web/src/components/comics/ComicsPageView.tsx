@@ -9,6 +9,7 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getCharacterSummaries } from "@/lib/data";
 import { getBandName, getCharacterName } from "@/lib/i18n/display";
 import { BAND_THEMES, getBandBySlug } from "@/lib/themes";
+import { getBestdoriAssetProxyUrl, hasSameOriginAssetProxy } from "@/lib/live2d-proxy";
 import { assetUrl, cn } from "@/lib/utils";
 
 interface ComicEntry {
@@ -24,6 +25,14 @@ interface ComicEntry {
 
 type ComicServer = "cn" | "tw" | "jp" | "en" | "kr";
 
+function resolveComicAssetUrl(relPath: string): string {
+  if (hasSameOriginAssetProxy()) {
+    const proxied = getBestdoriAssetProxyUrl(relPath);
+    if (proxied) return proxied;
+  }
+  return `https://bestdori.com/assets/${relPath}`;
+}
+
 function getComicCandidates(comic: ComicEntry, server: "cn" | "jp"): string[] {
   const folder = comic.type === "4koma" ? "comic_fourframe" : "comic_singleframe";
   const order: ComicServer[] =
@@ -31,7 +40,7 @@ function getComicCandidates(comic: ComicEntry, server: "cn" | "jp"): string[] {
   const urls: string[] = [];
   for (const srv of order) {
     if (comic.servers[srv]) {
-      urls.push(`https://bestdori.com/assets/${srv}/comic/${folder}/${comic.bundle}_rip/${comic.bundle}.png`);
+      urls.push(resolveComicAssetUrl(`${srv}/comic/${folder}/${comic.bundle}_rip/${comic.bundle}.png`));
     }
   }
   return urls;
@@ -40,6 +49,7 @@ function getComicCandidates(comic: ComicEntry, server: "cn" | "jp"): string[] {
 function getComicImgUrl(comic: ComicEntry, server: "cn" | "jp", viaProxy = false): string {
   const raw = getComicCandidates(comic, server)[0] || "";
   if (!raw) return "";
+  if (raw.startsWith("/")) return raw;
   return viaProxy ? `https://images.weserv.nl/?url=${encodeURIComponent(raw.replace(/^https?:\/\//, ""))}` : raw;
 }
 
@@ -49,7 +59,7 @@ function handleComicFallback(e: React.SyntheticEvent<HTMLImageElement>, candidat
   if (idx < candidates.length) {
     img.dataset.fbIdx = String(idx);
     img.src = candidates[idx];
-  } else if (idx === candidates.length && candidates[0]) {
+  } else if (idx === candidates.length && candidates[0]?.startsWith("http")) {
     img.dataset.fbIdx = String(idx);
     img.src = `https://images.weserv.nl/?url=${encodeURIComponent(candidates[0].replace(/^https?:\/\//, ""))}`;
   }

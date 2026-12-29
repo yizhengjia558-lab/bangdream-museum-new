@@ -1,4 +1,4 @@
-import { getBestdoriAssetProxyUrl } from "@/lib/live2d-proxy";
+import { getBestdoriAssetProxyUrl, hasSameOriginAssetProxy } from "@/lib/live2d-proxy";
 
 export type BestdoriRegion = "jp" | "cn" | "en" | "kr" | "tw";
 
@@ -27,9 +27,16 @@ export function getLivesdImageUrl(sdResourceName: string, region: BestdoriRegion
   return getLivesdImageDirectUrl(sdResourceName, region);
 }
 
-/** 依次尝试：各区服直链 → images.weserv 镜像 → 各区服代理 */
+/** 依次尝试：同源边缘代理（EdgeOne/CF Pages，国内免梯秒开）→ 各区服直链 → images.weserv 镜像 */
 export function getLivesdImageCandidates(sdResourceName: string, regions: BestdoriRegion[] = REGIONS) {
   const urls: string[] = [];
+  const preferProxy = hasSameOriginAssetProxy();
+  if (preferProxy) {
+    for (const region of regions) {
+      const proxied = getBestdoriAssetProxyUrl(livesdAssetPath(sdResourceName, region));
+      if (proxied) urls.push(proxied);
+    }
+  }
   for (const region of regions) {
     urls.push(getLivesdImageDirectUrl(sdResourceName, region));
   }
@@ -37,9 +44,11 @@ export function getLivesdImageCandidates(sdResourceName: string, regions: Bestdo
     const bare = `bestdori.com/assets/${livesdAssetPath(sdResourceName, region)}`;
     urls.push(`https://images.weserv.nl/?url=${encodeURIComponent(bare)}&n=-1`);
   }
-  for (const region of regions) {
-    const proxied = getBestdoriAssetProxyUrl(livesdAssetPath(sdResourceName, region));
-    if (proxied) urls.push(proxied);
+  if (!preferProxy) {
+    for (const region of regions) {
+      const proxied = getBestdoriAssetProxyUrl(livesdAssetPath(sdResourceName, region));
+      if (proxied) urls.push(proxied);
+    }
   }
   return [...new Set(urls)];
 }
