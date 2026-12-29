@@ -20249,3 +20249,85 @@ textarea:focus-visible {
 :root:not([data-theme="dark"]) .event-detail__mode-badge {
   color: #262033;
 }
+
+/* ── Global All-Band Emblem Pattern Layer (Light & Dark themes) ── */
+.bd-page-bg__emblems {
+  position: absolute;
+  inset: -18%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4.5rem;
+  transform: rotate(-10deg);
+  pointer-events: none;
+  opacity: 0.13;
+  filter: saturate(0.88) contrast(0.95);
+  transition: opacity var(--theme-transition), filter var(--theme-transition);
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 85% at 50% 45%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.72) 65%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 90% 85% at 50% 45%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.72) 65%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+}
+
+[data-theme="dark"] .bd-page-bg__emblems {
+  opacity: 0.105;
+  filter: saturate(1.08) brightness(1.06);
+}
+
+/* Band/Character detail pages already render their own single-band emblem backdrop */
+body:has(.band-skin-scope) .bd-page-bg__emblems {
+  opacity: 0;
+}
+
+.bd-page-bg__emblem-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 5rem;
+  flex-shrink: 0;
+}
+
+.bd-page-bg__emblem-row.is-shifted {
+  transform: translateX(4.5rem);
+}
+
+.bd-page-bg__emblem-item {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 767px) {
+  .bd-page-bg__emblems {
+    gap: 3.2rem;
+    opacity: 0.11;
+  }
+
+  [data-theme="dark"] .bd-page-bg__emblems {
+    opacity: 0.09;
+  }
+
+  .bd-page-bg__emblem-row {
+    gap: 3.4rem;
+  }
+
+  .bd-page-bg__emblem-row.is-shifted {
+    transform: translateX(2.6rem);
+  }
+
+  .bd-page-bg__emblem-item {
+    width: 44px;
+    height: 44px;
+  }
+}
