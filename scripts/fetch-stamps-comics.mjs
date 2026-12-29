@@ -38,7 +38,7 @@ function extractCharacterIdFromName(name) {
   if (!name) return null;
   // Michelle (奥泽美咲) mascot stamps
   if (/^stamp_201\d+/.test(name)) return 15;
-  // Standard, special S-series (stamp_026S02), EN bilibili mirror (stamp_001500), stage/satan (stamp_016007_stage)
+  // Standard, special S-series (stamp_026S02), stage/satan (stamp_016007_stage)
   const m = /^stamp_(\d{3})/.exec(name);
   if (m) {
     const parsed = parseInt(m[1], 10);
@@ -53,13 +53,31 @@ async function fetchJson(url) {
   return res.json();
 }
 
+async function fetchVoiceSet(server) {
+  try {
+    const list = await fetchJson(
+      `https://bestdori.com/api/explorer/${server}/assets/sound/voice_stamp.json`
+    );
+    if (!Array.isArray(list)) return new Set();
+    return new Set(
+      list
+        .filter((f) => typeof f === "string" && f.endsWith(".mp3"))
+        .map((f) => f.replace(/\.mp3$/, ""))
+    );
+  } catch {
+    return new Set();
+  }
+}
+
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
-  const [charsRaw, stampsRaw, comicsRaw] = await Promise.all([
+  const [charsRaw, stampsRaw, comicsRaw, cnVoiceSet, jpVoiceSet] = await Promise.all([
     fetchJson("https://bestdori.com/api/characters/all.2.json"),
     fetchJson("https://bestdori.com/api/stamps/all.2.json"),
     fetchJson("https://bestdori.com/api/comics/all.5.json"),
+    fetchVoiceSet("cn"),
+    fetchVoiceSet("jp"),
   ]);
 
   const charBandMap = new Map();
@@ -70,9 +88,8 @@ async function main() {
     if (slug) charBandMap.set(id, slug);
   }
 
-  // 1. Build stamps.json with accurate character/band & category classification
+  // 1. Build stamps.json with 100% accurate character/band, category & voice audio mapping
   const stamps = [];
-  const bilibiliCharLookup = new Map();
 
   for (const [idStr, item] of Object.entries(stampsRaw)) {
     const id = Number(idStr);
@@ -85,53 +102,61 @@ async function main() {
     const allNames = [jpName, cnName, enName, twName, krName].filter(Boolean);
     if (allNames.length === 0) continue;
 
-    // Prioritize JP/CN/EN before TW so TW-remapped IDs (501-510) don't pollute main characterId
+    // IMPORTANT: On Bestdori, IDs 10000+ have CN=stamp_bilibiliXX while EN=stamp_001500
+    // (two completely different server-exclusive stamps!). Never borrow EN's characterId for CN bilibili stamps.
+    const isBilibili = Boolean(cnName && cnName.startsWith("stamp_bilibili"));
+
     let characterId = null;
-    for (const candidate of [jpName, cnName, enName, twName, krName]) {
-      const cid = extractCharacterIdFromName(candidate);
-      if (cid !== null) {
-        characterId = cid;
-        break;
+    if (!isBilibili) {
+      // Check CN & JP first (never let TW-remapped IDs 501-510 override CN/JP)
+      for (const candidate of [cnName, jpName, enName, twName, krName]) {
+        const cid = extractCharacterIdFromName(candidate);
+        if (cid !== null) {
+          characterId = cid;
+          break;
+        }
       }
     }
     const bandSlug = characterId ? charBandMap.get(characterId) || null : null;
 
     // Classify stamp category cleanly
-    const isBilibili = Boolean(cnName && cnName.startsWith("stamp_bilibili"));
     const isSpecialSeries =
-      id >= 5000 && id < 10000
-        ? true
-        : (id >= 994 && id <= 1015) ||
-          allNames.some(
-            (n) =>
-              /^stamp_\d{3}S\d+/.test(n) ||
-              /^stamp_(100|202|700|999)\d+/.test(n)
-          );
+      !isBilibili &&
+      ((id >= 5000 && id < 10000) ||
+        (id >= 994 && id <= 1015) ||
+        allNames.some(
+          (n) =>
+            /^stamp_\d{3}S\d+/.test(n) ||
+            /^stamp_(100|202|700|999)\d+/.test(n)
+        ));
     const category = isBilibili
       ? "cn_ranking"
       : isSpecialSeries
         ? "special"
         : "standard";
 
-    if (cnName && cnName.startsWith("stamp_bilibili") && characterId) {
-      bilibiliCharLookup.set(cnName, { characterId, bandSlug });
-    }
+    // Attach playable voice audio if present in CN or JP voice_stamp_rip
+    const cnVoice = cnName && cnVoiceSet.has(cnName) ? `${cnName}.mp3` : undefined;
+    const jpVoice = jpName && jpVoiceSet.has(jpName) ? `${jpName}.mp3` : undefined;
+    const voice = cnVoice || jpVoice ? { ...(cnVoice ? { cn: cnVoice } : {}), ...(jpVoice ? { jp: jpVoice } : {}) } : undefined;
 
     stamps.push({
       id,
       cn: cnName,
-      tw: twName,
-      jp: jpName,
-      en: enName,
-      kr: krName,
+      tw: isBilibili ? null : twName,
+      jp: isBilibili ? null : jpName,
+      en: isBilibili ? null : enName,
+      kr: isBilibili ? null : krName,
       characterId,
       bandSlug,
       category,
+      ...(voice ? { voice } : {}),
     });
   }
 
-  // 1b. Add missing CN Bilibili stamp_bilibili34.png (exists in Bestdori CN stamp/01_rip but omitted from all.2.json)
+  // 1b. Add missing CN Bilibili stamp_bilibili34.png
   if (!stamps.some((s) => s.cn === "stamp_bilibili34")) {
+    const cnVoice = cnVoiceSet.has("stamp_bilibili34") ? "stamp_bilibili34.mp3" : undefined;
     stamps.push({
       id: 10033,
       cn: "stamp_bilibili34",
@@ -142,6 +167,7 @@ async function main() {
       characterId: null,
       bandSlug: null,
       category: "cn_ranking",
+      ...(cnVoice ? { voice: { cn: cnVoice } } : {}),
     });
   }
 
@@ -160,18 +186,8 @@ async function main() {
         seenChangedFiles.add(file);
 
         const baseName = file.replace(/\.png$/, "");
-        let characterId = extractCharacterIdFromName(baseName);
-        let bandSlug = characterId ? charBandMap.get(characterId) || null : null;
-
-        // Inherit characterId from base bilibili stamp if available (e.g., stamp_bilibili39_change -> stamp_bilibili39)
-        if (!characterId && baseName.endsWith("_change")) {
-          const orig = baseName.replace(/_change$/, "");
-          const inherited = bilibiliCharLookup.get(orig);
-          if (inherited) {
-            characterId = inherited.characterId;
-            bandSlug = inherited.bandSlug;
-          }
-        }
+        const characterId = extractCharacterIdFromName(baseName);
+        const bandSlug = characterId ? charBandMap.get(characterId) || null : null;
 
         stamps.push({
           id: extraId++,
@@ -244,9 +260,10 @@ async function main() {
     return acc;
   }, {});
   const taggedCount = stamps.filter((s) => s.characterId !== null).length;
+  const voiceCount = stamps.filter((s) => Boolean(s.voice)).length;
 
   console.log(
-    `Wrote ${stamps.length} stamps (${taggedCount} character-tagged, categories=${JSON.stringify(catCounts)}, ${(fs.statSync(stampsPath).size / 1024).toFixed(1)} KB) and ${comics.length} comics (${(fs.statSync(comicsPath).size / 1024).toFixed(1)} KB)`
+    `Wrote ${stamps.length} stamps (${taggedCount} character-tagged, ${voiceCount} with voice audio, categories=${JSON.stringify(catCounts)}, ${(fs.statSync(stampsPath).size / 1024).toFixed(1)} KB) and ${comics.length} comics (${(fs.statSync(comicsPath).size / 1024).toFixed(1)} KB)`
   );
 }
 
