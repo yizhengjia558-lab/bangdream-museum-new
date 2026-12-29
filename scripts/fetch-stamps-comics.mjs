@@ -201,12 +201,17 @@ async function main() {
         const characterId = extractCharacterIdFromName(baseName);
         const bandSlug = characterId ? charBandMap.get(characterId) || null : null;
 
-        // Attach known changedstamp sound effects/voices (Siamese cat Q-stamps & Stage collab)
+        // Attach known changedstamp sound effects/voices (Siamese cat Q-stamps, Roselia CN Q-stamps & Stage collab)
         const CHANGED_VOICE_MAP = {
           stamp_bilibili39_change: "cn/changedstamp/10001sound_rip/SE_SIAMESE_VOICE1.mp3",
           stamp_bilibili40_change: "cn/changedstamp/10001sound_rip/SE_SIAMESE_VOICE2.mp3",
           stamp_bilibili41_change: "cn/changedstamp/10001sound_rip/SE_SIAMESE_VOICE3.mp3",
           stamp_bilibili42_change: "cn/changedstamp/10001sound_rip/SE_SIAMESE_VOICE4.mp3",
+          stamp_bilibili51_change: "cn/changedstamp/10002sound_rip/SE_FIRE_BIRD_SABI.mp3",
+          stamp_bilibili52_change: "cn/changedstamp/10002sound_rip/SE_ZEAL_OF_PROUD_OUTRO.mp3",
+          stamp_bilibili53_change: "cn/changedstamp/10002sound_rip/SE_FIRE_BIRD_SABI.mp3",
+          stamp_bilibili54_change: "cn/changedstamp/10002sound_rip/SE_ZEAL_OF_PROUD_OUTRO.mp3",
+          stamp_bilibili55_change: "cn/changedstamp/10002sound_rip/SE_PIANO_SINGLENOTE.mp3",
           stamp_016007_stage: "cn/changedstamp/002sound_rip/stage_collabo.mp3",
           stamp_017007_stage: "cn/changedstamp/003sound_rip/stage_collabo.mp3",
           stamp_018009_stage: "cn/changedstamp/004sound_rip/stage_collabo.mp3",

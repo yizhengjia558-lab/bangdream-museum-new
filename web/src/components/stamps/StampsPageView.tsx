@@ -464,7 +464,18 @@ export function StampsPageView() {
                       setCharId("all");
                     }}
                   >
-                    {locale === "en" ? "CN Exclusive / Group" : locale === "ja" ? "国服限定・その他" : "国服限定 / 全员"} ({bandCounts.other})
+                    {category === "voice"
+                      ? locale === "en"
+                        ? "CN Chibi Voice"
+                        : locale === "ja"
+                          ? "国服ちび音声"
+                          : "国服Q版语音"
+                      : locale === "en"
+                        ? "CN Exclusive / Group"
+                        : locale === "ja"
+                          ? "国服限定・その他"
+                          : "国服限定 / 全员"}{" "}
+                    ({bandCounts.other})
                   </button>
                 ) : null}
               </div>
