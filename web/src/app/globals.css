@@ -14175,7 +14175,7 @@ html[data-oshi-band] .music-player-mini {
 
 /* ── 5. Chapter 04: Alternating Bright Band Booklet Chapters ── */
 .home-bands-section--console {
-  background: var(--cd-card);
+  background: transparent;
   color: var(--cd-ink);
   padding-top: 4rem !important;
   padding-bottom: 5rem !important;
@@ -14663,7 +14663,7 @@ html[data-oshi-band] .music-player-mini {
 
 /* ── 6. CiRCLE Booklet Footer & Soft Image Loading Skeletons ── */
 .site-footer {
-  background: var(--cd-cream);
+  background: color-mix(in srgb, var(--cd-cream) 72%, transparent);
   border-top: 2px solid var(--cd-line);
 }
 
