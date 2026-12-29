@@ -12,6 +12,7 @@ import { BangDreamPageBackground } from "@/components/effects/BangDreamPageBackg
 import { ScrollToTopButton } from "@/components/layout/ScrollToTopButton";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { VisitTracker } from "@/components/analytics/VisitTracker";
+import { AsyncFonts } from "@/components/layout/AsyncFonts";
 import { MusicPlayerProvider } from "@/components/music/MusicPlayerProvider";
 import { MusicPlayerDock } from "@/components/music/MusicPlayerDock";
 import { assetUrl } from "@/lib/utils";
@@ -43,19 +44,15 @@ export const metadata: Metadata = {
   },
 };
 
-const GOOGLE_FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Nunito:wght@500;600;700;800&family=ZCOOL+KuaiLe&display=swap";
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-CN" className="h-full" data-theme="light" data-locale="zh" data-perf="hi" suppressHydrationWarning>
       <head>
-        {/* Load fonts in the browser — avoid next/font/google build-time fetches that break CI. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
       </head>
       <body className="theme-body flex min-h-full flex-col font-[family-name:var(--font-body-active)]">
+        <AsyncFonts />
         <BangDreamPageBackground />
         <LocaleProvider>
           <DocumentLocale />

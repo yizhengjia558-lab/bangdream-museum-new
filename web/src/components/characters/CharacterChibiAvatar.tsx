@@ -128,7 +128,10 @@ export function CardSdFigurePreview({
           aria-label={alt ? `${alt} Q版总览` : "Q版总览"}
           onClick={() => setPreviewOpen(true)}
         >
-          🔍
+          <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
         </button>
       </div>
 

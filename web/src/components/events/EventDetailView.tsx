@@ -78,14 +78,44 @@ const EVENT_MODE_META: Record<
 
 const ATTR_META: Record<
   string,
-  { zh: string; ja: string; en: string; color: string; bg: string; icon: string }
+  { zh: string; ja: string; en: string; color: string; bg: string; key: "powerful" | "cool" | "pure" | "happy" }
 > = {
-  powerful: { zh: "力量", ja: "パワフル", en: "Powerful", color: "#ff345a", bg: "rgba(255,52,90,0.16)", icon: "🔥" },
-  power: { zh: "力量", ja: "パワフル", en: "Powerful", color: "#ff345a", bg: "rgba(255,52,90,0.16)", icon: "🔥" },
-  cool: { zh: "冷静", ja: "クール", en: "Cool", color: "#4f86ff", bg: "rgba(79,134,255,0.18)", icon: "🌙" },
-  pure: { zh: "纯净", ja: "ピュア", en: "Pure", color: "#34d399", bg: "rgba(52,211,153,0.16)", icon: "🍀" },
-  happy: { zh: "开心", ja: "ハッピー", en: "Happy", color: "#fb923c", bg: "rgba(251,146,60,0.18)", icon: "☀" },
+  powerful: { zh: "力量", ja: "パワフル", en: "Powerful", color: "#ff345a", bg: "rgba(255,52,90,0.16)", key: "powerful" },
+  power: { zh: "力量", ja: "パワフル", en: "Powerful", color: "#ff345a", bg: "rgba(255,52,90,0.16)", key: "powerful" },
+  cool: { zh: "冷静", ja: "クール", en: "Cool", color: "#4f86ff", bg: "rgba(79,134,255,0.18)", key: "cool" },
+  pure: { zh: "纯净", ja: "ピュア", en: "Pure", color: "#34d399", bg: "rgba(52,211,153,0.16)", key: "pure" },
+  happy: { zh: "开心", ja: "ハッピー", en: "Happy", color: "#fb923c", bg: "rgba(251,146,60,0.18)", key: "happy" },
 };
+
+function GbpAttrIcon({ attrKey, color }: { attrKey: "powerful" | "cool" | "pure" | "happy"; color: string }) {
+  return (
+    <span
+      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full shadow-sm"
+      style={{ backgroundColor: color, color: "#ffffff" }}
+      aria-hidden
+    >
+      {attrKey === "powerful" ? (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor">
+          <path d="M12.6 2.5c.3 2.7-1.1 4.4-2.4 5.9-1.4 1.6-2.7 3.1-2.7 5.6 0 2.9 2.2 5.5 5 5.5 3.1 0 5.5-2.5 5.5-5.8 0-3.1-2-5.7-3.4-7.4-.2 1.4-.9 2.3-1.8 2.8.6-2.2.8-4.4-.2-6.6Z" />
+        </svg>
+      ) : attrKey === "cool" ? (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor">
+          <path d="M15.8 3.6a8.6 8.6 0 1 0 4.6 15.2A7.2 7.2 0 0 1 15.8 3.6Z" />
+        </svg>
+      ) : attrKey === "pure" ? (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor">
+          <path d="M12 2.5 14.7 9.3 21.5 12 14.7 14.7 12 21.5 9.3 14.7 2.5 12 9.3 9.3 12 2.5Z" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
+          <circle cx="9" cy="10" r="1.2" fill="currentColor" stroke="none" />
+          <circle cx="15" cy="10" r="1.2" fill="currentColor" stroke="none" />
+          <path d="M8 14.5c1.1 1.8 2.6 2.5 4 2.5s2.9-.7 4-2.5" />
+        </svg>
+      )}
+    </span>
+  );
+}
 
 function localizeName(name: { zh: string; ja: string; en: string }, locale: Locale) {
   if (locale === "zh") return name.zh;
@@ -382,7 +412,7 @@ export function EventDetailView({ event }: { event: ResolvedEvent }) {
                       }}
                     >
                       <span className="event-detail__attr-name">
-                        {meta ? <span aria-hidden>{meta.icon}</span> : null}
+                        {meta ? <GbpAttrIcon attrKey={meta.key} color={meta.color} /> : null}
                         <span>{label}</span>
                       </span>
                       <strong style={{ color: meta?.color }}>+{attr.percent}%</strong>
