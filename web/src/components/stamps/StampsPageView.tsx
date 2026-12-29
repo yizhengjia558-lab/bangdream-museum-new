@@ -14,25 +14,46 @@ import { assetUrl, cn } from "@/lib/utils";
 interface StampEntry {
   id: number;
   cn: string | null;
+  tw?: string | null;
   jp: string | null;
   en: string | null;
+  kr?: string | null;
   characterId: number | null;
   bandSlug: string | null;
 }
 
-function getStampRawPath(stamp: StampEntry, server: "cn" | "jp"): { srv: "cn" | "jp" | "en"; file: string } {
-  if (server === "cn" && stamp.cn) return { srv: "cn", file: stamp.cn };
-  if (server === "jp" && stamp.jp) return { srv: "jp", file: stamp.jp };
-  if (stamp.cn) return { srv: "cn", file: stamp.cn };
-  if (stamp.jp) return { srv: "jp", file: stamp.jp };
-  return { srv: "en", file: stamp.en || "" };
+type AssetServer = "cn" | "tw" | "jp" | "en" | "kr";
+
+function getStampCandidates(stamp: StampEntry, server: "cn" | "jp"): string[] {
+  const order: AssetServer[] =
+    server === "cn" ? ["cn", "tw", "jp", "en", "kr"] : ["jp", "cn", "tw", "en", "kr"];
+  const urls: string[] = [];
+  for (const srv of order) {
+    const file = stamp[srv];
+    if (file) {
+      urls.push(`https://bestdori.com/assets/${srv}/stamp/01_rip/${file}.png`);
+    }
+  }
+  return urls;
 }
 
 function getStampImgUrl(stamp: StampEntry, server: "cn" | "jp", viaProxy = false): string {
-  const { srv, file } = getStampRawPath(stamp, server);
-  if (!file) return "";
-  const raw = `https://bestdori.com/assets/${srv}/stamp/01_rip/${file}.png`;
+  const candidates = getStampCandidates(stamp, server);
+  const raw = candidates[0] || "";
+  if (!raw) return "";
   return viaProxy ? `https://images.weserv.nl/?url=${encodeURIComponent(raw.replace(/^https?:\/\//, ""))}` : raw;
+}
+
+function handleImgFallback(e: React.SyntheticEvent<HTMLImageElement>, candidates: string[]) {
+  const img = e.currentTarget;
+  const idx = Number(img.dataset.fbIdx || "0") + 1;
+  if (idx < candidates.length) {
+    img.dataset.fbIdx = String(idx);
+    img.src = candidates[idx];
+  } else if (idx === candidates.length && candidates[0]) {
+    img.dataset.fbIdx = String(idx);
+    img.src = `https://images.weserv.nl/?url=${encodeURIComponent(candidates[0].replace(/^https?:\/\//, ""))}`;
+  }
 }
 
 export function StampsPageView() {
@@ -281,10 +302,11 @@ export function StampsPageView() {
                 {shown.map((stamp) => {
                   const ch = stamp.characterId ? memberById.get(stamp.characterId) : undefined;
                   const band = stamp.bandSlug ? getBandBySlug(stamp.bandSlug) : undefined;
-                  const imgSrc = getStampImgUrl(stamp, server, false);
+                  const candidates = getStampCandidates(stamp, server);
+                  const imgSrc = candidates[0] || "";
                   return (
                     <li
-                      key={stamp.id}
+                      key={`${stamp.id}-${server}`}
                       className="stamp-card"
                       style={{ ["--stamp-accent" as string]: band?.colors.primary ?? "#ff5a7a" }}
                     >
@@ -301,6 +323,7 @@ export function StampsPageView() {
                           loading="lazy"
                           decoding="async"
                           className="stamp-card__img"
+                          onError={(e) => handleImgFallback(e, candidates)}
                         />
                       </button>
 
@@ -358,9 +381,11 @@ export function StampsPageView() {
             <div className="stamp-modal__stage">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                key={`${activeStamp.id}-${server}`}
                 src={getStampImgUrl(activeStamp, server, false)}
                 alt={`Stamp #${activeStamp.id}`}
                 className="stamp-modal__img"
+                onError={(e) => handleImgFallback(e, getStampCandidates(activeStamp, server))}
               />
             </div>
             <div className="stamp-modal__meta">

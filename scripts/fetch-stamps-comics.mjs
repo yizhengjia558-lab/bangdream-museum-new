@@ -54,10 +54,11 @@ async function main() {
     const id = Number(idStr);
     const names = Array.isArray(item?.imageName) ? item.imageName : [];
     const jpName = names[0] || null;
-    const cnName = names[3] || null;
-    const twName = names[2] || null;
     const enName = names[1] || null;
-    const primaryName = cnName || jpName || twName || enName;
+    const twName = names[2] || null;
+    const cnName = names[3] || null;
+    const krName = names[4] || null;
+    const primaryName = cnName || twName || jpName || enName || krName;
     if (!primaryName) continue;
 
     // Extract character ID from stamp_XXXYYY (first 3 digits after stamp_)
@@ -72,8 +73,10 @@ async function main() {
     stamps.push({
       id,
       cn: cnName,
+      tw: twName,
       jp: jpName,
       en: enName,
+      kr: krName,
       characterId,
       bandSlug,
     });
@@ -90,9 +93,10 @@ async function main() {
     const pub = Array.isArray(item.publicStartAt) ? item.publicStartAt : [];
     const hasJp = Boolean(pub[0]);
     const hasEn = Boolean(pub[1]);
-    const hasCn = Boolean(pub[3]);
     const hasTw = Boolean(pub[2]);
-    if (!hasJp && !hasCn && !hasEn && !hasTw) continue;
+    const hasCn = Boolean(pub[3]);
+    const hasKr = Boolean(pub[4]);
+    if (!hasJp && !hasCn && !hasEn && !hasTw && !hasKr) continue;
 
     const characterIds = Array.isArray(item.characterId)
       ? item.characterId.filter((x) => Number.isFinite(x))
@@ -111,9 +115,10 @@ async function main() {
       bandSlugs,
       servers: {
         cn: hasCn,
+        tw: hasTw,
         jp: hasJp,
         en: hasEn,
-        tw: hasTw,
+        kr: hasKr,
       },
     });
   }

@@ -19,19 +19,40 @@ interface ComicEntry {
   subTitle: { zh: string; ja: string; en: string };
   characterIds: number[];
   bandSlugs: string[];
-  servers: { cn: boolean; jp: boolean; en: boolean; tw: boolean };
+  servers: { cn: boolean; tw: boolean; jp: boolean; en: boolean; kr?: boolean };
+}
+
+type ComicServer = "cn" | "tw" | "jp" | "en" | "kr";
+
+function getComicCandidates(comic: ComicEntry, server: "cn" | "jp"): string[] {
+  const folder = comic.type === "4koma" ? "comic_fourframe_rip" : "comic_singleframe_rip";
+  const order: ComicServer[] =
+    server === "cn" ? ["cn", "tw", "jp", "en", "kr"] : ["jp", "cn", "tw", "en", "kr"];
+  const urls: string[] = [];
+  for (const srv of order) {
+    if (comic.servers[srv]) {
+      urls.push(`https://bestdori.com/assets/${srv}/comic/${folder}/${comic.bundle}.png`);
+    }
+  }
+  return urls;
 }
 
 function getComicImgUrl(comic: ComicEntry, server: "cn" | "jp", viaProxy = false): string {
-  const folder = comic.type === "4koma" ? "comic_fourframe_rip" : "comic_singleframe_rip";
-  let srv: "cn" | "jp" | "en" | "tw" = server;
-  if (server === "cn" && !comic.servers.cn) {
-    srv = comic.servers.tw ? "tw" : comic.servers.jp ? "jp" : "en";
-  } else if (server === "jp" && !comic.servers.jp) {
-    srv = comic.servers.cn ? "cn" : comic.servers.en ? "en" : "tw";
-  }
-  const raw = `https://bestdori.com/assets/${srv}/comic/${folder}/${comic.bundle}.png`;
+  const raw = getComicCandidates(comic, server)[0] || "";
+  if (!raw) return "";
   return viaProxy ? `https://images.weserv.nl/?url=${encodeURIComponent(raw.replace(/^https?:\/\//, ""))}` : raw;
+}
+
+function handleComicFallback(e: React.SyntheticEvent<HTMLImageElement>, candidates: string[]) {
+  const img = e.currentTarget;
+  const idx = Number(img.dataset.fbIdx || "0") + 1;
+  if (idx < candidates.length) {
+    img.dataset.fbIdx = String(idx);
+    img.src = candidates[idx];
+  } else if (idx === candidates.length && candidates[0]) {
+    img.dataset.fbIdx = String(idx);
+    img.src = `https://images.weserv.nl/?url=${encodeURIComponent(candidates[0].replace(/^https?:\/\//, ""))}`;
+  }
 }
 
 export function ComicsPageView() {
@@ -327,9 +348,10 @@ export function ComicsPageView() {
                 {shown.map((comic, idx) => {
                   const primaryBand = comic.bandSlugs[0] ? getBandBySlug(comic.bandSlugs[0]) : undefined;
                   const title = localizeComicTitle(comic);
+                  const candidates = getComicCandidates(comic, server);
                   return (
                     <li
-                      key={comic.id}
+                      key={`${comic.id}-${server}`}
                       className="comic-card"
                       style={{ ["--comic-accent" as string]: primaryBand?.colors.primary ?? "#8b5cf6" }}
                     >
@@ -344,11 +366,12 @@ export function ComicsPageView() {
                           </span>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={getComicImgUrl(comic, server, false)}
+                            src={candidates[0] || ""}
                             alt={title}
                             loading="lazy"
                             decoding="async"
                             className="comic-card__img"
+                            onError={(e) => handleComicFallback(e, candidates)}
                           />
                         </div>
                         <div className="comic-card__body">
@@ -444,9 +467,11 @@ export function ComicsPageView() {
               <div className="comic-reader__scroll">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
+                  key={`${activeComic.id}-${server}`}
                   src={getComicImgUrl(activeComic, server, false)}
                   alt={localizeComicTitle(activeComic)}
                   className="comic-reader__img"
+                  onError={(e) => handleComicFallback(e, getComicCandidates(activeComic, server))}
                 />
               </div>
               <button
