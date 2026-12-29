@@ -72,12 +72,14 @@ async function fetchVoiceSet(server) {
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
-  const [charsRaw, stampsRaw, comicsRaw, cnVoiceSet, jpVoiceSet] = await Promise.all([
+  const [charsRaw, stampsRaw, comicsRaw, cnVoiceSet, jpVoiceSet, twVoiceSet, enVoiceSet] = await Promise.all([
     fetchJson("https://bestdori.com/api/characters/all.2.json"),
     fetchJson("https://bestdori.com/api/stamps/all.2.json"),
     fetchJson("https://bestdori.com/api/comics/all.5.json"),
     fetchVoiceSet("cn"),
     fetchVoiceSet("jp"),
+    fetchVoiceSet("tw"),
+    fetchVoiceSet("en"),
   ]);
 
   const charBandMap = new Map();
@@ -135,10 +137,20 @@ async function main() {
         ? "special"
         : "standard";
 
-    // Attach playable voice audio if present in CN or JP voice_stamp_rip
+    // Attach playable voice audio across CN / JP / TW / EN voice_stamp_rip
     const cnVoice = cnName && cnVoiceSet.has(cnName) ? `${cnName}.mp3` : undefined;
     const jpVoice = jpName && jpVoiceSet.has(jpName) ? `${jpName}.mp3` : undefined;
-    const voice = cnVoice || jpVoice ? { ...(cnVoice ? { cn: cnVoice } : {}), ...(jpVoice ? { jp: jpVoice } : {}) } : undefined;
+    const twVoice = !isBilibili && twName && twVoiceSet.has(twName) ? `${twName}.mp3` : undefined;
+    const enVoice = !isBilibili && enName && enVoiceSet.has(enName) ? `${enName}.mp3` : undefined;
+    const voice =
+      cnVoice || jpVoice || twVoice || enVoice
+        ? {
+            ...(cnVoice ? { cn: cnVoice } : {}),
+            ...(jpVoice ? { jp: jpVoice } : {}),
+            ...(twVoice ? { tw: twVoice } : {}),
+            ...(enVoice ? { en: enVoice } : {}),
+          }
+        : undefined;
 
     stamps.push({
       id,
@@ -189,6 +201,20 @@ async function main() {
         const characterId = extractCharacterIdFromName(baseName);
         const bandSlug = characterId ? charBandMap.get(characterId) || null : null;
 
+        // Attach known changedstamp sound effects/voices (Siamese cat Q-stamps & Stage collab)
+        const CHANGED_VOICE_MAP = {
+          stamp_bilibili39_change: "cn/changedstamp/10001sound_rip/SE_SIAMESE_VOICE1.mp3",
+          stamp_bilibili40_change: "cn/changedstamp/10001sound_rip/SE_SIAMESE_VOICE2.mp3",
+          stamp_bilibili41_change: "cn/changedstamp/10001sound_rip/SE_SIAMESE_VOICE3.mp3",
+          stamp_bilibili42_change: "cn/changedstamp/10001sound_rip/SE_SIAMESE_VOICE4.mp3",
+          stamp_016007_stage: "cn/changedstamp/002sound_rip/stage_collabo.mp3",
+          stamp_017007_stage: "cn/changedstamp/003sound_rip/stage_collabo.mp3",
+          stamp_018009_stage: "cn/changedstamp/004sound_rip/stage_collabo.mp3",
+          stamp_019008_stage: "cn/changedstamp/005sound_rip/stage_collabo.mp3",
+          stamp_020007_stage: "cn/changedstamp/006sound_rip/stage_collabo.mp3",
+        };
+        const customVoice = CHANGED_VOICE_MAP[baseName];
+
         stamps.push({
           id: extraId++,
           cn: baseName,
@@ -200,6 +226,7 @@ async function main() {
           characterId,
           bandSlug,
           category,
+          ...(customVoice ? { voice: { custom: customVoice } } : {}),
         });
       }
     } catch {

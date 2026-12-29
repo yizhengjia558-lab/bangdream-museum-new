@@ -28,6 +28,9 @@ interface StampEntry {
   voice?: {
     cn?: string;
     jp?: string;
+    tw?: string;
+    en?: string;
+    custom?: string;
   };
 }
 
@@ -51,6 +54,9 @@ function getStampCandidates(stamp: StampEntry, server: "cn" | "jp"): string[] {
 
 function getStampVoiceUrl(stamp: StampEntry, server: "cn" | "jp"): string | null {
   if (!stamp.voice) return null;
+  if (stamp.voice.custom) {
+    return `https://bestdori.com/assets/${stamp.voice.custom}`;
+  }
   if (server === "cn" && stamp.voice.cn) {
     return `https://bestdori.com/assets/cn/sound/voice_stamp_rip/${stamp.voice.cn}`;
   }
@@ -62,6 +68,12 @@ function getStampVoiceUrl(stamp: StampEntry, server: "cn" | "jp"): string | null
   }
   if (stamp.voice.jp) {
     return `https://bestdori.com/assets/jp/sound/voice_stamp_rip/${stamp.voice.jp}`;
+  }
+  if (stamp.voice.tw) {
+    return `https://bestdori.com/assets/tw/sound/voice_stamp_rip/${stamp.voice.tw}`;
+  }
+  if (stamp.voice.en) {
+    return `https://bestdori.com/assets/en/sound/voice_stamp_rip/${stamp.voice.en}`;
   }
   return null;
 }

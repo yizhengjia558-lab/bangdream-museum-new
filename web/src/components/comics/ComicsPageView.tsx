@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BandBackButton } from "@/components/bands/BandBackButton";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { GlassPanel } from "@/components/ui/GlassPanel";
@@ -65,7 +65,9 @@ export function ComicsPageView() {
   const [query, setQuery] = useState("");
   const [visible, setVisible] = useState(24);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [zoom, setZoom] = useState<number>(100);
   const [downloading, setDownloading] = useState(false);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const members = useMemo(() => getCharacterSummaries(), []);
   const memberById = useMemo(() => {
@@ -144,16 +146,33 @@ export function ComicsPageView() {
     setActiveIndex((idx) => (idx === null ? null : idx < filtered.length - 1 ? idx + 1 : 0));
   }, [filtered.length]);
 
+  const zoomIn = useCallback(() => setZoom((z) => Math.min(240, z + 20)), []);
+  const zoomOut = useCallback(() => setZoom((z) => Math.max(50, z - 20)), []);
+  const zoomReset = useCallback(() => setZoom(100), []);
+
+  useEffect(() => {
+    if (activeIndex !== null) {
+      setZoom(100);
+      if (scrollRef.current) {
+        scrollRef.current.scrollTop = 0;
+        scrollRef.current.scrollLeft = 0;
+      }
+    }
+  }, [activeIndex]);
+
   useEffect(() => {
     if (activeIndex === null) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveIndex(null);
       else if (e.key === "ArrowLeft") goPrev();
       else if (e.key === "ArrowRight") goNext();
+      else if (e.key === "+" || e.key === "=") zoomIn();
+      else if (e.key === "-") zoomOut();
+      else if (e.key === "0") zoomReset();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeIndex, goPrev, goNext]);
+  }, [activeIndex, goPrev, goNext, zoomIn, zoomOut, zoomReset]);
 
   const localizeComicTitle = (c: ComicEntry) =>
     locale === "ja" ? c.title.ja || c.title.zh : locale === "en" ? c.title.en || c.title.zh : c.title.zh || c.title.ja;
@@ -429,6 +448,36 @@ export function ComicsPageView() {
                 </span>
               </div>
               <div className="comic-reader__actions">
+                <div className="comic-reader__zoom" role="group" aria-label="Zoom controls">
+                  <button
+                    type="button"
+                    className="comic-reader__zoom-btn"
+                    onClick={zoomOut}
+                    disabled={zoom <= 50}
+                    title="缩小 (-)"
+                    aria-label="Zoom out"
+                  >
+                    −
+                  </button>
+                  <button
+                    type="button"
+                    className="comic-reader__zoom-val"
+                    onClick={zoomReset}
+                    title="重置为 100% (0)"
+                  >
+                    {zoom}%
+                  </button>
+                  <button
+                    type="button"
+                    className="comic-reader__zoom-btn"
+                    onClick={zoomIn}
+                    disabled={zoom >= 240}
+                    title="放大 (+)"
+                    aria-label="Zoom in"
+                  >
+                    +
+                  </button>
+                </div>
                 <button
                   type="button"
                   className="stamp-modal__btn"
@@ -464,15 +513,37 @@ export function ComicsPageView() {
               >
                 ‹
               </button>
-              <div className="comic-reader__scroll">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  key={`${activeComic.id}-${server}`}
-                  src={getComicImgUrl(activeComic, server, false)}
-                  alt={localizeComicTitle(activeComic)}
-                  className="comic-reader__img"
-                  onError={(e) => handleComicFallback(e, getComicCandidates(activeComic, server))}
-                />
+              <div
+                ref={scrollRef}
+                className="comic-reader__scroll"
+                onWheel={(e) => {
+                  if (e.ctrlKey || e.metaKey) {
+                    e.preventDefault();
+                    if (e.deltaY < 0) zoomIn();
+                    else zoomOut();
+                  }
+                }}
+              >
+                <div
+                  className={cn(
+                    "comic-reader__canvas",
+                    activeComic.type === "4koma" ? "is-4koma" : "is-1koma"
+                  )}
+                  style={{
+                    width: `${Math.round((activeComic.type === "4koma" ? 560 : 760) * (zoom / 100))}px`,
+                  }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    key={`${activeComic.id}-${server}`}
+                    src={getComicImgUrl(activeComic, server, false)}
+                    alt={localizeComicTitle(activeComic)}
+                    className={cn("comic-reader__img", zoom > 100 ? "is-zoomed" : "is-default")}
+                    onClick={() => setZoom((z) => (z >= 140 ? 100 : 150))}
+                    title={zoom >= 140 ? "点击恢复 100%" : "点击放大至 150%"}
+                    onError={(e) => handleComicFallback(e, getComicCandidates(activeComic, server))}
+                  />
+                </div>
               </div>
               <button
                 type="button"
