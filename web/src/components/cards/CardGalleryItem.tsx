@@ -3,6 +3,7 @@
 import { AssetImage } from "@/components/ui/AssetImage";
 import { CardCornerBadges } from "@/components/cards/CardCornerBadges";
 import { CardFavoriteButton } from "@/components/cards/CardFavoriteButton";
+import { CardCollectionButtons } from "@/components/collection/CardCollectionButtons";
 import { CardTile } from "@/components/cards/CardTile";
 import { CardVariantBadge } from "@/components/cards/CardVariantBadge";
 import { useLocale } from "@/components/i18n/LocaleProvider";
@@ -56,6 +57,7 @@ export function CardGalleryItem({
         onClick={onClick}
       >
         <CardFavoriteButton displayKey={item.key} card={item.card} variant={item.variant} />
+        <CardCollectionButtons cardId={item.card.id} mode="compact" />
         <CardVariantBadge variant={item.variant} />
         {isKirafes ? (
           <span className="card-kirafes-badge" title={t("filter.kind.kirafes")}>

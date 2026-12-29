@@ -6,6 +6,7 @@ import { GlassPanel } from "@/components/ui/GlassPanel";
 import { CardFilterBar } from "@/components/cards/CardFilterBar";
 import { CardGalleryItem } from "@/components/cards/CardGalleryItem";
 import { CardDetailModal } from "@/components/cards/CardDetailModal";
+import { useCollection } from "@/components/collection/CollectionProvider";
 import { useGlobalSearch } from "@/components/search/GlobalSearchProvider";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import {
@@ -41,7 +42,9 @@ export function CardGallery({
 }: CardGalleryProps) {
   const { t, locale } = useLocale();
   const { query, hasQuery } = useGlobalSearch();
+  const { isOwned, isWishlisted, getStats } = useCollection();
   const [filters, setFilters] = useState<CardFilterState>(EMPTY_CARD_FILTERS);
+  const [collectionFilter, setCollectionFilter] = useState<"all" | "owned" | "unowned" | "wishlist">("all");
   const [sortKey, setSortKey] = useState<CardSortKey>("default");
   const [variantFilter, setVariantFilter] = useState<CardVariantFilter>("all");
   const [internalVisible, setInternalVisible] = useState(16);
@@ -51,12 +54,21 @@ export function CardGallery({
   const setVisible = onVisibleChange ?? setInternalVisible;
 
   const memberMap = useMemo(() => buildMemberMap(members), [members]);
+  const colStats = useMemo(() => getStats(cards), [getStats, cards]);
 
   const filteredCards = useMemo(() => {
     const facetFiltered = filterCards(cards, filters);
-    const searched = filterCardsBySearch(facetFiltered, query, memberMap);
+    const colFiltered =
+      collectionFilter === "all"
+        ? facetFiltered
+        : collectionFilter === "owned"
+          ? facetFiltered.filter((c) => isOwned(c.id))
+          : collectionFilter === "unowned"
+            ? facetFiltered.filter((c) => !isOwned(c.id))
+            : facetFiltered.filter((c) => isWishlisted(c.id));
+    const searched = filterCardsBySearch(colFiltered, query, memberMap);
     return sortCards(searched, sortKey);
-  }, [cards, filters, query, memberMap, sortKey]);
+  }, [cards, filters, collectionFilter, isOwned, isWishlisted, query, memberMap, sortKey]);
 
   const displays = useMemo(() => {
     const expanded = expandCardDisplays(filteredCards);
@@ -66,7 +78,7 @@ export function CardGallery({
 
   useEffect(() => {
     setVisible(16);
-  }, [filters, query, sortKey, variantFilter, setVisible]);
+  }, [filters, collectionFilter, query, sortKey, variantFilter, setVisible]);
 
   const shown = displays.slice(0, visible);
   const remaining = Math.max(0, displays.length - visible);
@@ -80,19 +92,57 @@ export function CardGallery({
   return (
     <>
       {showFilters && (
-        <CardFilterBar
-          cards={cards}
-          filters={filters}
-          onChange={setFilters}
-          members={members}
-          themeColor={themeColor}
-          resultCount={filteredCards.length}
-          totalCount={cards.length}
-          sortKey={sortKey}
-          onSortChange={setSortKey}
-          variantFilter={variantFilter}
-          onVariantFilterChange={setVariantFilter}
-        />
+        <>
+          <CardFilterBar
+            cards={cards}
+            filters={filters}
+            onChange={setFilters}
+            members={members}
+            themeColor={themeColor}
+            resultCount={filteredCards.length}
+            totalCount={cards.length}
+            sortKey={sortKey}
+            onSortChange={setSortKey}
+            variantFilter={variantFilter}
+            onVariantFilterChange={setVariantFilter}
+          />
+          <div className="collection-filter-strip" style={{ ["--filter-accent" as string]: themeColor }}>
+            {(
+              [
+                {
+                  id: "all",
+                  label: locale === "en" ? "All Cards" : locale === "ja" ? "すべて" : "全部卡面",
+                  count: colStats.total,
+                },
+                {
+                  id: "owned",
+                  label: locale === "en" ? "Owned" : locale === "ja" ? "所持済み" : "已拥有",
+                  count: colStats.owned,
+                },
+                {
+                  id: "unowned",
+                  label: locale === "en" ? "Unowned" : locale === "ja" ? "未所持" : "未拥有",
+                  count: Math.max(0, colStats.total - colStats.owned),
+                },
+                {
+                  id: "wishlist",
+                  label: locale === "en" ? "Wishlist" : locale === "ja" ? "欲しいもの" : "心愿单",
+                  count: colStats.wishlist,
+                },
+              ] as const
+            ).map((pill) => (
+              <button
+                key={pill.id}
+                type="button"
+                className={`collection-filter-pill${collectionFilter === pill.id ? " is-active" : ""}`}
+                onClick={() => setCollectionFilter(pill.id)}
+              >
+                <span>{pill.label}</span>
+                <b>{pill.count}</b>
+              </button>
+            ))}
+          </div>
+        </>
       )}
 
       {displays.length === 0 ? (

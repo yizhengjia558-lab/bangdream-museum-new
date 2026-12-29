@@ -5,6 +5,7 @@ import { AssetImage } from "@/components/ui/AssetImage";
 import { CardGalleryItem } from "@/components/cards/CardGalleryItem";
 import { CardDetailModal } from "@/components/cards/CardDetailModal";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
+import { useCollection } from "@/components/collection/CollectionProvider";
 import { SongJacketImage } from "@/components/music/SongJacketImage";
 import { useMusicPlayer } from "@/components/music/MusicPlayerProvider";
 import { useGlobalSearch } from "@/components/search/GlobalSearchProvider";
@@ -27,10 +28,10 @@ import {
   getSongTitle,
   resolveSongBand,
 } from "@/lib/songs";
-import { getBandByFolder, getBandByName, type BandTheme } from "@/lib/themes";
+import { BAND_THEMES, getBandByFolder, getBandByName, type BandTheme } from "@/lib/themes";
 import { cn } from "@/lib/utils";
 
-type FavTab = "cards" | "songs";
+type FavTab = "cards" | "owned" | "wishlist" | "songs";
 
 function resolveFavoriteBand(item: CardDisplayItem): BandTheme | undefined {
   return (
@@ -42,6 +43,7 @@ function resolveFavoriteBand(item: CardDisplayItem): BandTheme | undefined {
 export function FavoritesPageView() {
   const { t, locale } = useLocale();
   const { favorites, records, count: cardCount, ready, reconcileWithDisplays, importFavorites } = useFavorites();
+  const { owned, wishlist, ownedCount, wishlistCount, getStats } = useCollection();
   const {
     favoriteIds,
     playSong,
@@ -134,6 +136,49 @@ export function FavoritesPageView() {
     const matchedIds = new Set(matchedCards.map((card) => card.id));
     return base.filter((display) => matchedIds.has(display.card.id));
   }, [effectiveBandFilter, catalog, favoriteDisplays, hasQuery, memberMap, query]);
+
+  const ownedDisplays = useMemo(() => {
+    if (!catalog || owned.length === 0) return [];
+    const ownedSet = new Set(owned);
+    const cards = catalog.filter((c) => ownedSet.has(c.id));
+    return cards
+      .map((card) => {
+        const variant = (card.trained_file || card.trained_image ? "trained" : "untrained") as "trained" | "untrained";
+        const src = card.trained_file || card.trained_image || card.untrained_file || card.untrained_image || "";
+        if (!src) return null;
+        return { key: `${card.id}-${variant}`, card, variant, src } satisfies CardDisplayItem;
+      })
+      .filter(Boolean) as CardDisplayItem[];
+  }, [catalog, owned]);
+
+  const wishlistDisplays = useMemo(() => {
+    if (!catalog || wishlist.length === 0) return [];
+    const wishSet = new Set(wishlist);
+    const cards = catalog.filter((c) => wishSet.has(c.id));
+    return cards
+      .map((card) => {
+        const variant = (card.trained_file || card.trained_image ? "trained" : "untrained") as "trained" | "untrained";
+        const src = card.trained_file || card.trained_image || card.untrained_file || card.untrained_image || "";
+        if (!src) return null;
+        return { key: `${card.id}-${variant}`, card, variant, src } satisfies CardDisplayItem;
+      })
+      .filter(Boolean) as CardDisplayItem[];
+  }, [catalog, wishlist]);
+
+  const bandProgressList = useMemo(() => {
+    if (!catalog) return [];
+    return BAND_THEMES.map((band) => {
+      const bandCards = catalog.filter(
+        (c) => c.band_folder === band.folder || c.band === band.name
+      );
+      return {
+        band,
+        stats: getStats(bandCards),
+      };
+    });
+  }, [catalog, getStats]);
+
+  const totalCatalogStats = useMemo(() => (catalog ? getStats(catalog) : null), [catalog, getStats]);
 
   const favoriteSongs = useMemo(() => {
     if (!songs || favoriteIds.length === 0) return [];
@@ -403,6 +448,26 @@ export function FavoritesPageView() {
               <button
                 type="button"
                 role="tab"
+                aria-selected={tab === "owned"}
+                className={cn("favorites-tabs__btn", tab === "owned" && "is-active")}
+                onClick={() => setTab("owned")}
+              >
+                {locale === "en" ? "Owned" : locale === "ja" ? "所持図鑑" : "已拥有图鉴"}
+                <span>{ownedCount}</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === "wishlist"}
+                className={cn("favorites-tabs__btn", tab === "wishlist" && "is-active")}
+                onClick={() => setTab("wishlist")}
+              >
+                {locale === "en" ? "Wishlist" : locale === "ja" ? "欲しいもの" : "心愿单"}
+                <span>{wishlistCount}</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
                 aria-selected={tab === "songs"}
                 className={cn("favorites-tabs__btn", tab === "songs" && "is-active")}
                 onClick={() => setTab("songs")}
@@ -432,7 +497,132 @@ export function FavoritesPageView() {
             ) : null}
           </div>
 
-          {totalCount === 0 ? (
+          {tab === "owned" ? (
+            <div className="collection-board">
+              {totalCatalogStats ? (
+                <GlassPanel className="collection-overview mb-8 p-6">
+                  <div className="collection-overview__head">
+                    <div>
+                      <h3 className="collection-overview__title">
+                        {locale === "en" ? "Museum Collection Completion" : locale === "ja" ? "全バンド図鑑コンプリート率" : "全乐队图鉴收集总览"}
+                      </h3>
+                      <p className="collection-overview__sub">
+                        {locale === "en"
+                          ? `${totalCatalogStats.owned} of ${totalCatalogStats.total} cards owned (${totalCatalogStats.percent}%)`
+                          : locale === "ja"
+                            ? `全 ${totalCatalogStats.total} 枚中 ${totalCatalogStats.owned} 枚所持（${totalCatalogStats.percent}%）`
+                            : `已收集 ${totalCatalogStats.owned} / ${totalCatalogStats.total} 张卡面（总进度 ${totalCatalogStats.percent}%）`}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="collection-band-grid">
+                    {bandProgressList.map(({ band, stats }) => (
+                      <div
+                        key={band.slug}
+                        className="collection-band-row"
+                        style={{ ["--progress-accent" as string]: band.colors.primary }}
+                      >
+                        <div className="collection-band-row__meta">
+                          <span>{getBandName(band, locale)}</span>
+                          <b>
+                            {stats.owned}/{stats.total} · {stats.percent}%
+                          </b>
+                        </div>
+                        <div className="collection-progress-card__track">
+                          <div
+                            className="collection-progress-card__fill"
+                            style={{ width: `${stats.percent}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </GlassPanel>
+              ) : null}
+
+              {ownedDisplays.length === 0 ? (
+                <GlassPanel className="favorites-empty cute-empty p-10 text-center">
+                  <div className="cute-empty__doodle cute-empty__doodle--star" aria-hidden />
+                  <p className="cute-empty__title">
+                    {locale === "en" ? "No owned cards marked yet" : locale === "ja" ? "所持カードはまだありません" : "还没有标记已拥有的卡面"}
+                  </p>
+                  <p className="cute-empty__hint">
+                    {locale === "en"
+                      ? "Tap the check icon on any card to track your collection progress."
+                      : locale === "ja"
+                        ? "カード右上のチェックボタンで所持図鑑に登録できます。"
+                        : "在任意乐队或角色卡面墙点击绿色勾选按钮，即可记录已拥有卡面并统计收集进度。"}
+                  </p>
+                  <div className="mt-8">
+                    <GlassButton href="/bands/">{t("hero.explore")}</GlassButton>
+                  </div>
+                </GlassPanel>
+              ) : (
+                <ul className="card-gallery-grid">
+                  {ownedDisplays.slice(0, visible).map((item, i) => (
+                    <CardGalleryItem
+                      key={item.key}
+                      item={item}
+                      index={i}
+                      themeColor={resolveFavoriteBand(item)?.colors.primary ?? "#10b981"}
+                      highlight={false}
+                      disableAnchorId
+                      onClick={() => setLightbox(item)}
+                    />
+                  ))}
+                </ul>
+              )}
+              {visible < ownedDisplays.length ? (
+                <div className="mt-10 flex justify-center">
+                  <GlassButton variant="ghost" onClick={() => setVisible(visible + 24)}>
+                    {t("card.loadMore")}
+                  </GlassButton>
+                </div>
+              ) : null}
+            </div>
+          ) : tab === "wishlist" ? (
+            wishlistDisplays.length === 0 ? (
+              <GlassPanel className="favorites-empty cute-empty p-10 text-center">
+                <div className="cute-empty__doodle cute-empty__doodle--star" aria-hidden />
+                <p className="cute-empty__title">
+                  {locale === "en" ? "Your wishlist is empty" : locale === "ja" ? "欲しいものリストは空です" : "心愿单还是空的"}
+                </p>
+                <p className="cute-empty__hint">
+                  {locale === "en"
+                    ? "Tap the star icon on any card you want to pull next!"
+                    : locale === "ja"
+                      ? "欲しいカードの星アイコンを押してリストに追加しよう！"
+                      : "点击任意卡面的金色星星按钮，把最想抽到的梦中情卡加入心愿单吧！"}
+                </p>
+                <div className="mt-8">
+                  <GlassButton href="/bands/">{t("hero.explore")}</GlassButton>
+                </div>
+              </GlassPanel>
+            ) : (
+              <>
+                <ul className="card-gallery-grid">
+                  {wishlistDisplays.slice(0, visible).map((item, i) => (
+                    <CardGalleryItem
+                      key={item.key}
+                      item={item}
+                      index={i}
+                      themeColor={resolveFavoriteBand(item)?.colors.primary ?? "#f59e0b"}
+                      highlight={false}
+                      disableAnchorId
+                      onClick={() => setLightbox(item)}
+                    />
+                  ))}
+                </ul>
+                {visible < wishlistDisplays.length ? (
+                  <div className="mt-10 flex justify-center">
+                    <GlassButton variant="ghost" onClick={() => setVisible(visible + 24)}>
+                      {t("card.loadMore")}
+                    </GlassButton>
+                  </div>
+                ) : null}
+              </>
+            )
+          ) : totalCount === 0 ? (
             <GlassPanel className="favorites-empty cute-empty p-12 text-center">
               <div className="cute-empty__doodle cute-empty__doodle--heart" aria-hidden />
               <p className="cute-empty__title">{t("favorites.empty")}</p>
@@ -656,7 +846,7 @@ export function FavoritesPageView() {
 
       <CardDetailModal
         item={lightbox}
-        items={filteredCards}
+        items={tab === "owned" ? ownedDisplays : tab === "wishlist" ? wishlistDisplays : filteredCards}
         onSelectItem={setLightbox}
         onClose={() => setLightbox(null)}
         themeColor={detailAccent}

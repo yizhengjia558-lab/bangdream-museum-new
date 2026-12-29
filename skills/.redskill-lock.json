@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "skills": {
+    "ui-ux-pro-maxv1": {
+      "name": "ui-ux-pro-maxv1",
+      "version": "1.0.0",
+      "source": "redskill",
+      "install_dir": "C:\\Users\\27999\\Projects\\bangdream-museum-new\\skills\\ui-ux-pro-maxv1",
+      "installed_at": "1796448645459",
+      "sha256": "a92eeffedebb7f6ce3b7950fc6bb246e6ca74833794646d222a4d5c277092d72"
+    },
+    "awesome-design-md": {
+      "name": "awesome-design-md",
+      "version": "1.0.0",
+      "source": "redskill",
+      "install_dir": "C:\\Users\\27999\\Projects\\bangdream-museum-new\\skills\\awesome-design-md",
+      "installed_at": "1796449650432",
+      "sha256": "ec83f3d9968c4aab782851356f6a27d3550e36a897400ca12bff8f146a3f4978"
+    },
+    "hallmarkv1": {
+      "name": "hallmarkv1",
+      "version": "1.0.0",
+      "source": "redskill",
+      "install_dir": "C:\\Users\\27999\\Projects\\bangdream-museum-new\\skills\\hallmarkv1",
+      "installed_at": "1796449652194",
+      "sha256": "4572de8bad8c869de348a2867cb1f2d07cd75f8da734d93ab9390e6c6318819c"
+    },
+    "unslop": {
+      "name": "unslop",
+      "version": "1.0.0",
+      "source": "redskill",
+      "install_dir": "C:\\Users\\27999\\Projects\\bangdream-museum-new\\skills\\unslop",
+      "installed_at": "1796449653615",
+      "sha256": "ffe3de9bcc0c0fbf8a2aef722e5cf469037fbaf3d02fa03b728390a8bd894733"
+    }
+  }
+}

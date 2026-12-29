@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { expandCardDisplays } from "@/lib/cards";
 import { CharacterCardArchive } from "@/components/characters/CharacterCardArchive";
+import { CollectionProgressBar } from "@/components/collection/CollectionProgressBar";
 import { CardGalleryItem } from "@/components/cards/CardGalleryItem";
 import { CharacterHero } from "@/components/characters/CharacterHero";
 import { CharacterVoiceActorSection } from "@/components/characters/CharacterVoiceActorSection";
@@ -11,6 +12,7 @@ import { CharacterHotCards } from "@/components/characters/CharacterHotCards";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BandBackButton } from "@/components/bands/BandBackButton";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { getCharacterName } from "@/lib/i18n/display";
 import type { CharacterData, CharacterSummary } from "@/lib/data-types";
 import type { BandTheme } from "@/lib/themes";
 import { assetUrl } from "@/lib/utils";
@@ -28,7 +30,8 @@ export function CharacterPageView({
   fallbackHref: string;
   bandMembers?: CharacterSummary[];
 }) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const displayName = getCharacterName(character, locale);
   const displays = useMemo(() => expandCardDisplays(character.cards), [character.cards]);
   const [visible, setVisible] = useState(16);
   const [highlightKey, setHighlightKey] = useState<string | null>(null);
@@ -160,6 +163,17 @@ export function CharacterPageView({
       >
         <div className="relative page-container">
           <SectionHeading title={t("character.archive")} subtitle={t("character.archiveSubtitle")} />
+          <CollectionProgressBar
+            cards={character.cards}
+            accent={primary}
+            scopeLabel={
+              locale === "en"
+                ? `${displayName} Card Collection`
+                : locale === "ja"
+                  ? `${displayName} カード所持率`
+                  : `${displayName} 个人图鉴收集度`
+            }
+          />
           <CharacterCardArchive
             cards={character.cards}
             themeColor={primary}

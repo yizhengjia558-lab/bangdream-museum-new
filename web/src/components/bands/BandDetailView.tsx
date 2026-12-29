@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { BandMemberStrip } from "@/components/bands/BandMemberStrip";
 import { CardGallery } from "@/components/cards/CardGallery";
+import { CollectionProgressBar } from "@/components/collection/CollectionProgressBar";
 import { BandHotCharacters } from "@/components/bands/BandHotCharacters";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BandLogo } from "@/components/ui/BandLogo";
@@ -174,6 +175,17 @@ export function BandDetailView({
       <section className="page-section relative py-16 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:py-20 sm:pb-[calc(8rem+env(safe-area-inset-bottom))]">
         <div className="relative page-container">
           <SectionHeading title={t("band.gallery")} subtitle={t("band.gallerySubtitle")} />
+          <CollectionProgressBar
+            cards={allCards}
+            accent={band.colors.primary}
+            scopeLabel={
+              locale === "en"
+                ? `${bandName} Collection Progress`
+                : locale === "ja"
+                  ? `${bandName} 図鑑コンプリート率`
+                  : `${bandName} 图鉴收集进度`
+            }
+          />
           <CardGallery cards={allCards} themeColor={band.colors.primary} members={band.members} />
         </div>
       </section>

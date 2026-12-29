@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { FavoritesProvider } from "@/components/favorites/FavoritesProvider";
+import { CollectionProvider } from "@/components/collection/CollectionProvider";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { GlobalSearchProvider } from "@/components/search/GlobalSearchProvider";
 import { DocumentLocale } from "@/components/i18n/DocumentLocale";
@@ -59,18 +60,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <VisitTracker />
           <GlobalSearchProvider>
             <FavoritesProvider>
-              <MusicPlayerProvider>
-                <ThemeProvider>
-                  <SmoothScroll>
-                    <ScrollToTopButton />
-                    <SiteHeader />
-                    <main className="relative flex-1">{children}</main>
-                    <SiteFooter />
-                    <MusicPlayerDock />
-                    <MobileBottomNav />
-                  </SmoothScroll>
-                </ThemeProvider>
-              </MusicPlayerProvider>
+              <CollectionProvider>
+                <MusicPlayerProvider>
+                  <ThemeProvider>
+                    <SmoothScroll>
+                      <ScrollToTopButton />
+                      <SiteHeader />
+                      <main className="relative flex-1">{children}</main>
+                      <SiteFooter />
+                      <MusicPlayerDock />
+                      <MobileBottomNav />
+                    </SmoothScroll>
+                  </ThemeProvider>
+                </MusicPlayerProvider>
+              </CollectionProvider>
             </FavoritesProvider>
           </GlobalSearchProvider>
         </LocaleProvider>

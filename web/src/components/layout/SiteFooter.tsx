@@ -14,7 +14,8 @@ export function SiteFooter() {
     { href: "/costumes/", label: t("nav.costumes") },
     { href: "/events/", label: t("nav.events") },
     { href: "/formation/", label: "乐队编成" },
-    { href: "/gacha/", label: t("nav.gacha") },
+    { href: "/stamps/", label: "协力表情包" },
+    { href: "/comics/", label: "四格漫画" },
     { href: "/championship/", label: t("nav.championship") },
     { href: "/favorites/", label: t("nav.favorites") },
   ];

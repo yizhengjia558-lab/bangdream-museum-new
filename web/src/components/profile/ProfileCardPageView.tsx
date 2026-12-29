@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSPropert
 import Link from "next/link";
 import { BandBackButton } from "@/components/bands/BandBackButton";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
+import { useCollection } from "@/components/collection/CollectionProvider";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { useMusicPlayer } from "@/components/music/MusicPlayerProvider";
 import { useTheme } from "@/components/theme/ThemeProvider";
@@ -16,14 +17,13 @@ import { cn } from "@/lib/utils";
 
 const PROFILE_STORAGE_KEY = "bd-profile-card-v1";
 const FORMATION_STORAGE_KEY = "bd-formations-v1";
-const GACHA_STORAGE_KEY = "bd-gacha-stats-v1";
 
 const BACKUP_KEYS = [
   "bd-favorites-v2",
   "bd-favorites-v1",
+  "bd-collection-v1",
   "bd-music-favorites-v1",
   "bd-formations-v1",
-  "bd-gacha-stats-v1",
   "bd-birthday-wishes-v1",
   "bd-profile-card-v1",
   "bd-theme",
@@ -96,6 +96,7 @@ export function ProfileCardPageView() {
   const { locale } = useLocale();
   const { theme, oshiBand } = useTheme();
   const { count: favCardCount } = useFavorites();
+  const { ownedCount, wishlistCount } = useCollection();
   const { favoriteIds: favSongIds } = useMusicPlayer();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -104,7 +105,6 @@ export function ProfileCardPageView() {
   const [catalog, setCatalog] = useState<CardData[] | null>(null);
   const [mainDeckIds, setMainDeckIds] = useState<Array<string | null>>([]);
   const [mainDeckName, setMainDeckName] = useState("");
-  const [gachaStats, setGachaStats] = useState({ total: 0, s5: 0, s4: 0 });
   const [exporting, setExporting] = useState(false);
   const [toast, setToast] = useState("");
 
@@ -149,20 +149,6 @@ export function ProfileCardPageView() {
           const deck = parsed.decks?.[idx] ?? parsed.decks?.[0];
           if (deck?.cardIds) setMainDeckIds(deck.cardIds.slice(0, 5));
           if (deck?.name) setMainDeckName(deck.name);
-        }
-      } catch {
-        /* ignore */
-      }
-
-      try {
-        const rawGacha = localStorage.getItem(GACHA_STORAGE_KEY);
-        if (rawGacha) {
-          const parsed = JSON.parse(rawGacha) as { total?: number; s5?: number; s4?: number };
-          setGachaStats({
-            total: parsed.total ?? 0,
-            s5: parsed.s5 ?? 0,
-            s4: parsed.s4 ?? 0,
-          });
         }
       } catch {
         /* ignore */
@@ -310,8 +296,8 @@ export function ProfileCardPageView() {
       const stats = [
         { label: "收藏卡面", value: `${favCardCount}` },
         { label: "收藏曲目", value: `${favSongIds.length}` },
-        { label: "模拟抽卡", value: `${gachaStats.total} 抽` },
-        { label: "出货 5★/4★", value: `${gachaStats.s5} / ${gachaStats.s4}` },
+        { label: "已拥有图鉴", value: `${ownedCount} 张` },
+        { label: "心愿单", value: `${wishlistCount} 张` },
       ];
       const statGap = 16;
       const statW = (W - pad * 2 - 72 - statGap * (stats.length - 1)) / stats.length;
@@ -547,14 +533,12 @@ export function ProfileCardPageView() {
                     <strong>{favSongIds.length}</strong>
                   </div>
                   <div className="profile-card__stat">
-                    <span>模拟抽卡</span>
-                    <strong>{gachaStats.total}</strong>
+                    <span>已拥有图鉴</span>
+                    <strong>{ownedCount}</strong>
                   </div>
                   <div className="profile-card__stat">
-                    <span>5★ / 4★</span>
-                    <strong>
-                      {gachaStats.s5}/{gachaStats.s4}
-                    </strong>
+                    <span>心愿单</span>
+                    <strong>{wishlistCount}</strong>
                   </div>
                 </div>
 
@@ -706,7 +690,7 @@ export function ProfileCardPageView() {
               <div className="profile-panel">
                 <h2 className="profile-panel__title">全站存档一键备份与恢复</h2>
                 <p className="profile-panel__desc">
-                  打包导出你在本站的全部收藏卡面、收藏歌曲、40 组乐队编成、抽卡统计、生日祝福与个人名片设置，换手机或清缓存也不怕丢数据。
+                  打包导出你在本站的全部收藏卡面、已拥有图鉴与心愿单、收藏歌曲、40 组乐队编成、生日祝福与个人名片设置，换手机或清缓存也不怕丢数据。
                 </p>
                 <div className="profile-backup-actions">
                   <button

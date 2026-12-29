@@ -94,15 +94,34 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
             <span className="home-quick-hub__go" aria-hidden>→</span>
           </Link>
 
-          <Link href="/gacha/" className="home-quick-hub__card home-quick-hub__card--gacha">
+          <Link href="/stamps/" className="home-quick-hub__card home-quick-hub__card--stamps">
             <span className="home-quick-hub__icon" aria-hidden>
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2.4l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 16.5l-5.6 3.1 1.2-6.3L3 9l6.3-.8L12 2.4Z" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+                <circle cx="9.5" cy="11.5" r="1" fill="currentColor" stroke="none" />
+                <circle cx="14.5" cy="11.5" r="1" fill="currentColor" stroke="none" />
+                <path d="M9.5 14.5c.8.8 1.6 1.2 2.5 1.2s1.7-.4 2.5-1.2" />
               </svg>
             </span>
             <span className="home-quick-hub__copy">
-              <strong>{t("nav.gacha")}</strong>
-              <span>{locale === "en" ? "10× pull simulator with DreamFes 2× rate" : locale === "ja" ? "ドリフェス2倍・10連ガチャ体験" : "模拟十连抽卡 · Fes 双倍池与一键收藏"}</span>
+              <strong>{locale === "en" ? "Multi-Live Stamps" : locale === "ja" ? "スタンプ図鑑" : "协力表情包"}</strong>
+              <span>{locale === "en" ? "840+ chibi chat stickers · one-click PNG save" : locale === "ja" ? "全840種以上のスタンプ閲覧・ワンクリック保存" : "840+ 游戏协力 Q 版贴纸 · 按角色筛选一键存图"}</span>
+            </span>
+            <span className="home-quick-hub__go" aria-hidden>→</span>
+          </Link>
+
+          <Link href="/comics/" className="home-quick-hub__card home-quick-hub__card--comics">
+            <span className="home-quick-hub__icon" aria-hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="8" height="8" rx="2" />
+                <rect x="13" y="3" width="8" height="8" rx="2" />
+                <rect x="3" y="13" width="8" height="8" rx="2" />
+                <rect x="13" y="13" width="8" height="8" rx="2" />
+              </svg>
+            </span>
+            <span className="home-quick-hub__copy">
+              <strong>{locale === "en" ? "4-Koma & Loading Art" : locale === "ja" ? "4コマ・1コマ漫画" : "官方四格漫画"}</strong>
+              <span>{locale === "en" ? "620+ official 4-koma & loading illustrations" : locale === "ja" ? "公式4コマ＆ローディング1コマ画廊" : "620+ 官方四格与一格加载图 · 支持中/日版翻页阅读"}</span>
             </span>
             <span className="home-quick-hub__go" aria-hidden>→</span>
           </Link>

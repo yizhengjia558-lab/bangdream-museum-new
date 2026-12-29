@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { CardDetailExhibitStrip } from "@/components/cards/CardDetailExhibitStrip";
 import { CardFavoriteButton } from "@/components/cards/CardFavoriteButton";
+import { CardCollectionButtons } from "@/components/collection/CardCollectionButtons";
 import { CardPaletteBackground } from "@/components/cards/CardPaletteBackground";
 import { CardLive2DViewer } from "@/components/cards/CardLive2DViewer";
 import { KirafesDynamicStage } from "@/components/cards/KirafesDynamicStage";
@@ -513,6 +514,7 @@ export function CardDetailModal({
                     <CardDetailExhibitStrip card={item.card} />
 
                     <div className="card-detail-action-row">
+                      <CardCollectionButtons cardId={item.card.id} mode="labeled" />
                       {availability.both && !showKirafesDynamic ? (
                         <button
                           type="button"
