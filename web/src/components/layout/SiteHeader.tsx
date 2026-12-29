@@ -143,6 +143,7 @@ export function SiteHeader() {
                     <Link
                       key={item.href}
                       href={item.href}
+                      prefetch={false}
                       role="menuitem"
                       className={cn("mobile-more-sheet__link", active && "is-active")}
                       aria-current={active ? "page" : undefined}
@@ -164,6 +165,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={false}
                   className={cn(
                     "global-header-link console-dock__key relative px-2.5 py-2 font-[family-name:var(--font-subtitle-active)] text-[11px] sm:px-3 sm:text-[12px]",
                     active && "global-header-link--active console-dock__key--active"

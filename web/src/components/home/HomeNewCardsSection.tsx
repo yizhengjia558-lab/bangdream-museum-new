@@ -157,7 +157,6 @@ function NewCardTile({
             alt={ariaHidden ? "" : cardName}
             fill
             variant="mobile"
-            priority={index < 2}
             className="home-new-cards__image object-cover"
           />
           <span className="home-new-cards__shine" aria-hidden />

@@ -113,7 +113,6 @@ function HomeBandCard({
               alt=""
               fill
               variant="mobile"
-              priority={index < 1}
               className="band-showcase-bg-img object-cover object-center"
             />
           ) : (
@@ -131,10 +130,8 @@ function HomeBandCard({
                   src={representative.portrait || representative.standing}
                   alt={band.name}
                   fill
-                  variant="full"
-                  progressive
+                  variant="mobile"
                   className="card-image object-cover object-center"
-                  priority={index < 1}
                 />
               </div>
             ) : null}

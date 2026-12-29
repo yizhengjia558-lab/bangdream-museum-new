@@ -93,6 +93,7 @@ export function MobileBottomNav() {
           <Link
             key={item.href}
             href={item.href}
+            prefetch={false}
             className={cn("mobile-bottom-nav__item", active && "mobile-bottom-nav__item--active")}
             aria-current={active ? "page" : undefined}
           >

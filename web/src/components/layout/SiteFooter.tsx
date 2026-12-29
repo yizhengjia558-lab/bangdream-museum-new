@@ -33,7 +33,7 @@ export function SiteFooter() {
 
         <nav className="site-footer__nav" aria-label={t("footer.title")}>
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="site-footer__link">
+            <Link key={link.href} href={link.href} prefetch={false} className="site-footer__link">
               {link.label}
             </Link>
           ))}

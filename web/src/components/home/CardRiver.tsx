@@ -47,7 +47,6 @@ export function CardRiver({
                   alt=""
                   fill
                   variant="mobile"
-                  priority={index < 2}
                   className="object-cover"
                 />
               </div>

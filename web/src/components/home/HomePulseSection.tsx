@@ -80,7 +80,7 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
     <section className="home-pulse home-pulse--console page-section relative pt-2 pb-6 lg:pt-4 lg:pb-8">
       <div className="relative page-container">
         <div className="home-quick-hub">
-          <Link href={`/events/?server=${server}`} className="home-quick-hub__card home-quick-hub__card--events">
+          <Link href={`/events/?server=${server}`} prefetch={false} className="home-quick-hub__card home-quick-hub__card--events">
             <span className="home-quick-hub__icon" aria-hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="5" width="18" height="16" rx="3" />
@@ -94,7 +94,7 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
             <span className="home-quick-hub__go" aria-hidden>→</span>
           </Link>
 
-          <Link href="/stamps/" className="home-quick-hub__card home-quick-hub__card--stamps">
+          <Link href="/stamps/" prefetch={false} className="home-quick-hub__card home-quick-hub__card--stamps">
             <span className="home-quick-hub__icon" aria-hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
@@ -110,7 +110,7 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
             <span className="home-quick-hub__go" aria-hidden>→</span>
           </Link>
 
-          <Link href="/comics/" className="home-quick-hub__card home-quick-hub__card--comics">
+          <Link href="/comics/" prefetch={false} className="home-quick-hub__card home-quick-hub__card--comics">
             <span className="home-quick-hub__icon" aria-hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="3" width="8" height="8" rx="2" />
