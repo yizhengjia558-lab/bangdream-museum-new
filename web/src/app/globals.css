@@ -14035,20 +14035,18 @@ html[data-oshi-band] .music-player-mini {
   white-space: nowrap;
 }
 
-/* Soft Cream Card River Rail */
+/* Soft Cream Card River Rail — transparent so global all-band emblem wallpaper shines through */
 .hero-river-strip--console {
-  background: var(--cd-cream);
-  background-image: radial-gradient(var(--cd-dot-pink) 1.5px, transparent 1.5px);
-  background-size: 18px 18px;
+  background: transparent;
+  background-image: none;
   border-bottom: 2px solid var(--cd-line);
   padding: 0.9rem 0;
 }
 
 /* ── 3. Chapter 02: Soft Sky Activity & Birthday Pins ── */
 .home-pulse--console {
-  background-color: var(--cd-sky);
-  background-image: radial-gradient(var(--cd-dot-sky) 1.5px, transparent 1.5px);
-  background-size: 18px 18px;
+  background-color: transparent;
+  background-image: none;
   color: var(--cd-ink);
   border-bottom: 2px solid var(--cd-sky-line);
   padding-top: 3rem !important;
@@ -14169,9 +14167,8 @@ html[data-oshi-band] .music-player-mini {
 
 /* ── 4. Chapter 03: Warm Cream New Cards Showcase ── */
 .home-new-cards--console {
-  background: var(--cd-cream);
-  background-image: radial-gradient(var(--cd-dot-pink) 1.5px, transparent 1.5px);
-  background-size: 18px 18px;
+  background: transparent;
+  background-image: none;
   color: var(--cd-ink);
   padding-top: 3.5rem !important;
   padding-bottom: 3.5rem !important;
@@ -14196,7 +14193,7 @@ html[data-oshi-band] .music-player-mini {
 
 /* ── 5. Chapter 04: Alternating Bright Band Booklet Chapters ── */
 .home-bands-section--console {
-  background: var(--cd-card);
+  background: transparent;
   color: var(--cd-ink);
   padding-top: 4rem !important;
   padding-bottom: 5rem !important;
@@ -20260,8 +20257,8 @@ textarea:focus-visible {
   gap: 4.5rem;
   transform: rotate(-10deg);
   pointer-events: none;
-  opacity: 0.13;
-  filter: saturate(0.88) contrast(0.95);
+  opacity: 0.16;
+  filter: saturate(0.92) contrast(0.96);
   transition: opacity var(--theme-transition), filter var(--theme-transition);
   -webkit-mask-image: radial-gradient(
     ellipse 90% 85% at 50% 45%,
@@ -20278,8 +20275,8 @@ textarea:focus-visible {
 }
 
 [data-theme="dark"] .bd-page-bg__emblems {
-  opacity: 0.105;
-  filter: saturate(1.08) brightness(1.06);
+  opacity: 0.14;
+  filter: saturate(1.1) brightness(1.08);
 }
 
 /* Band/Character detail pages already render their own single-band emblem backdrop */
