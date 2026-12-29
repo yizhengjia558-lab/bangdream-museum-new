@@ -22,8 +22,6 @@ export function SiteHeader() {
 
   const MOBILE_EXTRA = [
     { href: "/formation/", label: locale === "en" ? "Formation" : locale === "ja" ? "バンド編成" : "编成", match: (p: string) => p.startsWith("/formation") },
-    { href: "/studio/", label: locale === "en" ? "Stage Studio" : locale === "ja" ? "5人撮影" : "舞台合影", match: (p: string) => p.startsWith("/studio") },
-    { href: "/profile/", label: locale === "en" ? "Profile Card" : locale === "ja" ? "名刺作成" : "邦邦名片", match: (p: string) => p.startsWith("/profile") },
     { href: "/stamps/", label: locale === "en" ? "Stamps" : locale === "ja" ? "スタンプ" : "协力表情包", match: (p: string) => p.startsWith("/stamps") },
     { href: "/comics/", label: locale === "en" ? "4-Koma" : locale === "ja" ? "4コマ漫画" : "四格漫画", match: (p: string) => p.startsWith("/comics") },
     { href: "/events/", label: t("nav.events"), match: (p: string) => p.startsWith("/events") },

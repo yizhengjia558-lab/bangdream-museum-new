@@ -125,35 +125,6 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
             </span>
             <span className="home-quick-hub__go" aria-hidden>→</span>
           </Link>
-
-          <Link href="/profile/" className="home-quick-hub__card home-quick-hub__card--profile">
-            <span className="home-quick-hub__icon" aria-hidden>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="4" width="18" height="16" rx="3" />
-                <circle cx="9" cy="11" r="2.5" />
-                <path d="M14.5 9.5h4M14.5 13h3M6.5 17c.8-1.6 2-2.2 2.5-2.2s1.7.6 2.5 2.2" />
-              </svg>
-            </span>
-            <span className="home-quick-hub__copy">
-              <strong>{locale === "en" ? "Oshi Profile Card" : locale === "ja" ? "プロフィール名刺" : "我的邦邦名片"}</strong>
-              <span>{locale === "en" ? "Export portrait/landscape fan card & full backup" : locale === "ja" ? "横縦プロフィール画像生成＆データバックアップ" : "横竖版高清应援名片生成 · 全站存档一键备份"}</span>
-            </span>
-            <span className="home-quick-hub__go" aria-hidden>→</span>
-          </Link>
-
-          <Link href="/studio/" className="home-quick-hub__card home-quick-hub__card--studio">
-            <span className="home-quick-hub__icon" aria-hidden>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 7h3l2-2h6l2 2h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Z" />
-                <circle cx="12" cy="13" r="3.5" />
-              </svg>
-            </span>
-            <span className="home-quick-hub__copy">
-              <strong>{locale === "en" ? "5-Member Stage Studio" : locale === "ja" ? "5人ステージ撮影" : "5人舞台合影工坊"}</strong>
-              <span>{locale === "en" ? "Mix Live2D & Chibis on one live stage + snapshot" : locale === "ja" ? "Live2D＆ちびキャラ5人集合ステージ撮影" : "5位角色同台合影 · 每人可切换 Live2D 与编成同款 Q版"}</span>
-            </span>
-            <span className="home-quick-hub__go" aria-hidden>→</span>
-          </Link>
         </div>
 
         <div className="home-pulse__server-bar">
