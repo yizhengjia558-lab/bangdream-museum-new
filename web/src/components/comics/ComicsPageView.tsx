@@ -25,13 +25,13 @@ interface ComicEntry {
 type ComicServer = "cn" | "tw" | "jp" | "en" | "kr";
 
 function getComicCandidates(comic: ComicEntry, server: "cn" | "jp"): string[] {
-  const folder = comic.type === "4koma" ? "comic_fourframe_rip" : "comic_singleframe_rip";
+  const folder = comic.type === "4koma" ? "comic_fourframe" : "comic_singleframe";
   const order: ComicServer[] =
     server === "cn" ? ["cn", "tw", "jp", "en", "kr"] : ["jp", "cn", "tw", "en", "kr"];
   const urls: string[] = [];
   for (const srv of order) {
     if (comic.servers[srv]) {
-      urls.push(`https://bestdori.com/assets/${srv}/comic/${folder}/${comic.bundle}.png`);
+      urls.push(`https://bestdori.com/assets/${srv}/comic/${folder}/${comic.bundle}_rip/${comic.bundle}.png`);
     }
   }
   return urls;
