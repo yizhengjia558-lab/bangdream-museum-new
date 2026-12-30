@@ -6,6 +6,10 @@ import { BandMemberStrip } from "@/components/bands/BandMemberStrip";
 import { CardGallery } from "@/components/cards/CardGallery";
 import { CollectionProgressBar } from "@/components/collection/CollectionProgressBar";
 import { BandHotCharacters } from "@/components/bands/BandHotCharacters";
+import {
+  BandChronicleTimeline,
+  type ChronicleEventItem,
+} from "@/components/bands/BandChronicleTimeline";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BandLogo } from "@/components/ui/BandLogo";
 import { BandBackButton } from "@/components/bands/BandBackButton";
@@ -22,8 +26,10 @@ import type { BandTheme } from "@/lib/themes";
 
 export function BandDetailView({
   band,
+  chronicleEvents = [],
 }: {
   band: BandTheme & { members: CharacterData[] };
+  chronicleEvents?: ChronicleEventItem[];
 }) {
   const { t, locale } = useLocale();
   const { playSong, current, playing } = useMusicPlayer();
@@ -171,6 +177,28 @@ export function BandDetailView({
           </p>
         </div>
       </section>
+
+      {chronicleEvents.length > 0 ? (
+        <section className="page-section relative py-14 sm:py-16">
+          <div className="relative page-container">
+            <SectionHeading
+              title={locale === "en" ? `${bandName} Event Chronicle` : locale === "ja" ? `${bandName} イベント年表` : `${bandName} 历代活动时间轴`}
+              subtitle={
+                locale === "en"
+                  ? `Chronological archive of ${chronicleEvents.length} events featuring ${bandName}.`
+                  : locale === "ja"
+                    ? `${bandName} メンバーが参加した歴代イベント ${chronicleEvents.length} 件。`
+                    : `按时间线回顾 ${bandName} 参与的 ${chronicleEvents.length} 期历代活动与箱活里程碑。`
+              }
+            />
+            <BandChronicleTimeline
+              events={chronicleEvents}
+              lockedBandSlug={band.slug}
+              accentColor={band.colors.primary}
+            />
+          </div>
+        </section>
+      ) : null}
 
       <section className="page-section relative py-16 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:py-20 sm:pb-[calc(8rem+env(safe-area-inset-bottom))]">
         <div className="relative page-container">

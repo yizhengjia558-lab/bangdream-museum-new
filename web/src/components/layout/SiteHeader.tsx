@@ -21,8 +21,11 @@ export function SiteHeader() {
   const favoriteCount = cardFavoriteCount + favoriteIds.length;
 
   const MOBILE_EXTRA = [
-    { href: "/formation/", label: locale === "en" ? "Formation" : locale === "ja" ? "バンド編成" : "编成", match: (p: string) => p.startsWith("/formation") },
-    { href: "/stamps/", label: locale === "en" ? "Stamps" : locale === "ja" ? "スタンプ" : "协力表情包", match: (p: string) => p.startsWith("/stamps") },
+    {
+      href: "/ranking/",
+      label: locale === "en" ? "Tiering Hub" : locale === "ja" ? "ランキング" : "冲榜中心",
+      match: (p: string) => p.startsWith("/ranking") || p.startsWith("/formation") || p.startsWith("/stamps"),
+    },
     { href: "/comics/", label: locale === "en" ? "4-Koma" : locale === "ja" ? "4コマ漫画" : "四格漫画", match: (p: string) => p.startsWith("/comics") },
     { href: "/events/", label: t("nav.events"), match: (p: string) => p.startsWith("/events") },
     {
@@ -38,7 +41,11 @@ export function SiteHeader() {
     { href: "/bands/", label: t("nav.bands"), match: (p: string) => p.startsWith("/bands") },
     { href: "/music/", label: t("nav.music"), match: (p: string) => p.startsWith("/music") },
     { href: "/costumes/", label: t("nav.costumes"), match: (p: string) => p.startsWith("/costumes") },
-    { href: "/formation/", label: locale === "en" ? "Formation" : locale === "ja" ? "編成" : "编成", match: (p: string) => p.startsWith("/formation") },
+    {
+      href: "/ranking/",
+      label: locale === "en" ? "Tiering" : locale === "ja" ? "ランキング" : "冲榜",
+      match: (p: string) => p.startsWith("/ranking") || p.startsWith("/formation") || p.startsWith("/stamps"),
+    },
     {
       href: "/championship/",
       label: t("nav.championship"),

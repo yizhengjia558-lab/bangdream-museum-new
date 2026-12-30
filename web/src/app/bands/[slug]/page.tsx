@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { getBandWithMembers } from "@/lib/data-server";
+import { getChronicleEvents } from "@/lib/chronicle";
 import { BAND_THEMES, OTHER_BAND_REDIRECTS } from "@/lib/themes";
 import { BandDetailView } from "@/components/bands/BandDetailView";
 
@@ -18,5 +19,6 @@ export default async function BandDetailPage({ params }: { params: Promise<{ slu
   const band = getBandWithMembers(slug);
   if (!band) notFound();
 
-  return <BandDetailView band={band} />;
+  const chronicleEvents = getChronicleEvents(band.slug);
+  return <BandDetailView band={band} chronicleEvents={chronicleEvents} />;
 }

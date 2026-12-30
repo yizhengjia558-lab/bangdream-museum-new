@@ -373,7 +373,7 @@ function StageChibiStand({
   );
 }
 
-export function FormationPageView() {
+export function FormationPageView({ embedded = false }: { embedded?: boolean } = {}) {
   const { locale, t } = useLocale();
   const [catalog, setCatalog] = useState<CardData[] | null>(null);
   const [songs, setSongs] = useState<SongData[]>([]);
@@ -893,11 +893,11 @@ export function FormationPageView() {
         <span className="gbp-form-bg__floor" />
       </div>
 
-      <section className="page-section relative z-10 pt-20 pb-14 sm:pt-24 sm:pb-16">
+      <section className={cn("page-section relative z-10", embedded ? "pt-2 pb-14" : "pt-20 pb-14 sm:pt-24 sm:pb-16")}>
         <div className="gbp-form-shell">
           {/* Game Top Left Title Ribbon */}
           <div className="gbp-form-header">
-            <BandBackButton color="#ff3b72" fallbackHref="/" />
+            {!embedded ? <BandBackButton color="#ff3b72" fallbackHref="/" /> : null}
             <div className="gbp-form-title-pill">
               <span className="gbp-form-title-pill__sub">
                 {locale === "en" ? "BAND" : locale === "ja" ? "バンド" : "乐队"}

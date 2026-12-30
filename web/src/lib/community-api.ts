@@ -213,6 +213,7 @@ export type CommunityPublicStats = {
   comments: number;
   views: number;
   todayViews: number;
+  days?: Array<{ date: string; count: number }>;
   updatedAt?: string;
 };
 
@@ -223,12 +224,18 @@ export async function fetchCommunityPublicStats(): Promise<CommunityPublicStats 
     const res = await fetch(`${base}/stats`, { cache: "no-store" });
     if (!res.ok) return null;
     const data = (await res.json()) as Partial<CommunityPublicStats>;
+    const days = Array.isArray(data.days)
+      ? data.days
+          .filter((d) => d && typeof d.date === "string")
+          .map((d) => ({ date: d.date, count: Number(d.count) || 0 }))
+      : undefined;
     return {
       users: Number(data.users) || 0,
       posts: Number(data.posts) || 0,
       comments: Number(data.comments) || 0,
       views: Number(data.views) || 0,
       todayViews: Number(data.todayViews) || 0,
+      days,
       updatedAt: data.updatedAt,
     };
   } catch {

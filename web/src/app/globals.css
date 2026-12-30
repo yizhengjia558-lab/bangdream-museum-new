@@ -20969,3 +20969,433 @@ body {
     padding: 0.75rem 3.25rem 1.25rem;
   }
 }
+
+
+/* ============================================================================
+   FEATURE 4 (30-DAY STATS CHART), FEATURE 5 (RANKING HUB & DEGREES),
+   FEATURE 7 (BAND CHRONICLE TIMELINE)
+   ============================================================================ */
+
+/* 30-day Daily Bar Chart (/stats/) */
+.stats-daily-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.stats-daily-chart {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(26px, 1fr);
+  align-items: end;
+  gap: 0.45rem;
+  height: 220px;
+  padding-top: 1.25rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.stats-daily-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  gap: 0.3rem;
+}
+
+.stats-daily-bar-val {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-daily-bar-track {
+  flex: 1;
+  width: 100%;
+  max-width: 22px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand-pink) 10%, var(--glass-border));
+  overflow: hidden;
+}
+
+.stats-daily-bar-fill {
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--brand-pink) 0%, #8b5cf6 100%);
+  transition: height 0.35s ease;
+}
+
+.stats-daily-bar-date {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Unified Ranking Hub Tabs (/ranking/) & Bands Mode Switch (/bands/) */
+.ranking-hub-tabs,
+.bands-mode-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-strong);
+  box-shadow: var(--glass-shadow-soft);
+}
+
+.ranking-hub-tabs {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 1.25rem;
+}
+
+.ranking-hub-tab,
+.bands-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.58rem 1.25rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.ranking-hub-tab svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.ranking-hub-tab:hover,
+.bands-mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.ranking-hub-tab.is-active,
+.bands-mode-btn.is-active {
+  background: linear-gradient(135deg, var(--brand-pink) 0%, #fb7185 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(255, 90, 122, 0.32);
+}
+
+/* Degrees Gallery & Dual-Title Preview */
+.degrees-preview-bar__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.degrees-preview-bar__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.degrees-preview-bar__hint {
+  margin-top: 0.2rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.degrees-preview-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 18px;
+  border: 1px dashed var(--glass-border-strong);
+  background: var(--glass-bg);
+}
+
+@media (max-width: 640px) {
+  .degrees-preview-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+.degrees-preview-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.degrees-preview-slot__label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.degrees-preview-slot__name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.degrees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.9rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.degree-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.8rem;
+  border-radius: var(--r-lg, 18px);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.degree-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--brand-pink) 45%, var(--glass-border));
+  box-shadow: var(--glass-shadow);
+}
+
+.degree-plate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.degree-plate--lg {
+  max-width: 280px;
+  min-height: 64px;
+}
+
+.degree-plate--empty {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.degree-plate__img {
+  width: 100%;
+  height: auto;
+  max-height: 68px;
+  object-fit: contain;
+}
+
+.degree-plate__rank {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.25rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(15, 12, 24, 0.82);
+  color: #fde047;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.degree-card__name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.degree-card__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.degree-slot-btn {
+  padding: 0.32rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.degree-slot-btn:hover {
+  border-color: var(--brand-pink);
+  color: var(--brand-pink);
+}
+
+.degree-slot-btn.is-active {
+  background: var(--brand-pink);
+  border-color: var(--brand-pink);
+  color: #ffffff;
+}
+
+/* Band Chronicle Timeline (/bands/ & /bands/[slug]/) */
+.chronicle-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.chronicle-list::before {
+  content: "";
+  position: absolute;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  left: 0.9rem;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    var(--chronicle-accent, #ff5a7a) 0%,
+    color-mix(in srgb, var(--chronicle-accent, #ff5a7a) 22%, transparent) 100%
+  );
+}
+
+.chronicle-item {
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.chronicle-item__rail {
+  display: flex;
+  justify-content: center;
+  padding-top: 1.15rem;
+}
+
+.chronicle-item__dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 999px;
+  background: var(--node-color, #ff5a7a);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--node-color, #ff5a7a) 24%, transparent);
+}
+
+.chronicle-card {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 0.85rem;
+  border-radius: var(--r-lg, 18px);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chronicle-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--node-color, #ff5a7a) 55%, var(--glass-border));
+  box-shadow: var(--glass-shadow);
+}
+
+@media (max-width: 680px) {
+  .chronicle-card {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+}
+
+.chronicle-card__banner {
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--glass-bg);
+}
+
+.chronicle-card__banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chronicle-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chronicle-card__date {
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+.chronicle-card__mode {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--node-color, #ff5a7a) 14%, transparent);
+  color: var(--node-color, #ff5a7a);
+}
+
+.chronicle-card__box {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.chronicle-card__title {
+  margin-top: 0.35rem;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.chronicle-card__bands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.chronicle-card__band-pill {
+  padding: 0.12rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  font-size: 0.72rem;
+  font-weight: 800;
+}

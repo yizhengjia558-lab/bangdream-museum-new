@@ -616,6 +616,12 @@ async function handlePublicStats(request, env) {
   const todayRow = await env.DB.prepare("SELECT count AS c FROM page_views_daily WHERE day = ?")
     .bind(todayKey())
     .first();
+  const dailyResult = await env.DB.prepare(
+    "SELECT day, count FROM page_views_daily ORDER BY day DESC LIMIT 30"
+  ).all();
+  const days = (dailyResult?.results ?? [])
+    .map((row) => ({ date: String(row.day), count: Number(row.count) || 0 }))
+    .reverse();
 
   return json(
     {
@@ -624,6 +630,7 @@ async function handlePublicStats(request, env) {
       comments: Number(commentsRow?.c) || 0,
       views: Number(viewsRow?.c) || 0,
       todayViews: Number(todayRow?.c) || 0,
+      days,
       updatedAt: new Date().toISOString(),
     },
     request,

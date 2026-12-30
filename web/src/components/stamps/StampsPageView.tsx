@@ -107,7 +107,7 @@ function handleImgFallback(e: React.SyntheticEvent<HTMLImageElement>, candidates
   }
 }
 
-export function StampsPageView() {
+export function StampsPageView({ embedded = false }: { embedded?: boolean } = {}) {
   const { locale } = useLocale();
   const [stamps, setStamps] = useState<StampEntry[] | null>(null);
   const [category, setCategory] = useState<StampFilterTab>("all");
@@ -302,20 +302,22 @@ export function StampsPageView() {
 
   return (
     <>
-      <BandBackButton color="#ff5a7a" fallbackHref="/" />
+      {!embedded ? <BandBackButton color="#ff5a7a" fallbackHref="/" /> : null}
 
-      <section className="page-section relative pt-28 pb-28">
+      <section className={cn("page-section relative", embedded ? "pt-2 pb-20" : "pt-28 pb-28")}>
         <div className="relative page-container">
-          <SectionHeading
-            title={locale === "en" ? "Multi-Live Stamp Gallery" : locale === "ja" ? "協力ライブ スタンプ図鑑" : "协力表情包图鉴"}
-            subtitle={
-              locale === "en"
-                ? "Official Girls Band Party! stamps including playable Voice Stamps, CN ranking-reward chibi stickers, and collab specials."
-                : locale === "ja"
-                  ? "音声付きスタンプ・国服ランキング限定ちびキャラ・通常・コラボ特別版を収録。"
-                  : "收录邦邦手游全部协力表情包，含 160+ 可在线试听的语音表情、192 个国服冲榜 / Q版限定贴纸及常规/联动表情，支持一键保存 PNG。"
-            }
-          />
+          {!embedded ? (
+            <SectionHeading
+              title={locale === "en" ? "Multi-Live Stamp Gallery" : locale === "ja" ? "協力ライブ スタンプ図鑑" : "协力表情包图鉴"}
+              subtitle={
+                locale === "en"
+                  ? "Official Girls Band Party! stamps including playable Voice Stamps, CN ranking-reward chibi stickers, and collab specials."
+                  : locale === "ja"
+                    ? "音声付きスタンプ・国服ランキング限定ちびキャラ・通常・コラボ特別版を収録。"
+                    : "收录邦邦手游全部协力表情包，含 160+ 可在线试听的语音表情、192 个国服冲榜 / Q版限定贴纸及常规/联动表情，支持一键保存 PNG。"
+              }
+            />
+          ) : null}
 
           <GlassPanel className="stamps-toolbar mb-6 p-5 sm:p-6">
             <div className="stamps-toolbar__top">

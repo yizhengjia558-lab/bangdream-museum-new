@@ -17,10 +17,11 @@ import { fetchCommunityPublicStats, isCommunityEnabled } from "@/lib/community-a
 const TOKEN_STORAGE_KEY = "bd-stats-admin-token";
 
 export function StatsDashboard() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const enabled = isVisitorAnalyticsEnabled();
   const communityEnabled = isCommunityEnabled();
   const [stats, setStats] = useState<VisitorStatsPublic | VisitorStatsDetailed | null>(null);
+  const [communityDays, setCommunityDays] = useState<Array<{ date: string; count: number }>>([]);
   const [users, setUsers] = useState<number | null>(null);
   const [loading, setLoading] = useState(enabled || communityEnabled);
   const [error, setError] = useState(false);
@@ -56,6 +57,9 @@ export function StatsDashboard() {
         return;
       }
       setUsers(result.users);
+      if (result.days?.length) {
+        setCommunityDays(result.days);
+      }
       // When visitor analytics Worker is missing, still show views from community API.
       if (!enabled) {
         setStats({
@@ -146,22 +150,72 @@ export function StatsDashboard() {
               <p className="text-sm text-[var(--text-secondary)]">{t("analytics.loadError")}</p>
             </GlassPanel>
           ) : (
-            <div className="stats-summary-grid">
-              <GlassPanel className="stats-metric p-6 sm:p-8">
-                <p className="stats-metric-label">{t("analytics.totalVisitors")}</p>
-                <p className="stats-metric-value">{stats.total.toLocaleString()}</p>
-              </GlassPanel>
-              <GlassPanel className="stats-metric p-6 sm:p-8">
-                <p className="stats-metric-label">{t("analytics.todayVisitors")}</p>
-                <p className="stats-metric-value">{stats.today.toLocaleString()}</p>
-              </GlassPanel>
-              {users !== null && (
+            <>
+              <div className="stats-summary-grid">
                 <GlassPanel className="stats-metric p-6 sm:p-8">
-                  <p className="stats-metric-label">{t("analytics.registeredUsers")}</p>
-                  <p className="stats-metric-value">{users.toLocaleString()}</p>
+                  <p className="stats-metric-label">{t("analytics.totalVisitors")}</p>
+                  <p className="stats-metric-value">{stats.total.toLocaleString()}</p>
                 </GlassPanel>
-              )}
-            </div>
+                <GlassPanel className="stats-metric p-6 sm:p-8">
+                  <p className="stats-metric-label">{t("analytics.todayVisitors")}</p>
+                  <p className="stats-metric-value">{stats.today.toLocaleString()}</p>
+                </GlassPanel>
+                {users !== null && (
+                  <GlassPanel className="stats-metric p-6 sm:p-8">
+                    <p className="stats-metric-label">{t("analytics.registeredUsers")}</p>
+                    <p className="stats-metric-value">{users.toLocaleString()}</p>
+                  </GlassPanel>
+                )}
+              </div>
+
+              <GlassPanel className="stats-panel mt-8 p-6 sm:p-8">
+                <div className="stats-daily-head">
+                  <div>
+                    <h3 className="stats-panel-title">
+                      {locale === "en" ? "Last 30 Days Daily Visits" : locale === "ja" ? "過去30日間の日別アクセス" : "近 30 天每日浏览趋势"}
+                    </h3>
+                    <p className="stats-panel-desc">
+                      {communityDays.length > 0
+                        ? locale === "en"
+                          ? `30-day total: ${communityDays.reduce((a, b) => a + b.count, 0).toLocaleString()} visits`
+                          : locale === "ja"
+                            ? `30日間合計：${communityDays.reduce((a, b) => a + b.count, 0).toLocaleString()} 回`
+                            : `近 30 天累计 ${communityDays.reduce((a, b) => a + b.count, 0).toLocaleString()} 次浏览 · 单日峰值 ${Math.max(...communityDays.map((d) => d.count), 0).toLocaleString()} 次`
+                        : locale === "en"
+                          ? "Deploy the updated community-worker (`npx wrangler deploy`) to enable full 30-day daily breakdown."
+                          : locale === "ja"
+                            ? "community-worker を再デプロイすると30日間の日別グラフが表示されます。"
+                            : "云端 Worker 暂未开启每日明细输出（在 web/community-worker 执行一次 npx wrangler deploy 即可自动显示完整 30 天柱状图）。"}
+                    </p>
+                  </div>
+                </div>
+
+                {communityDays.length > 0 ? (
+                  <div className="stats-daily-chart" role="list" aria-label="Daily visits">
+                    {(() => {
+                      const peak = Math.max(...communityDays.map((d) => d.count), 1);
+                      return communityDays.map((day) => {
+                        const pct = Math.max(6, Math.round((day.count / peak) * 100));
+                        return (
+                          <div
+                            key={day.date}
+                            className="stats-daily-bar-col"
+                            role="listitem"
+                            title={`${day.date}: ${day.count} 次`}
+                          >
+                            <span className="stats-daily-bar-val">{day.count}</span>
+                            <div className="stats-daily-bar-track">
+                              <div className="stats-daily-bar-fill" style={{ height: `${pct}%` }} />
+                            </div>
+                            <span className="stats-daily-bar-date">{day.date.slice(5)}</span>
+                          </div>
+                        );
+                      });
+                    })()}
+                  </div>
+                ) : null}
+              </GlassPanel>
+            </>
           )}
           <div className="mt-10 text-center">
             <Link href="/" className="stats-back-link">
