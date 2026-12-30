@@ -21794,3 +21794,59 @@ body {
     max-height: 300px;
   }
 }
+
+/* Clean GBP song rail typography & Original/Cover tag pills */
+.gbp-song-rail__item {
+  padding: 0.62rem 0.85rem 0.62rem 0.65rem;
+}
+
+.gbp-song-rail__sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+}
+
+.gbp-song-rail__band {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.gbp-song-rail__tag {
+  padding: 0.06rem 0.46rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.gbp-song-rail__tag.is-original {
+  background: rgba(255, 90, 122, 0.16);
+  color: #ff5a7a;
+}
+
+.gbp-song-rail__tag.is-cover {
+  background: rgba(59, 130, 246, 0.18);
+  color: #60a5fa;
+}
+
+.gbp-song-rail__tag.is-extra {
+  background: rgba(168, 85, 247, 0.18);
+  color: #c084fc;
+}
+
+.gbp-song-rail__eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.gbp-song-rail__eq i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--item-color, #ff5a7a);
+}

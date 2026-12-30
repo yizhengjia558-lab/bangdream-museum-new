@@ -15,6 +15,25 @@ import {
 } from "@/lib/songs";
 import { cn } from "@/lib/utils";
 
+function getSongOriginTag(tag: string | undefined, locale: string): { label: string; kind: "original" | "cover" | "extra" } {
+  if (tag === "anime") {
+    return {
+      label: locale === "en" ? "Cover" : locale === "ja" ? "カバー" : "翻唱",
+      kind: "cover",
+    };
+  }
+  if (tag === "tie_up") {
+    return {
+      label: "EXTRA",
+      kind: "extra",
+    };
+  }
+  return {
+    label: locale === "en" ? "Original" : locale === "ja" ? "オリジナル" : "原创",
+    kind: "original",
+  };
+}
+
 export function GbpSongCarousel({
   songs,
   fallbackAccent,
@@ -256,12 +275,13 @@ export function GbpSongCarousel({
         </div>
       </div>
 
-      {/* Right / Bottom: GBP Slanted Song Selection Ribbon List */}
+      {/* Right / Bottom: GBP Song Selection Ribbon List (Title + Band + Original/Cover, no jacket image) */}
       <div className="gbp-song-rail" role="listbox" aria-label={t("music.title")}>
         {railWindow.map(({ song, idx }) => {
           const itemBand = resolveSongBand(song);
           const itemColor = itemBand?.colors.primary ?? fallbackAccent;
           const itemTitle = getSongTitle(song, locale);
+          const originTag = getSongOriginTag(song.tag, locale);
           const isSelected = idx === safeIndex;
           const isItemPlaying = current?.id === song.id && playing;
           return (
@@ -282,12 +302,16 @@ export function GbpSongCarousel({
               }}
             >
               <span className="gbp-song-rail__bar" aria-hidden />
-              <span className="gbp-song-rail__thumb">
-                <SongJacketImage song={song} alt={itemTitle} />
-              </span>
               <span className="gbp-song-rail__text">
                 <strong>{itemTitle}</strong>
-                <span>{itemBand ? getBandName(itemBand, locale) : `#${song.id}`}</span>
+                <span className="gbp-song-rail__sub">
+                  <span className="gbp-song-rail__band">
+                    {itemBand ? getBandName(itemBand, locale) : `#${song.id}`}
+                  </span>
+                  <span className={cn("gbp-song-rail__tag", `is-${originTag.kind}`)}>
+                    {originTag.label}
+                  </span>
+                </span>
               </span>
               {isItemPlaying ? (
                 <span className="gbp-song-rail__eq" aria-hidden>
