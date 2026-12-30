@@ -8,6 +8,7 @@ import { getCardAttrColor, getCardStarCount } from "@/lib/card-attrs";
 import { getBandName, getCardName, getCharacterName } from "@/lib/i18n/display";
 import { cardImageUrl } from "@/lib/card-image";
 import { getCharacterSdCandidates } from "@/lib/bestdori-assets";
+import { maybeProxyBestdoriUrl } from "@/lib/live2d-proxy";
 import { extractStageChibiPose } from "@/lib/sd-sheet";
 import { getSongTitle } from "@/lib/songs";
 import { BAND_THEMES, getBandByFolder } from "@/lib/themes";
@@ -136,12 +137,12 @@ function getCardThumbCandidates(card: CardData): string[] {
 
   if (Number.isFinite(numId) && numId > 0 && resName) {
     const group = String(Math.floor(numId / 50)).padStart(5, "0");
-    urls.push(`https://bestdori.com/assets/jp/thumb/chara/card${group}_rip/${resName}_${suffix}.png`);
+    urls.push(maybeProxyBestdoriUrl(`https://bestdori.com/assets/jp/thumb/chara/card${group}_rip/${resName}_${suffix}.png`));
     if (numId % 50 === 0 && numId >= 50) {
       const prevGroup = String(Math.floor((numId - 1) / 50)).padStart(5, "0");
-      urls.push(`https://bestdori.com/assets/jp/thumb/chara/card${prevGroup}_rip/${resName}_${suffix}.png`);
+      urls.push(maybeProxyBestdoriUrl(`https://bestdori.com/assets/jp/thumb/chara/card${prevGroup}_rip/${resName}_${suffix}.png`));
     }
-    urls.push(`https://bestdori.com/assets/cn/thumb/chara/card${group}_rip/${resName}_${suffix}.png`);
+    urls.push(maybeProxyBestdoriUrl(`https://bestdori.com/assets/cn/thumb/chara/card${group}_rip/${resName}_${suffix}.png`));
   }
   const fallback = getCardArt(card);
   if (fallback) urls.push(cardImageUrl(fallback, "thumb"));

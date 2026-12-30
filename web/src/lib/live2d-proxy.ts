@@ -74,6 +74,21 @@ export function getBestdoriApiProxyUrl(apiPath: string) {
   return `${basePath}/bestdori-api/${normalized}`;
 }
 
+/**
+ * Rewrite any `https://bestdori.com/assets/...` URL to the same-origin EdgeOne/CF Pages
+ * edge proxy (`/bestdori-assets/...`) when available, so China mobile users load all
+ * assets without VPN. Leaves URLs untouched on GitHub Pages.
+ */
+export function maybeProxyBestdoriUrl(url: string): string {
+  if (!url) return url;
+  const prefix = "https://bestdori.com/assets/";
+  if (url.startsWith(prefix) && hasSameOriginAssetProxy()) {
+    const proxied = getBestdoriAssetProxyUrl(url.slice(prefix.length));
+    if (proxied) return proxied;
+  }
+  return url;
+}
+
 /** @deprecated Use getBestdoriAssetProxyUrl */
 export const getLive2DAssetProxyUrl = getBestdoriAssetProxyUrl;
 

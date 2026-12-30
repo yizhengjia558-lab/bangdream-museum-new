@@ -7,6 +7,7 @@ import { GlassPanel } from "@/components/ui/GlassPanel";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getBandName } from "@/lib/i18n/display";
 import { BAND_THEMES, getBandBySlug } from "@/lib/themes";
+import { maybeProxyBestdoriUrl } from "@/lib/live2d-proxy";
 import { cn } from "@/lib/utils";
 
 export interface ChronicleEventItem {
@@ -222,7 +223,7 @@ export function BandChronicleTimeline({
                       <div className="chronicle-card__banner">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={ev.banner}
+                          src={maybeProxyBestdoriUrl(ev.banner)}
                           alt={localizeTitle(ev)}
                           loading="lazy"
                           decoding="async"

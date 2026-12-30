@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { SongData } from "@/lib/data-types";
 import { getSongJacketCandidates } from "@/lib/songs";
+import { maybeProxyBestdoriUrl } from "@/lib/live2d-proxy";
 import { cn } from "@/lib/utils";
 
 /** Tries JP/CN/… jacket CDNs until one loads. */
@@ -17,7 +18,7 @@ export function SongJacketImage({
   className?: string;
   priority?: boolean;
 }) {
-  const candidates = getSongJacketCandidates(song);
+  const candidates = getSongJacketCandidates(song).map(maybeProxyBestdoriUrl);
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState(false);
   const src = !failed && candidates[index] ? candidates[index] : "";

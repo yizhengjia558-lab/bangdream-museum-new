@@ -1,5 +1,7 @@
 /** In-memory + sessionStorage cache for Live2D still frames (data URLs). */
 
+import { maybeProxyBestdoriUrl } from "@/lib/live2d-proxy";
+
 const MEMORY = new Map<string, string>();
 const STORAGE_PREFIX = "bd-l2d-still:v1:";
 const MAX_STORAGE_ENTRIES = 40;
@@ -48,5 +50,5 @@ export function getCostumeThumbDirectUrl(
   region: "jp" | "cn" | "en" | "kr" | "tw" = "jp"
 ) {
   const group = Math.floor(costumeId / 50);
-  return `https://bestdori.com/assets/${region}/thumb/costume/group${group}_rip/${assetBundleName}.png`;
+  return maybeProxyBestdoriUrl(`https://bestdori.com/assets/${region}/thumb/costume/group${group}_rip/${assetBundleName}.png`);
 }
