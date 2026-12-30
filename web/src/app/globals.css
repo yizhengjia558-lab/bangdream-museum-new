@@ -22032,3 +22032,235 @@ body {
     max-height: 320px;
   }
 }
+
+
+/* ============================================================================
+   PHONE & IPAD PORTRAIT + LANDSCAPE POLISH FOR NEW PAGES
+   (/ranking/, Degrees, Band Chronicle, /stats/ 30-day chart, /music/ carousel)
+   ============================================================================ */
+
+/* ── iPad Landscape (1024px - 1279px) ── */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .degrees-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .chronicle-card {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+
+  .gbp-song-stage {
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.85fr);
+    gap: 1.2rem;
+  }
+}
+
+/* ── iPad Portrait (768px - 1023px) ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .degrees-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .degrees-preview-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .chronicle-card {
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .stats-daily-chart {
+    height: 205px;
+  }
+
+  .ranking-hub-page {
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ── Phone Portrait (<= 767px) ── */
+@media (max-width: 767px) {
+  .ranking-hub-page,
+  .music-page {
+    padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Keep 3 Ranking Hub tabs crisp on one row */
+  .ranking-hub-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+    padding: 0.28rem;
+  }
+
+  .ranking-hub-tab {
+    justify-content: center;
+    padding: 0.5rem 0.35rem;
+    font-size: 0.76rem;
+    gap: 0.25rem;
+    white-space: nowrap;
+  }
+
+  .ranking-hub-tab svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  /* Bands mode switch (全部乐队 | 历代活动时间轴) */
+  .bands-mode-switch {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.28rem;
+    padding: 0.28rem;
+  }
+
+  .bands-mode-btn {
+    justify-content: center;
+    padding: 0.52rem 0.6rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  /* Dual-Title preview stays side-by-side on phones like the real GBP profile */
+  .degrees-preview-bar {
+    padding: 0.95rem !important;
+  }
+
+  .degrees-preview-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    padding: 0.65rem;
+  }
+
+  .degree-plate--lg {
+    min-height: 46px;
+  }
+
+  .degrees-preview-slot__name {
+    font-size: 0.72rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .degrees-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .degree-card {
+    padding: 0.58rem;
+    gap: 0.4rem;
+  }
+
+  .degree-plate {
+    min-height: 44px;
+  }
+
+  .degree-card__name {
+    font-size: 0.74rem;
+  }
+
+  .degree-slot-btn {
+    padding: 0.28rem 0.3rem;
+    font-size: 0.7rem;
+  }
+
+  /* Band Chronicle tighter timeline rail on narrow phones */
+  .chronicle-list::before {
+    left: 0.55rem;
+  }
+
+  .chronicle-item {
+    grid-template-columns: 1.2rem minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+
+  .chronicle-item__dot {
+    width: 0.65rem;
+    height: 0.65rem;
+  }
+
+  .chronicle-card {
+    padding: 0.65rem;
+    gap: 0.55rem;
+  }
+
+  .chronicle-card__title {
+    font-size: 0.88rem;
+  }
+
+  /* 30-day stats bar chart */
+  .stats-daily-chart {
+    height: 185px;
+    grid-auto-columns: minmax(22px, 1fr);
+    gap: 0.3rem;
+  }
+
+  .stats-daily-bar-val {
+    font-size: 0.64rem;
+  }
+
+  .stats-daily-bar-date {
+    font-size: 0.62rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .ranking-hub-tab svg {
+    display: none;
+  }
+
+  .ranking-hub-tab {
+    font-size: 0.74rem;
+    padding: 0.46rem 0.25rem;
+  }
+}
+
+/* ── Phone Landscape (short height <= 520px) ── */
+@media (orientation: landscape) and (max-height: 520px) {
+  .ranking-hub-page > .page-section:first-of-type {
+    padding-top: 4.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .ranking-hub-tabs {
+    width: fit-content;
+    display: inline-flex;
+    margin-bottom: 0.75rem;
+  }
+
+  .ranking-hub-tab {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .degrees-preview-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0.6rem;
+    gap: 0.75rem;
+  }
+
+  .degrees-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  /* Keep Band Chronicle cards horizontal on phone landscape */
+  .chronicle-card {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.65rem;
+  }
+
+  .stats-daily-chart {
+    height: 150px;
+  }
+}
