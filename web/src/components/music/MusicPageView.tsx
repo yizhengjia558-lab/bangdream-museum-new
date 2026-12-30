@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { BandBackButton } from "@/components/bands/BandBackButton";
 import { useMusicPlayer } from "@/components/music/MusicPlayerProvider";
 import { SongJacketImage } from "@/components/music/SongJacketImage";
+import { GbpSongCarousel } from "@/components/music/GbpSongCarousel";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { fetchSongsCatalog } from "@/lib/data";
@@ -96,8 +97,10 @@ function parseSort(raw: string | null): SongSort {
   return "newest";
 }
 
-function parseView(raw: string | null): MusicGalleryView {
-  return raw === "list" ? "list" : "cover";
+function parseView(raw: string | null): MusicGalleryView | "carousel" {
+  if (raw === "list") return "list";
+  if (raw === "cover") return "cover";
+  return "carousel";
 }
 
 export function MusicPageView() {
@@ -302,8 +305,15 @@ export function MusicPageView() {
             <div className="music-page__view-toggle" role="group" aria-label={t("music.viewMode")}>
               <button
                 type="button"
-                className={cn("music-page__chip", view === "cover" && "music-page__chip--active")}
+                className={cn("music-page__chip", view === "carousel" && "music-page__chip--active")}
                 onClick={() => replaceParams({ view: null })}
+              >
+                {locale === "en" ? "Swipe" : locale === "ja" ? "スライド" : "手游滑动"}
+              </button>
+              <button
+                type="button"
+                className={cn("music-page__chip", view === "cover" && "music-page__chip--active")}
+                onClick={() => replaceParams({ view: "cover" })}
               >
                 {t("music.viewCover")}
               </button>
@@ -465,32 +475,6 @@ export function MusicPageView() {
                 </div>
               </div>
 
-              <div className="music-page__filter-block">
-                <p className="music-page__filter-label">{t("music.filterExpert")}</p>
-                <div className="music-page__filters" aria-label={t("music.filterExpert")}>
-                  {(
-                    [
-                      ["all", t("music.expertAll")],
-                      ["le20", t("music.expertLe20")],
-                      ["21to25", t("music.expert21to25")],
-                      ["ge26", t("music.expertGe26")],
-                    ] as const
-                  ).map(([value, label]) => (
-                    <button
-                      key={value}
-                      type="button"
-                      className={cn("music-page__chip", expertFilter === value && "music-page__chip--active")}
-                      onClick={() =>
-                        replaceParams({
-                          expert: value === "all" || expertFilter === value ? null : value,
-                        })
-                      }
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              </div>
             </div>
           ) : null}
         </div>
@@ -504,6 +488,8 @@ export function MusicPageView() {
             <p className="music-page__empty">{t("music.loading")}</p>
           ) : shown.length === 0 ? (
             <p className="music-page__empty">{t("music.empty")}</p>
+          ) : view === "carousel" ? (
+            <GbpSongCarousel songs={filtered} fallbackAccent={accent} />
           ) : view === "list" ? (
             <>
               <div className="music-song-list" role="list" aria-label={t("music.title")}>

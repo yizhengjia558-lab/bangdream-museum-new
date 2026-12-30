@@ -80,11 +80,11 @@ const ATTR_META: Record<
   string,
   { zh: string; ja: string; en: string; color: string; bg: string; key: "powerful" | "cool" | "pure" | "happy" }
 > = {
-  powerful: { zh: "力量", ja: "パワフル", en: "Powerful", color: "#ff345a", bg: "rgba(255,52,90,0.16)", key: "powerful" },
-  power: { zh: "力量", ja: "パワフル", en: "Powerful", color: "#ff345a", bg: "rgba(255,52,90,0.16)", key: "powerful" },
-  cool: { zh: "冷静", ja: "クール", en: "Cool", color: "#4f86ff", bg: "rgba(79,134,255,0.18)", key: "cool" },
-  pure: { zh: "纯净", ja: "ピュア", en: "Pure", color: "#34d399", bg: "rgba(52,211,153,0.16)", key: "pure" },
-  happy: { zh: "开心", ja: "ハッピー", en: "Happy", color: "#fb923c", bg: "rgba(251,146,60,0.18)", key: "happy" },
+  powerful: { zh: "Powerful", ja: "Powerful", en: "Powerful", color: "#ff345a", bg: "rgba(255,52,90,0.16)", key: "powerful" },
+  power: { zh: "Powerful", ja: "Powerful", en: "Powerful", color: "#ff345a", bg: "rgba(255,52,90,0.16)", key: "powerful" },
+  cool: { zh: "Cool", ja: "Cool", en: "Cool", color: "#4f86ff", bg: "rgba(79,134,255,0.18)", key: "cool" },
+  pure: { zh: "Pure", ja: "Pure", en: "Pure", color: "#34d399", bg: "rgba(52,211,153,0.16)", key: "pure" },
+  happy: { zh: "Happy", ja: "Happy", en: "Happy", color: "#fb923c", bg: "rgba(251,146,60,0.18)", key: "happy" },
 };
 
 function GbpAttrIcon({ attrKey, color }: { attrKey: "powerful" | "cool" | "pure" | "happy"; color: string }) {

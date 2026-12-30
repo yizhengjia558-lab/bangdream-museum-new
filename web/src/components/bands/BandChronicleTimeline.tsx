@@ -33,11 +33,12 @@ const EVENT_TYPE_LABELS: Record<string, { zh: string; en: string; ja: string }> 
   medley: { zh: "串烧LIVE", en: "Medley", ja: "メドレー" },
 };
 
-const ATTR_COLORS: Record<string, { color: string; zh: string }> = {
-  powerful: { color: "#ff3b6b", zh: "力量" },
-  cool: { color: "#3b82f6", zh: "冷静" },
-  pure: { color: "#10b981", zh: "纯真" },
-  happy: { color: "#f59e0b", zh: "快乐" },
+const ATTR_COLORS: Record<string, { color: string; label: string }> = {
+  powerful: { color: "#ff3b6b", label: "Powerful" },
+  power: { color: "#ff3b6b", label: "Powerful" },
+  cool: { color: "#3b82f6", label: "Cool" },
+  pure: { color: "#10b981", label: "Pure" },
+  happy: { color: "#f59e0b", label: "Happy" },
 };
 
 function formatDate(iso: string | null): string {
@@ -69,6 +70,9 @@ export function BandChronicleTimeline({
     const q = query.trim().toLowerCase();
     return events
       .filter((ev) => {
+        // Strictly separate CN and JP server events — never mix JP-only events into CN timeline
+        if (server === "cn" && !ev.cnStart) return false;
+        if (server === "jp" && !ev.jpStart) return false;
         if (activeBand !== "all" && !ev.bandSlugs.includes(activeBand)) return false;
         if (boxOnly && !ev.isBoxEvent) return false;
         if (q) {
@@ -78,8 +82,8 @@ export function BandChronicleTimeline({
         return true;
       })
       .sort((a, b) => {
-        const da = Date.parse((server === "cn" ? a.cnStart || a.jpStart : a.jpStart || a.cnStart) || "") || 0;
-        const db = Date.parse((server === "cn" ? b.cnStart || b.jpStart : b.jpStart || b.cnStart) || "") || 0;
+        const da = Date.parse((server === "cn" ? a.cnStart : a.jpStart) || "") || 0;
+        const db = Date.parse((server === "cn" ? b.cnStart : b.jpStart) || "") || 0;
         return db - da || b.id - a.id;
       });
   }, [events, activeBand, boxOnly, server, query]);
@@ -201,8 +205,8 @@ export function BandChronicleTimeline({
             {shown.map((ev) => {
               const band = ev.primaryBandSlug ? getBandBySlug(ev.primaryBandSlug) : undefined;
               const nodeColor = accentColor || band?.colors.primary || "#ff5a7a";
-              const dateStr = formatDate(server === "cn" ? ev.cnStart || ev.jpStart : ev.jpStart || ev.cnStart);
-              const attr = ev.attribute ? ATTR_COLORS[ev.attribute] : undefined;
+              const dateStr = formatDate(server === "cn" ? ev.cnStart : ev.jpStart);
+              const attr = ev.attribute ? ATTR_COLORS[ev.attribute.toLowerCase()] : undefined;
               return (
                 <li
                   key={ev.id}
@@ -234,7 +238,7 @@ export function BandChronicleTimeline({
                         {ev.isBoxEvent ? <span className="chronicle-card__box">箱活</span> : null}
                         {attr ? (
                           <span className="chronicle-card__attr" style={{ color: attr.color }}>
-                            ● {attr.zh}
+                            ● {attr.label}
                           </span>
                         ) : null}
                       </div>
