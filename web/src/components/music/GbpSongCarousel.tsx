@@ -15,7 +15,10 @@ import {
 } from "@/lib/songs";
 import { cn } from "@/lib/utils";
 
-function getSongOriginTag(tag: string | undefined, locale: string): { label: string; kind: "original" | "cover" | "extra" } {
+function getSongOriginTag(
+  tag: string | undefined,
+  locale: string
+): { label: string; kind: "original" | "cover" | "extra" } {
   if (tag === "anime") {
     return {
       label: locale === "en" ? "Cover" : locale === "ja" ? "カバー" : "翻唱",
@@ -44,11 +47,17 @@ export function GbpSongCarousel({
   const { locale, t } = useLocale();
   const { current, playing, playSong, isSongFavorite, toggleSongFavorite } = useMusicPlayer();
   const [activeIndex, setActiveIndex] = useState(0);
-  const touchStartXRef = useRef<number | null>(null);
-  const wheelLockRef = useRef<number>(0);
-  const railActiveRef = useRef<HTMLButtonElement | null>(null);
+  const [dragX, setDragX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
-  // Reset or sync index when filtered songs change
+  const stageMainRef = useRef<HTMLDivElement | null>(null);
+  const railActiveRef = useRef<HTMLButtonElement | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
+  const touchStartYRef = useRef<number | null>(null);
+  const touchAxisRef = useRef<"x" | "y" | null>(null);
+  const wheelLockRef = useRef<number>(0);
+
+  // Sync index when filtered songs change
   useEffect(() => {
     if (songs.length === 0) return;
     if (current) {
@@ -71,6 +80,28 @@ export function GbpSongCarousel({
     },
     [songs.length]
   );
+
+  // Native non-passive wheel listener: locks outer page scroll while smoothly gliding songs
+  useEffect(() => {
+    const el = stageMainRef.current;
+    if (!el) return;
+
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const now = Date.now();
+      if (now - wheelLockRef.current < 150) return;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(delta) >= 8) {
+        wheelLockRef.current = now;
+        stepBy(delta > 0 ? 1 : -1);
+      }
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [stepBy]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -96,17 +127,29 @@ export function GbpSongCarousel({
     });
   }, [safeIndex]);
 
-  // Visible 5-card coverflow offsets: -2, -1, 0, +1, +2
+  // 7-slot coverflow (-3..+3) keyed strictly by song.id so CSS transitions smoothly glide cards!
   const coverflowSlots = useMemo(() => {
     if (!songs.length) return [];
-    const offsets = songs.length >= 5 ? [-2, -1, 0, 1, 2] : songs.length >= 3 ? [-1, 0, 1] : [0];
-    return offsets.map((offset) => {
+    const offsets =
+      songs.length >= 7
+        ? [-3, -2, -1, 0, 1, 2, 3]
+        : songs.length >= 5
+          ? [-2, -1, 0, 1, 2]
+          : songs.length >= 3
+            ? [-1, 0, 1]
+            : [0];
+    const seen = new Set<number>();
+    const out: Array<{ offset: number; idx: number; song: SongData }> = [];
+    for (const offset of offsets) {
       const idx = (safeIndex + offset + songs.length) % songs.length;
-      return { offset, idx, song: songs[idx] };
-    });
+      const song = songs[idx];
+      if (seen.has(song.id)) continue;
+      seen.add(song.id);
+      out.push({ offset, idx, song });
+    }
+    return out;
   }, [songs, safeIndex]);
 
-  // Window of songs around activeIndex for the right-side GBP ribbon rail (up to 41 items for ultra-smooth scrolling)
   const railWindow = useMemo(() => {
     const total = songs.length;
     if (total <= 60) return songs.map((song, idx) => ({ song, idx }));
@@ -125,6 +168,7 @@ export function GbpSongCarousel({
   const alt = getSongAltTitle(activeSong, locale);
   const composer = getSongCredit(activeSong, "composer", locale);
   const lyricist = getSongCredit(activeSong, "lyricist", locale);
+  const originTag = getSongOriginTag(activeSong.tag, locale);
   const year = activeSong.published_at ? new Date(activeSong.published_at).getUTCFullYear() : null;
   const isCurrent = current?.id === activeSong.id;
   const isPlaying = isCurrent && playing;
@@ -135,32 +179,54 @@ export function GbpSongCarousel({
       className="gbp-song-stage"
       style={{ ["--song-accent" as string]: accent } as CSSProperties}
     >
-      {/* Left / Main: GBP Coverflow Wheel + Active Track Info */}
-      <div className="gbp-song-stage__main">
+      {/* Left / Main: GBP Coverflow Wheel + Active Track Info (Lenis & wheel scroll locked here) */}
+      <div
+        ref={stageMainRef}
+        data-lenis-prevent
+        className="gbp-song-stage__main"
+      >
         <div
-          className="gbp-coverflow"
+          className={cn("gbp-coverflow", isDragging && "is-dragging")}
           onTouchStart={(e) => {
-            touchStartXRef.current = e.touches[0]?.clientX ?? null;
+            const touch = e.touches[0];
+            if (!touch) return;
+            touchStartXRef.current = touch.clientX;
+            touchStartYRef.current = touch.clientY;
+            touchAxisRef.current = null;
+            setIsDragging(true);
+            setDragX(0);
           }}
-          onTouchEnd={(e) => {
-            const startX = touchStartXRef.current;
-            const endX = e.changedTouches[0]?.clientX ?? null;
+          onTouchMove={(e) => {
+            const touch = e.touches[0];
+            const sx = touchStartXRef.current;
+            const sy = touchStartYRef.current;
+            if (!touch || sx == null || sy == null) return;
+            const dx = touch.clientX - sx;
+            const dy = touch.clientY - sy;
+            if (!touchAxisRef.current && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+              touchAxisRef.current = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+            }
+            if (touchAxisRef.current === "x") {
+              setDragX(Math.max(-130, Math.min(130, dx * 0.65)));
+            }
+          }}
+          onTouchEnd={() => {
+            const dx = dragX;
             touchStartXRef.current = null;
-            if (startX == null || endX == null) return;
-            const dx = endX - startX;
-            if (Math.abs(dx) > 36) {
+            touchStartYRef.current = null;
+            touchAxisRef.current = null;
+            setIsDragging(false);
+            setDragX(0);
+            if (Math.abs(dx) > 28) {
               stepBy(dx < 0 ? 1 : -1);
             }
           }}
-          onWheel={(e) => {
-            const now = Date.now();
-            if (now - wheelLockRef.current < 160) return;
-            const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-            if (Math.abs(delta) > 18) {
-              e.preventDefault();
-              wheelLockRef.current = now;
-              stepBy(delta > 0 ? 1 : -1);
-            }
+          onTouchCancel={() => {
+            touchStartXRef.current = null;
+            touchStartYRef.current = null;
+            touchAxisRef.current = null;
+            setIsDragging(false);
+            setDragX(0);
           }}
         >
           <button
@@ -172,14 +238,17 @@ export function GbpSongCarousel({
             ‹
           </button>
 
-          <div className="gbp-coverflow__track">
+          <div
+            className="gbp-coverflow__track"
+            style={{ ["--drag-x" as string]: `${dragX}px` } as CSSProperties}
+          >
             {coverflowSlots.map(({ offset, idx, song }) => {
               const slotBand = resolveSongBand(song);
               const slotTitle = getSongTitle(song, locale);
               const isCenter = offset === 0;
               return (
                 <button
-                  key={`${song.id}-${offset}`}
+                  key={song.id}
                   type="button"
                   className={cn(
                     "gbp-coverflow__card",
@@ -200,7 +269,7 @@ export function GbpSongCarousel({
                   aria-label={slotTitle}
                 >
                   <div className="gbp-coverflow__art">
-                    <SongJacketImage song={song} alt={slotTitle} priority={isCenter} />
+                    <SongJacketImage song={song} alt={slotTitle} priority={Math.abs(offset) <= 1} />
                     {isCenter ? (
                       <span className="gbp-coverflow__play-ring" aria-hidden>
                         {isPlaying ? "❚❚" : "▶"}
@@ -222,7 +291,7 @@ export function GbpSongCarousel({
           </button>
         </div>
 
-        {/* Focused Song Info Card (No difficulty selector, pure GBP music showcase) */}
+        {/* Focused Song Info Card */}
         <div className="gbp-song-info">
           <div className="gbp-song-info__badges">
             {band ? (
@@ -230,6 +299,9 @@ export function GbpSongCarousel({
                 {getBandName(band, locale)}
               </span>
             ) : null}
+            <span className={cn("gbp-song-rail__tag", `is-${originTag.kind}`)}>
+              {originTag.label}
+            </span>
             {year ? <span className="gbp-song-info__pill">{year}</span> : null}
             {activeSong.bpm ? (
               <span className="gbp-song-info__pill">{Math.round(activeSong.bpm)} BPM</span>
@@ -270,18 +342,23 @@ export function GbpSongCarousel({
             </button>
           </div>
           <p className="gbp-song-info__hint">
-            支持左右滑动封面、滚轮切歌、键盘 ← / → 切换，点击中间封面即可试听
+            在此区域滚轮或左右滑动可丝滑切歌（不触发整页滚动），点击中间封面直接试听
           </p>
         </div>
       </div>
 
-      {/* Right / Bottom: GBP Song Selection Ribbon List (Title + Band + Original/Cover, no jacket image) */}
-      <div className="gbp-song-rail" role="listbox" aria-label={t("music.title")}>
+      {/* Right / Bottom: GBP Song Selection Ribbon List (Title + Band + Original/Cover, Lenis isolated) */}
+      <div
+        data-lenis-prevent
+        className="gbp-song-rail"
+        role="listbox"
+        aria-label={t("music.title")}
+      >
         {railWindow.map(({ song, idx }) => {
           const itemBand = resolveSongBand(song);
           const itemColor = itemBand?.colors.primary ?? fallbackAccent;
           const itemTitle = getSongTitle(song, locale);
-          const originTag = getSongOriginTag(song.tag, locale);
+          const itemTag = getSongOriginTag(song.tag, locale);
           const isSelected = idx === safeIndex;
           const isItemPlaying = current?.id === song.id && playing;
           return (
@@ -308,8 +385,8 @@ export function GbpSongCarousel({
                   <span className="gbp-song-rail__band">
                     {itemBand ? getBandName(itemBand, locale) : `#${song.id}`}
                   </span>
-                  <span className={cn("gbp-song-rail__tag", `is-${originTag.kind}`)}>
-                    {originTag.label}
+                  <span className={cn("gbp-song-rail__tag", `is-${itemTag.kind}`)}>
+                    {itemTag.label}
                   </span>
                 </span>
               </span>

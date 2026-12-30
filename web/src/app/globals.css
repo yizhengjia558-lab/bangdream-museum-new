@@ -21850,3 +21850,185 @@ body {
   border-radius: 2px;
   background: var(--item-color, #ff5a7a);
 }
+
+/* Smooth 7-slot Coverflow Glide + Drag-Follow + Full Mobile & iPad Adaptation */
+.gbp-coverflow__card {
+  will-change: transform, opacity;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.34s ease,
+    box-shadow 0.34s ease,
+    border-color 0.34s ease;
+}
+
+.gbp-coverflow.is-dragging .gbp-coverflow__card {
+  transition: opacity 0.2s ease;
+}
+
+.gbp-coverflow__card[data-offset="0"] {
+  transform: translateX(var(--drag-x, 0px)) scale(1.06);
+}
+
+.gbp-coverflow__card[data-offset="-1"] {
+  transform: translateX(calc(-165px + var(--drag-x, 0px))) scale(0.8) rotateY(14deg);
+}
+
+.gbp-coverflow__card[data-offset="1"] {
+  transform: translateX(calc(165px + var(--drag-x, 0px))) scale(0.8) rotateY(-14deg);
+}
+
+.gbp-coverflow__card[data-offset="-2"] {
+  transform: translateX(calc(-290px + var(--drag-x, 0px))) scale(0.62) rotateY(22deg);
+}
+
+.gbp-coverflow__card[data-offset="2"] {
+  transform: translateX(calc(290px + var(--drag-x, 0px))) scale(0.62) rotateY(-22deg);
+}
+
+.gbp-coverflow__card[data-offset="-3"] {
+  z-index: 0;
+  transform: translateX(calc(-390px + var(--drag-x, 0px))) scale(0.46) rotateY(28deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gbp-coverflow__card[data-offset="3"] {
+  z-index: 0;
+  transform: translateX(calc(390px + var(--drag-x, 0px))) scale(0.46) rotateY(-28deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* iPad Portrait (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .gbp-song-stage {
+    grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+    gap: 1rem;
+  }
+
+  .gbp-coverflow__card {
+    width: 196px;
+    height: 196px;
+  }
+
+  .gbp-coverflow__card[data-offset="-1"] {
+    transform: translateX(calc(-132px + var(--drag-x, 0px))) scale(0.78) rotateY(14deg);
+  }
+
+  .gbp-coverflow__card[data-offset="1"] {
+    transform: translateX(calc(132px + var(--drag-x, 0px))) scale(0.78) rotateY(-14deg);
+  }
+
+  .gbp-coverflow__card[data-offset="-2"],
+  .gbp-coverflow__card[data-offset="2"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Phone Portrait (<= 767px) */
+@media (max-width: 767px) {
+  .gbp-song-stage__main {
+    padding: 1rem 0.75rem 1.2rem;
+    border-radius: 20px;
+  }
+
+  .gbp-coverflow {
+    min-height: 205px;
+    padding: 0.25rem 1.65rem;
+  }
+
+  .gbp-coverflow__track {
+    height: 190px;
+  }
+
+  .gbp-coverflow__card {
+    width: 168px;
+    height: 168px;
+    border-radius: 18px;
+  }
+
+  .gbp-coverflow__card[data-offset="-1"] {
+    transform: translateX(calc(-112px + var(--drag-x, 0px))) scale(0.76) rotateY(14deg);
+  }
+
+  .gbp-coverflow__card[data-offset="1"] {
+    transform: translateX(calc(112px + var(--drag-x, 0px))) scale(0.76) rotateY(-14deg);
+  }
+
+  .gbp-coverflow__arrow {
+    width: 2.1rem;
+    height: 2.1rem;
+    font-size: 1.3rem;
+  }
+
+  .gbp-song-info__title {
+    font-size: 1.12rem;
+  }
+
+  .gbp-song-info__actions {
+    width: 100%;
+  }
+
+  .gbp-song-play-btn,
+  .gbp-song-fav-btn {
+    flex: 1 1 auto;
+    padding: 0.58rem 0.9rem;
+    font-size: 0.84rem;
+  }
+
+  .gbp-song-rail {
+    max-height: 310px;
+    border-radius: 18px;
+  }
+}
+
+/* Phone Landscape (short height <= 520px): authentic GBP side-by-side layout! */
+@media (orientation: landscape) and (max-height: 520px) {
+  .gbp-song-stage {
+    grid-template-columns: minmax(0, 1.15fr) minmax(230px, 0.85fr);
+    gap: 0.85rem;
+  }
+
+  .gbp-song-stage__main {
+    padding: 0.75rem 0.85rem 0.85rem;
+    gap: 0.55rem;
+  }
+
+  .gbp-coverflow {
+    min-height: 150px;
+    padding: 0.2rem 1.75rem;
+  }
+
+  .gbp-coverflow__track {
+    height: 144px;
+  }
+
+  .gbp-coverflow__card {
+    width: 132px;
+    height: 132px;
+    border-radius: 16px;
+  }
+
+  .gbp-coverflow__card[data-offset="-1"] {
+    transform: translateX(calc(-92px + var(--drag-x, 0px))) scale(0.76) rotateY(14deg);
+  }
+
+  .gbp-coverflow__card[data-offset="1"] {
+    transform: translateX(calc(92px + var(--drag-x, 0px))) scale(0.76) rotateY(-14deg);
+  }
+
+  .gbp-coverflow__card[data-offset="-2"],
+  .gbp-coverflow__card[data-offset="2"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .gbp-song-info__hint {
+    display: none;
+  }
+
+  .gbp-song-rail {
+    max-height: 320px;
+  }
+}
