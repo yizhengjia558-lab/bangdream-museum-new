@@ -744,6 +744,16 @@
       "resource_set_name": "res020087"
     },
     {
+      "card_id": 2585,
+      "card_name": "ライバル偵察中！",
+      "rarity": "4-Star",
+      "event": "繚乱の奥庭、咲き誇る花々の茶会ガチャ",
+      "release_date": "2026-12-31",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res020092_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res020092_rip/card_after_training.png",
+      "resource_set_name": "res020092"
+    },
+    {
       "card_id": 90020,
       "card_name": "Frilly Peony",
       "rarity": "2-Star",

@@ -754,6 +754,16 @@
       "resource_set_name": "res011096"
     },
     {
+      "card_id": 2586,
+      "card_name": "笑顔に駆け上がって",
+      "rarity": "5-Star",
+      "event": "ドリームフェスティバルガチャ",
+      "release_date": "2026-12-31",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res011097_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res011097_rip/card_after_training.png",
+      "resource_set_name": "res011097"
+    },
+    {
       "card_id": 275,
       "card_name": "GBP盃",
       "rarity": "4-Star",

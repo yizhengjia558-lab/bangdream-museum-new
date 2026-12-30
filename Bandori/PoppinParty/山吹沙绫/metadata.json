@@ -664,6 +664,16 @@
       "resource_set_name": "res004083"
     },
     {
+      "card_id": 2584,
+      "card_name": "優雅に一休み",
+      "rarity": "2-Star",
+      "event": "千客万来！　おせちコンテスト！",
+      "release_date": "2026-12-31",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res004084_rip/card_normal.png",
+      "trained_image": "",
+      "resource_set_name": "res004084"
+    },
+    {
       "card_id": 5005,
       "card_name": "楚楚可憐",
       "rarity": "2-Star",

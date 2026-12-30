@@ -724,6 +724,16 @@
       "resource_set_name": "res013089"
     },
     {
+      "card_id": 2583,
+      "card_name": "これもまたおせち？",
+      "rarity": "3-Star",
+      "event": "千客万来！　おせちコンテスト！",
+      "release_date": "2026-12-31",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res013090_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res013090_rip/card_after_training.png",
+      "resource_set_name": "res013090"
+    },
+    {
       "card_id": 90013,
       "card_name": "Wonder∞Smile!",
       "rarity": "2-Star",

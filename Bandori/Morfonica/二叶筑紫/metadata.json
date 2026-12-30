@@ -424,6 +424,16 @@
       "resource_set_name": "res029045"
     },
     {
+      "card_id": 2582,
+      "card_name": "どうか今年も",
+      "rarity": "5-Star",
+      "event": "繚乱の奥庭、咲き誇る花々の茶会ガチャ",
+      "release_date": "2026-12-31",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res029049_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res029049_rip/card_after_training.png",
+      "resource_set_name": "res029049"
+    },
+    {
       "card_id": 90029,
       "card_name": "Stella Polaris",
       "rarity": "2-Star",

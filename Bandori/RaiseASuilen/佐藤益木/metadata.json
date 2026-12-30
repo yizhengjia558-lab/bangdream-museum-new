@@ -404,6 +404,16 @@
       "resource_set_name": "res033045"
     },
     {
+      "card_id": 2588,
+      "card_name": "新雪の攻防",
+      "rarity": "5-Star",
+      "event": "ドリームフェスティバルガチャ",
+      "release_date": "2026-12-31",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res033049_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res033049_rip/card_after_training.png",
+      "resource_set_name": "res033049"
+    },
+    {
       "card_id": 90033,
       "card_name": "Rampage!!!",
       "rarity": "2-Star",

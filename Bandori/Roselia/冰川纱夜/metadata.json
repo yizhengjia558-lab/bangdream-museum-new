@@ -754,6 +754,16 @@
       "resource_set_name": "res022085"
     },
     {
+      "card_id": 2587,
+      "card_name": "星の雨が降る夜",
+      "rarity": "5-Star",
+      "event": "ドリームフェスティバルガチャ",
+      "release_date": "2026-12-31",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res022089_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res022089_rip/card_after_training.png",
+      "resource_set_name": "res022089"
+    },
+    {
       "card_id": 90022,
       "card_name": "Mystical Bouquet",
       "rarity": "2-Star",

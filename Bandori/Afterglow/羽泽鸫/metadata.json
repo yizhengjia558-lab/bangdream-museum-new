@@ -744,6 +744,16 @@
       "resource_set_name": "res010084"
     },
     {
+      "card_id": 2581,
+      "card_name": "待ち望んだ瞬間",
+      "rarity": "5-Star",
+      "event": "繚乱の奥庭、咲き誇る花々の茶会ガチャ",
+      "release_date": "2026-12-31",
+      "untrained_image": "https://bestdori.com/assets/jp/characters/resourceset/res010089_rip/card_normal.png",
+      "trained_image": "https://bestdori.com/assets/jp/characters/resourceset/res010089_rip/card_after_training.png",
+      "resource_set_name": "res010089"
+    },
+    {
       "card_id": 90010,
       "card_name": "Get Up!",
       "rarity": "2-Star",

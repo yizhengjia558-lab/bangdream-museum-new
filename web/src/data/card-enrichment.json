@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-29T19:38:32.643118+00:00",
-  "matched": 2409,
-  "total": 2409,
+  "generated_at": "2026-12-30T19:03:16.104054+00:00",
+  "matched": 2417,
+  "total": 2417,
   "cards": {
     "1|奋不顾身向前冲！": {
       "character_id": 1,
@@ -3785,6 +3785,19 @@
       "live2d_asset_bundle_name": "004_live_event_352_ur",
       "animation_asset_bundle_name": null,
       "bestdori_type": "special"
+    },
+    "4|優雅に一休み": {
+      "character_id": 4,
+      "bestdori_card_id": 2584,
+      "stars": 2,
+      "attribute": "happy",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2503,
+      "sd_resource_name": "sd004084",
+      "live2d_asset_bundle_name": "004_live_event_353_r",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "event"
     },
     "4|楚楚可憐": {
       "character_id": 4,
@@ -9584,6 +9597,19 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
+    "10|待ち望んだ瞬間": {
+      "character_id": 10,
+      "bestdori_card_id": 2581,
+      "stars": 5,
+      "attribute": "pure",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2500,
+      "sd_resource_name": "sd010089",
+      "live2d_asset_bundle_name": "010_live_event_353_ur",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "special"
+    },
     "10|getup!": {
       "character_id": 10,
       "bestdori_card_id": 90010,
@@ -10571,6 +10597,19 @@
       "live2d_asset_bundle_name": "011_live_event_351_sr",
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
+    },
+    "11|笑顔に駆け上がって": {
+      "character_id": 11,
+      "bestdori_card_id": 2586,
+      "stars": 5,
+      "attribute": "happy",
+      "card_kind": "limited",
+      "release_year": 2026,
+      "costume_id": 2505,
+      "sd_resource_name": "sd011097",
+      "live2d_asset_bundle_name": "011_dream_festival_5_ur",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "dreamfes"
     },
     "11|gbp盃": {
       "character_id": 11,
@@ -12571,6 +12610,19 @@
       "costume_id": 2493,
       "sd_resource_name": "sd013089",
       "live2d_asset_bundle_name": "013_live_event_351_r",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "event"
+    },
+    "13|これもまたおせち？": {
+      "character_id": 13,
+      "bestdori_card_id": 2583,
+      "stars": 3,
+      "attribute": "power",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2502,
+      "sd_resource_name": "sd013090",
+      "live2d_asset_bundle_name": "013_live_event_353_sr",
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
     },
@@ -19516,6 +19568,19 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
     },
+    "20|ライバル偵察中！": {
+      "character_id": 20,
+      "bestdori_card_id": 2585,
+      "stars": 4,
+      "attribute": "pure",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2504,
+      "sd_resource_name": "sd020092",
+      "live2d_asset_bundle_name": "020_live_event_353_ssr",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "special"
+    },
     "20|frillypeony": {
       "character_id": 20,
       "bestdori_card_id": 90020,
@@ -21556,6 +21621,19 @@
       "live2d_asset_bundle_name": "022_live_event_333_ur",
       "animation_asset_bundle_name": null,
       "bestdori_type": "permanent"
+    },
+    "22|星の雨が降る夜": {
+      "character_id": 22,
+      "bestdori_card_id": 2587,
+      "stars": 5,
+      "attribute": "power",
+      "card_kind": "limited",
+      "release_year": 2026,
+      "costume_id": 2506,
+      "sd_resource_name": "sd022089",
+      "live2d_asset_bundle_name": "022_dream_festival_5_ur",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "dreamfes"
     },
     "22|mysticalbouquet": {
       "character_id": 22,
@@ -26965,6 +27043,19 @@
       "animation_asset_bundle_name": null,
       "bestdori_type": "dreamfes"
     },
+    "29|どうか今年も": {
+      "character_id": 29,
+      "bestdori_card_id": 2582,
+      "stars": 5,
+      "attribute": "pure",
+      "card_kind": "normal",
+      "release_year": 2026,
+      "costume_id": 2501,
+      "sd_resource_name": "sd029049",
+      "live2d_asset_bundle_name": "029_live_event_353_ur",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "special"
+    },
     "29|stellapolaris": {
       "character_id": 29,
       "bestdori_card_id": 90029,
@@ -29174,6 +29265,19 @@
       "live2d_asset_bundle_name": "033_live_event_329_r",
       "animation_asset_bundle_name": null,
       "bestdori_type": "event"
+    },
+    "33|新雪の攻防": {
+      "character_id": 33,
+      "bestdori_card_id": 2588,
+      "stars": 5,
+      "attribute": "cool",
+      "card_kind": "limited",
+      "release_year": 2026,
+      "costume_id": 2507,
+      "sd_resource_name": "sd033049",
+      "live2d_asset_bundle_name": "033_dream_festival_5_ur",
+      "animation_asset_bundle_name": null,
+      "bestdori_type": "dreamfes"
     },
     "33|rampage!!!": {
       "character_id": 33,
