@@ -94,7 +94,7 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
             <span className="home-quick-hub__go" aria-hidden>→</span>
           </Link>
 
-          <Link href="/stamps/" prefetch={false} className="home-quick-hub__card home-quick-hub__card--stamps">
+          <Link href="/ranking/?tab=stamps" prefetch={false} className="home-quick-hub__card home-quick-hub__card--stamps">
             <span className="home-quick-hub__icon" aria-hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
@@ -122,6 +122,36 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
             <span className="home-quick-hub__copy">
               <strong>{locale === "en" ? "4-Koma & Loading Art" : locale === "ja" ? "4コマ・1コマ漫画" : "官方四格漫画"}</strong>
               <span>{locale === "en" ? "620+ official 4-koma & loading illustrations" : locale === "ja" ? "公式4コマ＆ローディング1コマ画廊" : "620+ 官方四格与一格加载图 · 支持中/日版翻页阅读"}</span>
+            </span>
+            <span className="home-quick-hub__go" aria-hidden>→</span>
+          </Link>
+
+          <Link href="/relations/" prefetch={false} className="home-quick-hub__card home-quick-hub__card--relations">
+            <span className="home-quick-hub__icon" aria-hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="6" cy="6" r="2.5" />
+                <circle cx="18" cy="6" r="2.5" />
+                <circle cx="12" cy="18" r="2.5" />
+                <path d="M8.2 7.2 10.8 15.8M15.8 7.2 13.2 15.8M8.5 6h7" />
+              </svg>
+            </span>
+            <span className="home-quick-hub__copy">
+              <strong>{locale === "en" ? "Relationship Map" : locale === "ja" ? "キャラクター相関図" : "人物关系图"}</strong>
+              <span>{locale === "en" ? "Interactive cross-band bonds, schools & CRYCHIC" : locale === "ja" ? "バンドを超えた関係・学校・姉妹の相関図" : "跨乐队羁绊、同校/姐妹/打工与 CRYCHIC 关系网"}</span>
+            </span>
+            <span className="home-quick-hub__go" aria-hidden>→</span>
+          </Link>
+
+          <Link href="/pilgrimage/" prefetch={false} className="home-quick-hub__card home-quick-hub__card--pilgrimage">
+            <span className="home-quick-hub__icon" aria-hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" />
+                <circle cx="12" cy="11" r="2.2" />
+              </svg>
+            </span>
+            <span className="home-quick-hub__copy">
+              <strong>{locale === "en" ? "Pilgrimage Map" : locale === "ja" ? "聖地巡礼マップ" : "圣地巡礼地图"}</strong>
+              <span>{locale === "en" ? "Waseda, Shimokitazawa & Ikebukuro real-life spots" : locale === "ja" ? "早稲田・下北沢・池袋の舞台探訪ガイド" : "下北沢・早稻田・池袋经典地标与一键地图导航"}</span>
             </span>
             <span className="home-quick-hub__go" aria-hidden>→</span>
           </Link>

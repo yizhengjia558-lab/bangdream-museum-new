@@ -14,11 +14,22 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [exploreOpen, setExploreOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const exploreRef = useRef<HTMLDivElement>(null);
   const { t, locale } = useLocale();
   const { count: cardFavoriteCount } = useFavorites();
   const { favoriteIds } = useMusicPlayer();
   const favoriteCount = cardFavoriteCount + favoriteIds.length;
+
+  const EXPLORE_ITEMS = [
+    { href: "/costumes/", label: t("nav.costumes"), match: (p: string) => p.startsWith("/costumes") },
+    { href: "/comics/", label: locale === "en" ? "4-Koma" : locale === "ja" ? "4コマ漫画" : "官方四格", match: (p: string) => p.startsWith("/comics") },
+    { href: "/relations/", label: locale === "en" ? "Relations" : locale === "ja" ? "相関図" : "人物关系图", match: (p: string) => p.startsWith("/relations") },
+    { href: "/pilgrimage/", label: locale === "en" ? "Pilgrimage" : locale === "ja" ? "聖地巡礼" : "圣地巡礼", match: (p: string) => p.startsWith("/pilgrimage") },
+    { href: "/championship/", label: t("nav.championship"), match: (p: string) => p.startsWith("/championship") },
+  ];
+  const exploreActive = EXPLORE_ITEMS.some((item) => item.match(pathname));
 
   const MOBILE_EXTRA = [
     {
@@ -26,32 +37,24 @@ export function SiteHeader() {
       label: locale === "en" ? "Tiering Hub" : locale === "ja" ? "ランキング" : "冲榜中心",
       match: (p: string) => p.startsWith("/ranking") || p.startsWith("/formation") || p.startsWith("/stamps"),
     },
-    { href: "/comics/", label: locale === "en" ? "4-Koma" : locale === "ja" ? "4コマ漫画" : "四格漫画", match: (p: string) => p.startsWith("/comics") },
     { href: "/events/", label: t("nav.events"), match: (p: string) => p.startsWith("/events") },
-    {
-      href: "/championship/",
-      label: t("nav.championship"),
-      match: (p: string) => p.startsWith("/championship"),
-    },
+    { href: "/comics/", label: locale === "en" ? "4-Koma" : locale === "ja" ? "4コマ漫画" : "官方四格", match: (p: string) => p.startsWith("/comics") },
+    { href: "/relations/", label: locale === "en" ? "Relations" : locale === "ja" ? "相関図" : "人物关系图", match: (p: string) => p.startsWith("/relations") },
+    { href: "/pilgrimage/", label: locale === "en" ? "Pilgrimage" : locale === "ja" ? "聖地巡礼" : "圣地巡礼", match: (p: string) => p.startsWith("/pilgrimage") },
+    { href: "/championship/", label: t("nav.championship"), match: (p: string) => p.startsWith("/championship") },
   ];
   const mobileExtraActive = MOBILE_EXTRA.some((item) => item.match(pathname));
 
   const NAV = [
     { href: "/", label: t("nav.home"), match: (p: string) => p === "/" || p === "" },
-    { href: "/bands/", label: t("nav.bands"), match: (p: string) => p.startsWith("/bands") },
+    { href: "/bands/", label: t("nav.bands"), match: (p: string) => p.startsWith("/bands") || p.startsWith("/characters") },
     { href: "/music/", label: t("nav.music"), match: (p: string) => p.startsWith("/music") },
-    { href: "/costumes/", label: t("nav.costumes"), match: (p: string) => p.startsWith("/costumes") },
+    { href: "/events/", label: t("nav.events"), match: (p: string) => p.startsWith("/events") },
     {
       href: "/ranking/",
       label: locale === "en" ? "Tiering" : locale === "ja" ? "ランキング" : "冲榜",
       match: (p: string) => p.startsWith("/ranking") || p.startsWith("/formation") || p.startsWith("/stamps"),
     },
-    {
-      href: "/championship/",
-      label: t("nav.championship"),
-      match: (p: string) => p.startsWith("/championship"),
-    },
-    { href: "/favorites/", label: t("nav.favorites"), match: (p: string) => p.startsWith("/favorites") },
   ];
 
   useEffect(() => {
@@ -61,14 +64,17 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!mobileMenuOpen && !exploreOpen) return;
     const onPointerDown = (event: MouseEvent) => {
-      if (!mobileMenuRef.current?.contains(event.target as Node)) {
-        setMobileMenuOpen(false);
-      }
+      const target = event.target as Node;
+      if (mobileMenuOpen && !mobileMenuRef.current?.contains(target)) setMobileMenuOpen(false);
+      if (exploreOpen && !exploreRef.current?.contains(target)) setExploreOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileMenuOpen(false);
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        setExploreOpen(false);
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("keydown", onKeyDown);
@@ -76,7 +82,7 @@ export function SiteHeader() {
       document.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, exploreOpen]);
 
   return (
     <header className="global-site-header pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-2 sm:px-6 sm:pt-3">
@@ -167,7 +173,6 @@ export function SiteHeader() {
           <nav className="global-header-nav global-header-nav--desktop flex shrink-0 items-center gap-1">
             {NAV.map((item) => {
               const active = item.match(pathname);
-              const isFavorites = item.href === "/favorites/";
               return (
                 <Link
                   key={item.href}
@@ -180,12 +185,71 @@ export function SiteHeader() {
                   aria-current={active ? "page" : undefined}
                 >
                   {item.label}
-                  {isFavorites && favoriteCount > 0 && (
-                    <span className="nav-favorites-badge">{favoriteCount}</span>
-                  )}
                 </Link>
               );
             })}
+
+            <div ref={exploreRef} className="desktop-explore-wrap">
+              <button
+                type="button"
+                className={cn(
+                  "global-header-link console-dock__key desktop-explore-btn relative px-2.5 py-2 font-[family-name:var(--font-subtitle-active)] text-[11px] sm:px-3 sm:text-[12px]",
+                  (exploreOpen || exploreActive) && "global-header-link--active console-dock__key--active"
+                )}
+                aria-expanded={exploreOpen}
+                aria-haspopup="menu"
+                onClick={() => setExploreOpen((v) => !v)}
+              >
+                <span>{locale === "en" ? "Explore" : locale === "ja" ? "探索" : "探索"}</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  className={cn("mobile-more-chevron", exploreOpen && "is-open")}
+                  fill="none"
+                  aria-hidden
+                >
+                  <path
+                    d="M4 6.25 8 10.25 12 6.25"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+              {exploreOpen ? (
+                <div className="desktop-explore-sheet" role="menu">
+                  {EXPLORE_ITEMS.map((item) => {
+                    const active = item.match(pathname);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        prefetch={false}
+                        role="menuitem"
+                        className={cn("desktop-explore-sheet__link", active && "is-active")}
+                        aria-current={active ? "page" : undefined}
+                        onClick={() => setExploreOpen(false)}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              ) : null}
+            </div>
+
+            <Link
+              href="/favorites/"
+              prefetch={false}
+              className={cn(
+                "global-header-link console-dock__key relative px-2.5 py-2 font-[family-name:var(--font-subtitle-active)] text-[11px] sm:px-3 sm:text-[12px]",
+                pathname.startsWith("/favorites") && "global-header-link--active console-dock__key--active"
+              )}
+              aria-current={pathname.startsWith("/favorites") ? "page" : undefined}
+            >
+              {t("nav.favorites")}
+              {favoriteCount > 0 && <span className="nav-favorites-badge">{favoriteCount}</span>}
+            </Link>
           </nav>
 
           <DisplaySettingsPopover />

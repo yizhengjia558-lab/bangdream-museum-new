@@ -3,7 +3,7 @@ export async function onRequest(context) {
   const pathParts = context.params.path;
   const path = Array.isArray(pathParts) ? pathParts.join("/") : String(pathParts ?? "");
 
-  if (!path || path.includes("..") || !/^tracker\//i.test(path)) {
+  if (!path || path.includes("..") || !/^(tracker|charts|songs|events|cards)\//i.test(path)) {
     return new Response("Bad request", { status: 400 });
   }
 

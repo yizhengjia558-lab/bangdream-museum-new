@@ -6,7 +6,7 @@ export async function onRequest(context) {
     rawFromUrl ||
     (Array.isArray(paramPath) ? paramPath.join("/") : String(paramPath ?? ""));
 
-  if (!path || path.includes("..") || !/^tracker\//i.test(path)) {
+  if (!path || path.includes("..") || !/^(tracker|charts|songs|events|cards)\//i.test(path)) {
     return new Response("Bad request", { status: 400 });
   }
 

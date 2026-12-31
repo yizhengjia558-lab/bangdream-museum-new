@@ -5,7 +5,7 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import { VisitorCount } from "@/components/analytics/VisitorCount";
 
 export function SiteFooter() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
 
   const links = [
     { href: "/", label: t("nav.home") },
@@ -13,10 +13,12 @@ export function SiteFooter() {
     { href: "/music/", label: t("nav.music") },
     { href: "/costumes/", label: t("nav.costumes") },
     { href: "/events/", label: t("nav.events") },
-    { href: "/ranking/", label: "冲榜中心" },
-    { href: "/ranking/?tab=degrees", label: "称号牌子" },
-    { href: "/ranking/?tab=stamps", label: "协力表情包" },
-    { href: "/comics/", label: "四格漫画" },
+    { href: "/ranking/", label: locale === "en" ? "Tiering Hub" : locale === "ja" ? "ランキング" : "冲榜中心" },
+    { href: "/ranking/?tab=degrees", label: locale === "en" ? "Ranking Titles" : locale === "ja" ? "称号牌子" : "称号牌子" },
+    { href: "/ranking/?tab=stamps", label: locale === "en" ? "Multi-Live Stamps" : locale === "ja" ? "協力スタンプ" : "协力表情包" },
+    { href: "/comics/", label: locale === "en" ? "4-Koma" : locale === "ja" ? "4コマ漫画" : "官方四格" },
+    { href: "/relations/", label: locale === "en" ? "Relations" : locale === "ja" ? "相関図" : "人物关系图" },
+    { href: "/pilgrimage/", label: locale === "en" ? "Pilgrimage" : locale === "ja" ? "聖地巡礼" : "圣地巡礼" },
     { href: "/championship/", label: t("nav.championship") },
     { href: "/favorites/", label: t("nav.favorites") },
   ];

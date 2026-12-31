@@ -3,11 +3,9 @@ import {
   getCharactersByBand,
   getHeroRiverCards,
   getHomeBandsData,
-  getRecentCards,
 } from "@/lib/data-server";
 import { getHomePulseData } from "@/lib/home-pulse";
 import { HeroMainVisual } from "@/components/home/HeroMainVisual";
-import { HomeNewCardsSection } from "@/components/home/HomeNewCardsSection";
 import { HomePulseSection } from "@/components/home/HomePulseSection";
 import { HomeBandsSection } from "@/components/home/HomeBandsSection";
 import { BAND_THEMES } from "@/lib/themes";
@@ -17,7 +15,6 @@ import type { HeroBannerSlide } from "@/lib/hero-banner";
 export default function HomePage() {
   const riverCards = getHeroRiverCards();
   const homeBands = getHomeBandsData();
-  const recent = getRecentCards(12);
   const pulse = getHomePulseData();
   const allCards = getAllSiteCards();
 
@@ -62,7 +59,6 @@ export default function HomePage() {
     <div className="museum-page home-page">
       <HeroMainVisual riverCards={riverCards} bannerSlides={bannerSlides} />
       <HomePulseSection pulse={pulse} />
-      <HomeNewCardsSection recent={recent} />
       <HomeBandsSection bands={homeBands} />
     </div>
   );

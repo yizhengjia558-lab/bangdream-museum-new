@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/museum-upgrades.css";
 
 /* ── Light Mode (default) — Twilight Mist lavender-gray (soft, glare-free) ── */
 :root,
@@ -18864,7 +18865,12 @@ textarea:focus-visible {
   color: var(--cd-ink-soft);
 }
 
-@media (max-width: 767px) { .bday-wall { padding: 0.95rem; border-radius: 18px; } }
+@media (max-width: 767px) {
+  .bday-wall {
+    padding: 0.95rem;
+    border-radius: 18px;
+  }
+}
 
 /* ============================================================================
    Event Detail Upgrade: Mode Badges, Attribute Pills, All New Cards (Untrained+Trained),
@@ -19831,11 +19837,9 @@ body:has(.band-skin-scope) .bd-page-bg__emblems {
   height: 100%;
   min-width: 0;
   border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    var(--progress-accent, #ff5a7a) 0%,
-    color-mix(in srgb, var(--progress-accent, #ff5a7a) 72%, #ffffff) 100%
-  );
+  background: linear-gradient(90deg,
+      var(--progress-accent, #ff5a7a) 0%,
+      color-mix(in srgb, var(--progress-accent, #ff5a7a) 72%, #ffffff) 100%);
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -20746,7 +20750,7 @@ body {
     display: none;
   }
 
-  .stamps-chip-row > * {
+  .stamps-chip-row>* {
     flex-shrink: 0;
   }
 
@@ -21277,11 +21281,9 @@ body {
   bottom: 1.2rem;
   left: 0.9rem;
   width: 2px;
-  background: linear-gradient(
-    180deg,
-    var(--chronicle-accent, #ff5a7a) 0%,
-    color-mix(in srgb, var(--chronicle-accent, #ff5a7a) 22%, transparent) 100%
-  );
+  background: linear-gradient(180deg,
+      var(--chronicle-accent, #ff5a7a) 0%,
+      color-mix(in srgb, var(--chronicle-accent, #ff5a7a) 22%, transparent) 100%);
 }
 
 .chronicle-item {
@@ -21426,11 +21428,9 @@ body {
   padding: 1.5rem 1.25rem 1.6rem;
   border-radius: 26px;
   border: 1px solid color-mix(in srgb, var(--song-accent, #ff5a7a) 32%, var(--glass-border));
-  background: radial-gradient(
-      75% 60% at 50% 25%,
+  background: radial-gradient(75% 60% at 50% 25%,
       color-mix(in srgb, var(--song-accent, #ff5a7a) 18%, transparent),
-      transparent 70%
-    ),
+      transparent 70%),
     var(--glass-bg-strong);
   box-shadow: var(--glass-shadow);
   overflow: hidden;
@@ -22083,6 +22083,7 @@ body {
 
 /* ── Phone Portrait (<= 767px) ── */
 @media (max-width: 767px) {
+
   .ranking-hub-page,
   .music-page {
     padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
@@ -22226,7 +22227,7 @@ body {
 
 /* ── Phone Landscape (short height <= 520px) ── */
 @media (orientation: landscape) and (max-height: 520px) {
-  .ranking-hub-page > .page-section:first-of-type {
+  .ranking-hub-page>.page-section:first-of-type {
     padding-top: 4.5rem;
     padding-bottom: 0.5rem;
   }

@@ -18,7 +18,7 @@ const server = http.createServer((req, res) => {
   const url = req.url ?? "";
   if (url.startsWith("/bestdori-api/")) {
     const apiPath = url.slice("/bestdori-api/".length);
-    if (!apiPath || apiPath.includes("..") || !/^tracker\//i.test(apiPath)) {
+    if (!apiPath || apiPath.includes("..") || !/^(tracker|charts|songs|events|cards)\//i.test(apiPath)) {
       res.writeHead(400);
       res.end("Bad request");
       return;

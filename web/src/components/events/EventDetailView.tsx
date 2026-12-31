@@ -6,6 +6,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { CardCornerBadges } from "@/components/cards/CardCornerBadges";
 import { CardDetailModal } from "@/components/cards/CardDetailModal";
+import { StoryReaderPanel } from "@/components/story/StoryReaderPanel";
 import { EventTierTracker } from "@/components/events/EventTierTracker";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { getCardName, getCharacterName } from "@/lib/i18n/display";
@@ -589,6 +590,12 @@ export function EventDetailView({ event }: { event: ResolvedEvent }) {
               })}
             </ul>
           )}
+        </div>
+      </section>
+
+      <section className="page-section relative pb-14">
+        <div className="relative page-container">
+          <StoryReaderPanel mode="event" eventId={event.id} />
         </div>
       </section>
 

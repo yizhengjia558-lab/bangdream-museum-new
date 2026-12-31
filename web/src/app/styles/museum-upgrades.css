@@ -1,0 +1,382 @@
+/* ============================================================================
+ * BanG Dream! Museum — Modular Visual Hierarchy, Floating Chrome & Feature Styles
+ * ============================================================================ */
+
+:root {
+  --header-h: 68px;
+  --bottom-nav-h: 0px;
+  --player-dock-h: 0px;
+  --floating-safe-bottom: calc(var(--bottom-nav-h) + var(--player-dock-h) + 16px);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --bottom-nav-h: 68px;
+  }
+}
+
+/* ── 1. Elevated Surface Hierarchy (Crisper Light & Dark Contrast) ── */
+:root,
+[data-theme="light"] {
+  --glass-bg: rgba(255, 255, 255, 0.94);
+  --glass-bg-strong: #ffffff;
+  --glass-border: rgba(132, 122, 174, 0.28);
+  --glass-border-strong: rgba(122, 110, 168, 0.44);
+  --glass-shadow: 0 10px 28px rgba(38, 32, 58, 0.08), 0 2px 8px rgba(38, 32, 58, 0.04);
+  --glass-shadow-soft: 0 6px 18px rgba(38, 32, 58, 0.06);
+}
+
+[data-theme="dark"] {
+  --glass-bg: rgba(34, 26, 46, 0.92);
+  --glass-bg-strong: rgba(44, 34, 58, 0.97);
+  --glass-border: rgba(255, 168, 198, 0.22);
+  --glass-border-strong: rgba(255, 178, 206, 0.34);
+}
+
+/* Restore sharp visual anchor for Chinese display headings */
+html[data-locale="zh"] .stage-hero__title,
+html[data-locale="zh"] .section-display,
+html[data-locale="zh"] .home-pulse__title {
+  font-weight: 700 !important;
+  letter-spacing: 0.015em;
+}
+
+/* Per-route subtle thematic accent differentiation */
+.ranking-hub-page {
+  --page-accent: #f59e0b;
+}
+.events-page {
+  --page-accent: #ec4899;
+}
+.relations-page {
+  --page-accent: #6366f1;
+}
+.pilgrimage-page {
+  --page-accent: #0ea5e9;
+}
+
+/* ── 2. Floating Chrome Anti-Overlap Coordination ── */
+main.relative.flex-1 {
+  padding-bottom: max(0px, calc(var(--bottom-nav-h) + 8px));
+}
+
+.scroll-to-top-btn,
+button[aria-label*="顶部"],
+button[aria-label*="top" i] {
+  bottom: calc(var(--floating-safe-bottom) + 64px);
+}
+
+/* ── 3. Desktop Header "Explore" Dropdown ── */
+.desktop-explore-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.desktop-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.desktop-explore-sheet {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 168px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 80;
+}
+
+.desktop-explore-sheet__link {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.desktop-explore-sheet__link:hover {
+  background: var(--glass-hover);
+  color: var(--brand-pink-ink);
+}
+
+.desktop-explore-sheet__link.is-active {
+  background: rgba(255, 90, 122, 0.14);
+  color: var(--brand-pink-ink);
+}
+
+/* Home quick hub 5-item adaptive grid */
+.home-quick-hub {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+}
+
+/* ── 4. Events Multi-Dimensional Filter Bar ── */
+.events-filter-bar {
+  margin: 0 0 24px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.events-filter-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.events-filter-bar__input {
+  flex: 1 1 220px;
+  min-width: 180px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--museum-bg);
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.events-filter-bar__input:focus {
+  border-color: var(--brand-pink);
+  box-shadow: 0 0 0 3px rgba(255, 90, 122, 0.14);
+}
+
+.events-filter-bar__select {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--museum-bg);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.events-filter-bar__count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.events-filter-bar__reset {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 90, 122, 0.35);
+  background: rgba(255, 90, 122, 0.1);
+  color: var(--brand-pink-ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.events-filter-bar__bands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.events-band-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--museum-bg);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.events-band-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pill-accent, var(--brand-pink));
+}
+
+.events-band-pill.is-active {
+  background: var(--pill-accent, var(--brand-pink));
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.events-band-pill.is-active .events-band-pill__dot {
+  background: #ffffff;
+}
+
+/* ── 5. Shared Museum Upgrade Cards / Modals / Tools ── */
+.museum-card-panel {
+  border-radius: 22px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-soft);
+  padding: 20px;
+}
+
+.museum-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border-strong);
+  background: var(--glass-bg-strong);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.museum-pill-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--brand-pink);
+  color: var(--brand-pink-ink);
+}
+
+.museum-pill-btn--primary {
+  background: var(--brand-pink-cta);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.museum-pill-btn--primary:hover {
+  background: var(--brand-pink);
+  color: #ffffff;
+}
+
+/* Chart Preview Modal / Drawer */
+.chart-preview-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(14, 10, 24, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.chart-preview-modal {
+  width: 100%;
+  max-width: 900px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chart-preview-canvas-wrap {
+  position: relative;
+  height: 400px;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: #120e1e;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Story Reader Bubbles */
+.story-reader-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.story-bubble {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--museum-bg);
+  border: 1px solid var(--glass-border);
+  border-left: 3.5px solid var(--speaker-color, var(--brand-pink));
+}
+
+.story-bubble__speaker {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--speaker-color, var(--brand-pink-ink));
+  margin-bottom: 3px;
+}
+
+.story-bubble__text {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+}
+
+/* Relationship Graph */
+.relations-canvas-shell {
+  position: relative;
+  border-radius: 24px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+}
+
+.relations-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: manipulation;
+}
+
+/* Pilgrimage Grid */
+.pilgrimage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.pilgrimage-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-soft);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.pilgrimage-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow);
+}

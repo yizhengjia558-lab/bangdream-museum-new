@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { BandBackButton } from "@/components/bands/BandBackButton";
 import { useMusicPlayer } from "@/components/music/MusicPlayerProvider";
 import { SongJacketImage } from "@/components/music/SongJacketImage";
+import { SongChartDetailModal } from "@/components/music/SongChartDetailModal";
 import { GbpSongCarousel } from "@/components/music/GbpSongCarousel";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useLocale } from "@/components/i18n/LocaleProvider";
@@ -90,7 +91,9 @@ function parseSort(raw: string | null): SongSort {
     raw === "title" ||
     raw === "bpm" ||
     raw === "length" ||
-    raw === "composer"
+    raw === "composer" ||
+    raw === "pt_eff" ||
+    raw === "score_eff"
   ) {
     return raw;
   }
@@ -122,6 +125,7 @@ export function MusicPageView() {
 
   const activeBand = activeSlug ? BAND_THEMES.find((band) => band.slug === activeSlug) : null;
   const accent = activeBand?.colors.primary ?? "#e9435e";
+  const [inspectSong, setInspectSong] = useState<SongData | null>(null);
   const {
     current,
     playing,
@@ -381,6 +385,8 @@ export function MusicPageView() {
                   ["title", t("music.sortTitle")],
                   ["bpm", t("music.sortBpm")],
                   ["length", t("music.sortLength")],
+                  ["pt_eff", locale === "en" ? "PT Efficiency" : locale === "ja" ? "PT効率" : "冲榜 PT 效率"],
+                  ["score_eff", locale === "en" ? "Score Meta" : locale === "ja" ? "スコア効率" : "高分效率"],
                   ["composer", t("music.sortComposer")],
                 ] as const
               ).map(([value, label]) => (
@@ -546,6 +552,14 @@ export function MusicPageView() {
                       </button>
                       <button
                         type="button"
+                        className="music-jacket__btn"
+                        onClick={() => setInspectSong(song)}
+                        title={locale === "en" ? "Chart & Stats" : "查看谱面与效率详情"}
+                      >
+                        {locale === "en" ? "Chart" : locale === "ja" ? "譜面" : "谱面"}
+                      </button>
+                      <button
+                        type="button"
                         className={cn("music-jacket__btn music-jacket__btn--heart", liked && "is-active")}
                         onClick={() => toggleSongFavorite(song.id)}
                         aria-pressed={liked}
@@ -625,6 +639,13 @@ export function MusicPageView() {
                         </button>
                         <button
                           type="button"
+                          className="music-jacket__btn"
+                          onClick={() => setInspectSong(song)}
+                        >
+                          {locale === "en" ? "Chart" : locale === "ja" ? "譜面" : "谱面/详情"}
+                        </button>
+                        <button
+                          type="button"
                           className={cn(
                             "music-jacket__btn music-jacket__btn--heart",
                             liked && "is-active"
@@ -654,6 +675,13 @@ export function MusicPageView() {
           )}
         </div>
       </section>
+
+      <SongChartDetailModal
+        song={inspectSong}
+        locale={locale}
+        onClose={() => setInspectSong(null)}
+        onPlay={(s) => playSong(s, filtered)}
+      />
     </div>
   );
 }

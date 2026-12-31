@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { AssetImage } from "@/components/ui/AssetImage";
 import { CardGalleryItem } from "@/components/cards/CardGalleryItem";
 import { CardDetailModal } from "@/components/cards/CardDetailModal";
+import { MuseumCollectionShareCard } from "@/components/favorites/MuseumCollectionShareCard";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
 import { useCollection } from "@/components/collection/CollectionProvider";
 import { SongJacketImage } from "@/components/music/SongJacketImage";
@@ -404,6 +405,8 @@ export function FavoritesPageView() {
               </div>
             ) : null}
           </GlassPanel>
+
+          <MuseumCollectionShareCard catalog={catalog} />
 
           {tab === "cards" && availableBands.length > 1 ? (
             <div className="favorites-band-filters" role="group" aria-label={t("costumes.filterBand")}>

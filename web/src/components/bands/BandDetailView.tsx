@@ -10,6 +10,7 @@ import {
   BandChronicleTimeline,
   type ChronicleEventItem,
 } from "@/components/bands/BandChronicleTimeline";
+import { BandDiscographySection } from "@/components/bands/BandDiscographySection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BandLogo } from "@/components/ui/BandLogo";
 import { BandBackButton } from "@/components/bands/BandBackButton";
@@ -177,6 +178,12 @@ export function BandDetailView({
           </p>
         </div>
       </section>
+
+      <BandDiscographySection
+        bandSlug={band.slug}
+        bandName={bandName}
+        accentColor={band.colors.primary}
+      />
 
       {chronicleEvents.length > 0 ? (
         <section className="page-section relative py-14 sm:py-16">

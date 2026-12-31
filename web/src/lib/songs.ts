@@ -10,7 +10,7 @@ import { getBandBySlug, type BandTheme } from "@/lib/themes";
 
 export type SongTagFilter = "all" | "normal" | "anime" | "tie_up";
 export type SongExpertFilter = "all" | "le20" | "21to25" | "ge26";
-export type SongSort = "newest" | "oldest" | "title" | "bpm" | "length" | "composer";
+export type SongSort = "newest" | "oldest" | "title" | "bpm" | "length" | "composer" | "pt_eff" | "score_eff";
 export type MusicGalleryView = "cover" | "list";
 
 export function getSongCredit(
@@ -172,8 +172,41 @@ export function filterSongsByExpert(songs: SongData[], expert: SongExpertFilter)
   });
 }
 
+export interface SongEfficiencyMeta {
+  ptIndex: number;
+  ptTier: "S+" | "S" | "A" | "B";
+  scoreIndex: number;
+  scoreTier: "S+" | "S" | "A" | "B";
+  isCover: boolean;
+}
+
+export function getSongEfficiencyMeta(song: SongData): SongEfficiencyMeta {
+  const len = song.length && song.length > 30 ? song.length : 115;
+  // Shorter tracks yield higher event PT per hour (105s = 100 baseline)
+  const ptIndex = Math.round((105 / len) * 100);
+  const ptTier = len <= 95 ? "S+" : len <= 108 ? "S" : len <= 124 ? "A" : "B";
+  const topDiff = Math.max(song.difficulty?.special ?? 0, song.difficulty?.expert ?? 0, song.difficulty?.hard ?? 0, 15);
+  const bpmFactor = song.bpm ? Math.min(18, Math.max(0, (song.bpm - 130) * 0.15)) : 6;
+  const scoreIndex = Math.round(topDiff * 3.1 + bpmFactor + (115 / len) * 8);
+  const scoreTier = scoreIndex >= 106 ? "S+" : scoreIndex >= 96 ? "S" : scoreIndex >= 85 ? "A" : "B";
+  const isCover = song.tag === "anime" || song.tag === "tie_up";
+  return { ptIndex, ptTier, scoreIndex, scoreTier, isCover };
+}
+
 export function sortSongs(songs: SongData[], sort: SongSort, locale: Locale): SongData[] {
   const next = [...songs];
+  if (sort === "pt_eff") {
+    next.sort((a, b) => {
+      const la = a.length && a.length > 30 ? a.length : 999;
+      const lb = b.length && b.length > 30 ? b.length : 999;
+      return la - lb || b.id - a.id;
+    });
+    return next;
+  }
+  if (sort === "score_eff") {
+    next.sort((a, b) => getSongEfficiencyMeta(b).scoreIndex - getSongEfficiencyMeta(a).scoreIndex || b.id - a.id);
+    return next;
+  }
   if (sort === "title") {
     next.sort((a, b) => getSongTitle(a, locale).localeCompare(getSongTitle(b, locale), locale));
     return next;

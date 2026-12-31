@@ -8,6 +8,7 @@ import { CardFavoriteButton } from "@/components/cards/CardFavoriteButton";
 import { CardCollectionButtons } from "@/components/collection/CardCollectionButtons";
 import { CardPaletteBackground } from "@/components/cards/CardPaletteBackground";
 import { CardLive2DViewer } from "@/components/cards/CardLive2DViewer";
+import { StoryReaderPanel } from "@/components/story/StoryReaderPanel";
 import { KirafesDynamicStage } from "@/components/cards/KirafesDynamicStage";
 import { useCardPalette } from "@/hooks/useCardPalette";
 import { useLocale } from "@/components/i18n/LocaleProvider";
@@ -626,6 +627,12 @@ export function CardDetailModal({
                   />
                 ) : null}
               </div>
+
+              {item.card.bestdori_card_id ? (
+                <div className="px-4 pb-4">
+                  <StoryReaderPanel mode="card" cardId={item.card.bestdori_card_id} compact />
+                </div>
+              ) : null}
 
             </motion.div>
           </motion.div>

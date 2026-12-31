@@ -26,6 +26,7 @@ interface CollectionContextValue {
   isWishlisted: (cardId: string) => boolean;
   toggleOwned: (cardId: string) => void;
   toggleWishlist: (cardId: string) => void;
+  importCollection: (incoming: { owned?: string[]; wishlist?: string[] }) => { ownedAdded: number; wishlistAdded: number };
   getStats: (cards: ReadonlyArray<{ id: string }>) => CollectionStats;
 }
 
@@ -96,6 +97,43 @@ export function CollectionProvider({ children }: { children: React.ReactNode }) 
     });
   }, []);
 
+  const importCollection = useCallback(
+    (incoming: { owned?: string[]; wishlist?: string[] }) => {
+      let ownedAdded = 0;
+      let wishlistAdded = 0;
+      setPayload((prev) => {
+        const nextOwnedSet = new Set(prev.owned);
+        const nextOwned = [...prev.owned];
+        for (const id of incoming.owned || []) {
+          if (typeof id === "string" && id && !nextOwnedSet.has(id)) {
+            nextOwnedSet.add(id);
+            nextOwned.push(id);
+            ownedAdded += 1;
+          }
+        }
+        const nextWishSet = new Set(prev.wishlist);
+        const nextWishlist = prev.wishlist.filter((id) => !nextOwnedSet.has(id));
+        for (const id of incoming.wishlist || []) {
+          if (typeof id === "string" && id && !nextOwnedSet.has(id) && !nextWishSet.has(id)) {
+            nextWishSet.add(id);
+            nextWishlist.push(id);
+            wishlistAdded += 1;
+          }
+        }
+        const next: CollectionPayload = {
+          v: 1,
+          owned: nextOwned,
+          wishlist: nextWishlist,
+          updatedAt: Date.now(),
+        };
+        saveCollectionPayload(next);
+        return next;
+      });
+      return { ownedAdded, wishlistAdded };
+    },
+    []
+  );
+
   const getStats = useCallback(
     (cards: ReadonlyArray<{ id: string }>): CollectionStats => {
       const total = cards.length;
@@ -127,9 +165,10 @@ export function CollectionProvider({ children }: { children: React.ReactNode }) 
       isWishlisted,
       toggleOwned,
       toggleWishlist,
+      importCollection,
       getStats,
     }),
-    [payload, ready, isOwned, isWishlisted, toggleOwned, toggleWishlist, getStats]
+    [payload, ready, isOwned, isWishlisted, toggleOwned, toggleWishlist, importCollection, getStats]
   );
 
   return <CollectionContext.Provider value={value}>{children}</CollectionContext.Provider>;
