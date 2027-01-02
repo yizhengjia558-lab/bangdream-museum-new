@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,16148,t=>{"use strict";var a=t.i(95768);t.i(61530),t.s(["fetchCardsCatalog",()=>a.fetchCardsCatalog])}]);

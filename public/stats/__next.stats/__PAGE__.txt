@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[21158,["/_next/static/chunks/1bi4vg3qdl22w.js","/_next/static/chunks/32hx6zxd38li-.js","/_next/static/chunks/28am8u23d9_z3.js","/_next/static/chunks/1s2ye36za3mag.js","/_next/static/chunks/3pw4h6c7og2jf.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/3svdf9q7tvw8v.js","/_next/static/chunks/1hfpz102cx6fd.js"],"StatsDashboard"]
+3:I[97367,["/_next/static/chunks/1bi4vg3qdl22w.js","/_next/static/chunks/32hx6zxd38li-.js","/_next/static/chunks/28am8u23d9_z3.js","/_next/static/chunks/1s2ye36za3mag.js","/_next/static/chunks/3pw4h6c7og2jf.js","/_next/static/chunks/14mrh2-p_w84d.js","/_next/static/chunks/3svdf9q7tvw8v.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"museum-page relative min-h-screen pb-24","children":["$","$L2",null,{}]}],[["$","script","script-0",{"src":"/_next/static/chunks/1hfpz102cx6fd.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"dY9sKFHtSaNj3g93c9S4U"}
+5:null

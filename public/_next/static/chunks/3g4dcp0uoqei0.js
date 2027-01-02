@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,98575,e=>{"use strict";var t=e.i(71645);e.s(["default",0,function({children:e}){return(0,t.useEffect)(()=>(document.body.classList.add("live2d-embed-route"),()=>document.body.classList.remove("live2d-embed-route")),[]),e}])}]);

@@ -1,0 +1,19 @@
+{
+  "name": "BanG Dream! 数字角色博物馆",
+  "short_name": "邦邦博物馆",
+  "description": "BanG Dream! Girls Band Party! 高清角色立绘、833 首乐队曲库、Live2D 换装与模拟十连抽卡",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff9fb",
+  "theme_color": "#ff5a7a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
