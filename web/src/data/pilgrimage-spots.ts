@@ -85,29 +85,40 @@ export const PILGRIMAGE_ROUTES: PilgrimageRoute[] = [
       en: "Route B: Poppin'Party Waseda & Kanda River Walk",
     },
     desc: {
-      zh: "沿着神田川与路面电车轨道漫步，重温第一季香澄、有咲与伙伴们放学后的闪耀日常。",
-      ja: "神田川沿いと路面電車を辿り、アニメ1期のキラキラドキドキな日常を追体験。",
-      en: "Stroll along the Kanda River and tram tracks to relive Poppin'Party's iconic Season 1 moments.",
+      zh: "沿着神田川与路面电车轨道漫步，从高田马场一路走到早稻田与面影桥，重温第一季香澄与伙伴们的闪耀日常。",
+      ja: "高田馬場〜早稲田〜神田川沿いを辿り、アニメ1期のキラキラドキドキな日常を追体験。",
+      en: "Stroll from Takadanobaba along the Kanda River and tram tracks to relive Poppin'Party's iconic Season 1 moments.",
     },
-    spotIds: ["toden-waseda", "edogawa-park", "chitose-bridge"],
+    spotIds: ["takadanobaba", "toden-waseda", "edogawa-park", "chitose-bridge"],
   },
   {
     id: "rock-live-tour",
     color: "#e63946",
-    duration: { zh: "约 4 小时（午后至傍晚）", ja: "約4時間（午後〜夕方）", en: "4 hrs (Afternoon–Sunset)" },
+    duration: { zh: "约 4.5–5 小时（午后至夜晚）", ja: "約4.5〜5時間（午後〜夜）", en: "4.5–5 hrs (Afternoon–Night)" },
     title: {
-      zh: "路线 C：下北沢夕阳摇滚 × 涩谷乐器街 × 武道馆",
-      ja: "コースC：下北沢・渋谷楽器街・日本武道館",
-      en: "Route C: Shimokitazawa Rock, Shibuya & Budokan",
+      zh: "路线 C：下北沢摇滚 × 涩谷乐器 × 武道馆 × 秋叶原",
+      ja: "コースC：下北沢・渋谷・武道館・秋葉原",
+      en: "Route C: Shimokitazawa, Shibuya, Budokan & Akihabara",
     },
     desc: {
-      zh: "午后逛下北沢 Live House 与中古唱片街，顺道去涩谷打卡 ESP 成员同款吉他，傍晚在武道馆收尾。",
-      ja: "下北沢でライブハウス文化を体感し、渋谷の楽器店と夢の舞台・日本武道館へ。",
-      en: "Explore Shimokitazawa's indie venues, visit Shibuya's guitar shops, and finish at Nippon Budokan.",
+      zh: "午后逛下北沢 Live House 与涩谷 ESP 乐器馆，打卡日本武道馆后顺路到秋叶原收邦邦官方周边与联名店。",
+      ja: "下北沢でライブハウス文化を体感し、渋谷・武道館・秋葉原のグッズ聖地まで巡る充実コース。",
+      en: "Explore Shimokitazawa live houses, Shibuya guitar shops, Nippon Budokan, and finish with goods shopping in Akihabara.",
     },
-    spotIds: ["shimokitazawa-shelter", "shibuya-scramble", "nippon-budokan"],
+    spotIds: ["shimokitazawa-shelter", "shibuya-scramble", "nippon-budokan", "akihabara"],
   },
 ];
+
+export function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+  const R = 6371;
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const x =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+}
 
 export const PILGRIMAGE_SPOTS: PilgrimageSpot[] = [
   {
@@ -448,6 +459,74 @@ export const PILGRIMAGE_SPOTS: PilgrimageSpot[] = [
       zh: "从九段下站穿过田安门进入北之丸公园，招牌金色「洋葱头」屋顶与武道馆正门铭牌是所有邦邦人必拍机位。",
       ja: "田安門を抜けて正面の看板と大屋根（擬宝珠）を収めるのが定番ショット。",
       en: "Walk through Tayasu-mon Gate for the classic front-plaque and golden onion-spire photo.",
+    },
+  },
+  {
+    id: "takadanobaba",
+    area: "waseda",
+    image: "/images/pilgrimage/takadanobaba.jpg",
+    photoCaption: {
+      zh: "新宿区・JR 高田马场站早稻田口实景",
+      ja: "JR高田馬場駅 早稲田口",
+      en: "JR Takadanobaba Station Waseda Exit",
+    },
+    name: { zh: "高田马场站 & 早稻田通商圈", ja: "高田馬場駅・早稲田通り", en: "Takadanobaba Sta. & Waseda-dori" },
+    address: "東京都新宿区高田馬場1-35",
+    station: {
+      zh: "JR 山手线 / 西武新宿线 / 东西线 高田马场站 直达",
+      ja: "JR山手線・東西線 高田馬場駅 すぐ",
+      en: "JR Yamanote / Tozai Takadanobaba Sta.",
+    },
+    bestTime: { zh: "白天或放学傍晚（沿早稻田通一路漫步至早稻田站）", ja: "日中〜夕方", en: "Daytime to afternoon" },
+    episodes: ["BanG Dream! S1", "MyGO!!!!! 通勤线"],
+    lat: 35.7123,
+    lng: 139.7038,
+    mapX: 342,
+    mapY: 205,
+    bands: ["poppin-party", "mygo"],
+    scene: {
+      zh: "连接山手线与早稻田区域的核心换乘门户，站前 BigBox 与早稻田通沿线聚集了排练室、乐器店与学生街景，是 Poppin'Party 巡礼最顺路的起点。",
+      ja: "早稲田エリアへの玄関口。駅前のBIGBOXや早稲田通り沿いはバンドリ！1期巡礼のスタート地点に最適。",
+      en: "Gateway connecting the Yamanote Line to Waseda — lined with rehearsal studios and student streets from Season 1.",
+    },
+    tip: {
+      zh: "从高田马场早稻田口出发，沿着早稻田通向东步行约 15 分钟即可无缝接上都电早稻田站与神田川。",
+      ja: "早稲田口から早稲田通りを東へ徒歩約15分で都電早稲田駅・神田川へ繋がります。",
+      en: "Walk 15 minutes east down Waseda-dori to connect seamlessly with Toden Waseda Station and the Kanda River.",
+    },
+  },
+  {
+    id: "akihabara",
+    area: "live-venues",
+    image: "/images/pilgrimage/akihabara.jpg",
+    photoCaption: {
+      zh: "千代田区・秋叶原电器街实景",
+      ja: "秋葉原 電気街（千代田区）",
+      en: "Akihabara Electric Town, Tokyo",
+    },
+    name: { zh: "秋叶原（Bushiroad 官方周边 & 联名圣地）", ja: "秋葉原（ブシロード・グッズ聖地）", en: "Akihabara (Bushiroad & Goods Hub)" },
+    address: "東京都千代田区外神田1丁目〜4丁目",
+    station: {
+      zh: "JR 山手线 / 总武线 秋叶原站 电器街口 出站即达",
+      ja: "JR秋葉原駅 電気街口 すぐ",
+      en: "JR Akihabara Sta. Electric Town Exit",
+    },
+    bestTime: { zh: "11:00–20:00（各大周边店与联名快闪营业时段）", ja: "11:00〜20:00", en: "11:00–20:00 Shop hours" },
+    episodes: ["Bushiroad Store", "Gamers 总店", "联名快闪"],
+    lat: 35.6984,
+    lng: 139.7731,
+    mapX: 615,
+    mapY: 238,
+    bands: ["poppin-party", "roselia", "pastel-palettes", "mygo", "raise-a-suilen"],
+    scene: {
+      zh: "邦邦企划官方周边、CD 发售应援墙与限定联动咖啡馆最密集的圣地：秋叶原 Gamers 总店、Animate、无线电会馆与周边中古店一站买齐。",
+      ja: "ゲーマーズ本店・ラジオ会館など、バンドリ！公式グッズやCD発売記念展示が最も充実する聖地。",
+      en: "Tokyo's ultimate BanG Dream! goods & CD release hub: Akihabara Gamers Flagship, Radio Kaikan, and collab cafes.",
+    },
+    tip: {
+      zh: "从日本武道馆（九段下站）坐地铁到秋叶原仅需 10 分钟，非常适合作为圣地巡礼最后一站顺路采购周边。",
+      ja: "日本武道館から電車で約10分。巡礼の締めくくりにグッズ巡りがおすすめ。",
+      en: "Only 10 minutes by train from Nippon Budokan — the ideal final stop to pick up BanG Dream! CDs and merch.",
     },
   },
 ];

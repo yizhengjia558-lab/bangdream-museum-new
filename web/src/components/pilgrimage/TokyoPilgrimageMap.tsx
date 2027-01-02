@@ -11,11 +11,17 @@ import {
   type PilgrimageSpot,
 } from "@/data/pilgrimage-spots";
 
-type TileStyle = "voyager" | "dark" | "satellite" | "osm";
+type TileStyle = "voyager" | "dark" | "gaode" | "satellite" | "osm";
 
 const TILE_LAYERS: Record<
   TileStyle,
-  { url: string; attribution: string; label: { zh: string; ja: string; en: string }; maxZoom: number }
+  {
+    url: string;
+    subdomains?: string[];
+    attribution: string;
+    label: { zh: string; ja: string; en: string };
+    maxZoom: number;
+  }
 > = {
   voyager: {
     url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
@@ -28,6 +34,13 @@ const TILE_LAYERS: Record<
     attribution: "&copy; OpenStreetMap &copy; CARTO",
     label: { zh: "暗夜地图", ja: "ダーク", en: "Dark" },
     maxZoom: 19,
+  },
+  gaode: {
+    url: "https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
+    subdomains: ["1", "2", "3", "4"],
+    attribution: "&copy; AutoNavi / 高德地图",
+    label: { zh: "国内直连", ja: "高徳地図", en: "CN Direct" },
+    maxZoom: 18,
   },
   satellite: {
     url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -49,6 +62,7 @@ export function TokyoPilgrimageMap({
   activeRoute,
   visitedIds,
   locale,
+  focusNonce,
   onSelectSpot,
 }: {
   spots: PilgrimageSpot[];
@@ -56,6 +70,7 @@ export function TokyoPilgrimageMap({
   activeRoute: PilgrimageRoute | null;
   visitedIds: string[];
   locale: Locale;
+  focusNonce: number;
   onSelectSpot: (id: string) => void;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -63,9 +78,11 @@ export function TokyoPilgrimageMap({
   const tileRef = useRef<L.TileLayer | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const routeLayerRef = useRef<L.Polyline | null>(null);
+  const tileErrorCountRef = useRef(0);
 
   const [tileStyle, setTileStyle] = useState<TileStyle>("voyager");
   const [embedMode, setEmbedMode] = useState<"leaflet" | "gmaps">("leaflet");
+  const [expanded, setExpanded] = useState(false);
 
   // Detect site theme once on mount to choose dark/light default basemap
   useEffect(() => {
@@ -100,18 +117,35 @@ export function TokyoPilgrimageMap({
     };
   }, [embedMode]);
 
-  // Update tile layer when tileStyle changes
+  // Recalculate map size when toggling expanded height
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const t = setTimeout(() => map.invalidateSize(), 160);
+    return () => clearTimeout(t);
+  }, [expanded]);
+
+  // Update tile layer when tileStyle changes (with auto-fallback to CN-direct if Carto fails)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || embedMode !== "leaflet") return;
     if (tileRef.current) {
       map.removeLayer(tileRef.current);
     }
+    tileErrorCountRef.current = 0;
     const cfg = TILE_LAYERS[tileStyle];
-    tileRef.current = L.tileLayer(cfg.url, {
+    const layer = L.tileLayer(cfg.url, {
+      subdomains: cfg.subdomains ?? ["a", "b", "c"],
       attribution: cfg.attribution,
       maxZoom: cfg.maxZoom,
-    }).addTo(map);
+    });
+    layer.on("tileerror", () => {
+      tileErrorCountRef.current += 1;
+      if (tileErrorCountRef.current === 4 && (tileStyle === "voyager" || tileStyle === "dark" || tileStyle === "osm")) {
+        setTileStyle("gaode");
+      }
+    });
+    tileRef.current = layer.addTo(map);
   }, [tileStyle, embedMode]);
 
   // Update markers and route polyline
@@ -172,34 +206,35 @@ export function TokyoPilgrimageMap({
       routeLayerRef.current = L.polyline(latlngs, {
         color: activeRoute.color,
         weight: 4,
-        opacity: 0.85,
+        opacity: 0.88,
         dashArray: "8 8",
       }).addTo(map);
     }
   }, [spots, activeSpot.id, activeRoute, visitedIds, locale, embedMode, onSelectSpot]);
 
-  // Fit bounds when spot list or route changes
+  // Fit bounds when spot list or route changes (initial load & filter/route switches)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || embedMode !== "leaflet" || spots.length === 0) return;
     const bounds = L.latLngBounds(spots.map((s) => [s.lat, s.lng] as [number, number]));
-    map.fitBounds(bounds, { padding: [46, 46], maxZoom: 14 });
+    map.fitBounds(bounds, { padding: [52, 52], maxZoom: 14 });
   }, [spots, activeRoute, embedMode]);
 
-  // Smooth flyTo when user selects a specific spot
+  // Smooth flyTo ONLY when user explicitly selects a spot (focusNonce > 0)
   useEffect(() => {
+    if (focusNonce === 0) return;
     const map = mapRef.current;
     if (!map || embedMode !== "leaflet") return;
-    map.flyTo([activeSpot.lat, activeSpot.lng], Math.max(map.getZoom(), 14), {
+    map.flyTo([activeSpot.lat, activeSpot.lng], Math.max(map.getZoom(), 15), {
       duration: 0.65,
     });
-  }, [activeSpot.id, activeSpot.lat, activeSpot.lng, embedMode]);
+  }, [focusNonce, activeSpot.lat, activeSpot.lng, embedMode]);
 
   const handleResetView = () => {
     const map = mapRef.current;
     if (!map || spots.length === 0) return;
     const bounds = L.latLngBounds(spots.map((s) => [s.lat, s.lng] as [number, number]));
-    map.fitBounds(bounds, { padding: [46, 46], maxZoom: 14 });
+    map.fitBounds(bounds, { padding: [52, 52], maxZoom: 14 });
   };
 
   return (
@@ -258,6 +293,13 @@ export function TokyoPilgrimageMap({
             >
               ↺ {locale === "en" ? "Reset" : "全景"}
             </button>
+            <button
+              type="button"
+              onClick={() => setExpanded((v) => !v)}
+              className="rounded-full bg-[var(--museum-bg)] px-2.5 py-1 text-[11px] font-bold text-[var(--text-secondary)] hover:text-[var(--brand-pink-ink)]"
+            >
+              {expanded ? (locale === "en" ? "Shrink" : "收起") : locale === "en" ? "Expand" : "放大"}
+            </button>
           </div>
         ) : (
           <span className="text-[11px] font-semibold text-[var(--text-muted)]">
@@ -268,13 +310,16 @@ export function TokyoPilgrimageMap({
 
       {/* Real Map Viewport */}
       {embedMode === "leaflet" ? (
-        <div ref={containerRef} className="bd-pilgrimage-leaflet-map" />
+        <div
+          ref={containerRef}
+          className={cn("bd-pilgrimage-leaflet-map", expanded && "!h-[72vh]")}
+        />
       ) : (
         <iframe
           key={activeSpot.id}
           title={activeSpot.name[locale]}
           src={`https://maps.google.com/maps?q=${activeSpot.lat},${activeSpot.lng}&z=16&output=embed`}
-          className="bd-pilgrimage-leaflet-map border-0"
+          className={cn("bd-pilgrimage-leaflet-map border-0", expanded && "!h-[72vh]")}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
