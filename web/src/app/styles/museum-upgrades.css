@@ -48,9 +48,6 @@ html[data-locale="zh"] .home-pulse__title {
 .events-page {
   --page-accent: #ec4899;
 }
-.relations-page {
-  --page-accent: #6366f1;
-}
 .pilgrimage-page {
   --page-accent: #0ea5e9;
 }

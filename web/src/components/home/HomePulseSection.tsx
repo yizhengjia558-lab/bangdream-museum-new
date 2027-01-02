@@ -126,22 +126,6 @@ export function HomePulseSection({ pulse }: { pulse: HomePulseData }) {
             <span className="home-quick-hub__go" aria-hidden>→</span>
           </Link>
 
-          <Link href="/relations/" prefetch={false} className="home-quick-hub__card home-quick-hub__card--relations">
-            <span className="home-quick-hub__icon" aria-hidden>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="6" cy="6" r="2.5" />
-                <circle cx="18" cy="6" r="2.5" />
-                <circle cx="12" cy="18" r="2.5" />
-                <path d="M8.2 7.2 10.8 15.8M15.8 7.2 13.2 15.8M8.5 6h7" />
-              </svg>
-            </span>
-            <span className="home-quick-hub__copy">
-              <strong>{locale === "en" ? "Relationship Map" : locale === "ja" ? "キャラクター相関図" : "人物关系图"}</strong>
-              <span>{locale === "en" ? "Interactive cross-band bonds, schools & CRYCHIC" : locale === "ja" ? "バンドを超えた関係・学校・姉妹の相関図" : "跨乐队羁绊、同校/姐妹/打工与 CRYCHIC 关系网"}</span>
-            </span>
-            <span className="home-quick-hub__go" aria-hidden>→</span>
-          </Link>
-
           <Link href="/pilgrimage/" prefetch={false} className="home-quick-hub__card home-quick-hub__card--pilgrimage">
             <span className="home-quick-hub__icon" aria-hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

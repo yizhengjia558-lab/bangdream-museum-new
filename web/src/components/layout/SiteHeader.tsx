@@ -25,7 +25,6 @@ export function SiteHeader() {
   const EXPLORE_ITEMS = [
     { href: "/costumes/", label: t("nav.costumes"), match: (p: string) => p.startsWith("/costumes") },
     { href: "/comics/", label: locale === "en" ? "4-Koma" : locale === "ja" ? "4コマ漫画" : "官方四格", match: (p: string) => p.startsWith("/comics") },
-    { href: "/relations/", label: locale === "en" ? "Relations" : locale === "ja" ? "相関図" : "人物关系图", match: (p: string) => p.startsWith("/relations") },
     { href: "/pilgrimage/", label: locale === "en" ? "Pilgrimage" : locale === "ja" ? "聖地巡礼" : "圣地巡礼", match: (p: string) => p.startsWith("/pilgrimage") },
     { href: "/championship/", label: t("nav.championship"), match: (p: string) => p.startsWith("/championship") },
   ];
@@ -39,7 +38,6 @@ export function SiteHeader() {
     },
     { href: "/events/", label: t("nav.events"), match: (p: string) => p.startsWith("/events") },
     { href: "/comics/", label: locale === "en" ? "4-Koma" : locale === "ja" ? "4コマ漫画" : "官方四格", match: (p: string) => p.startsWith("/comics") },
-    { href: "/relations/", label: locale === "en" ? "Relations" : locale === "ja" ? "相関図" : "人物关系图", match: (p: string) => p.startsWith("/relations") },
     { href: "/pilgrimage/", label: locale === "en" ? "Pilgrimage" : locale === "ja" ? "聖地巡礼" : "圣地巡礼", match: (p: string) => p.startsWith("/pilgrimage") },
     { href: "/championship/", label: t("nav.championship"), match: (p: string) => p.startsWith("/championship") },
   ];
