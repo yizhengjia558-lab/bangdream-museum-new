@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { BandBackButton } from "@/components/bands/BandBackButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -15,7 +16,38 @@ import {
   type PilgrimageSpot,
 } from "@/data/pilgrimage-spots";
 
+const TokyoPilgrimageMap = dynamic(
+  () => import("@/components/pilgrimage/TokyoPilgrimageMap").then((m) => m.TokyoPilgrimageMap),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="relations-canvas-shell flex h-[520px] items-center justify-center text-sm font-bold text-[var(--text-muted)]">
+        正在加载东京真实街道地图...
+      </div>
+    ),
+  }
+);
+
 const VISITED_STORAGE_KEY = "bd-museum-pilgrimage-visited-v1";
+
+function buildKml(spots: PilgrimageSpot[], title: string): string {
+  const placemarks = spots
+    .map(
+      (s) => `    <Placemark>
+      <name>${s.name.zh.replace(/&/g, "&amp;")}</name>
+      <description>${s.scene.zh.replace(/&/g, "&amp;")}</description>
+      <Point><coordinates>${s.lng},${s.lat},0</coordinates></Point>
+    </Placemark>`
+    )
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>${title.replace(/&/g, "&amp;")}</name>
+${placemarks}
+  </Document>
+</kml>`;
+}
 
 export function PilgrimagePageView() {
   const { locale } = useLocale();
@@ -24,6 +56,7 @@ export function PilgrimagePageView() {
   const [selectedId, setSelectedId] = useState<string>(PILGRIMAGE_SPOTS[0].id);
   const [visitedIds, setVisitedIds] = useState<string[]>([]);
   const [lightboxSpot, setLightboxSpot] = useState<PilgrimageSpot | null>(null);
+  const [copiedCoord, setCopiedCoord] = useState(false);
 
   useEffect(() => {
     try {
@@ -73,15 +106,29 @@ export function PilgrimagePageView() {
   const visitedSet = useMemo(() => new Set(visitedIds), [visitedIds]);
   const progressPct = Math.round((visitedIds.length / PILGRIMAGE_SPOTS.length) * 100);
 
-  // Build SVG polyline path for active itinerary route
-  const routePathD = useMemo(() => {
-    if (!activeRoute) return "";
-    const pts = activeRoute.spotIds
-      .map((id) => PILGRIMAGE_SPOTS.find((s) => s.id === id))
-      .filter((s): s is PilgrimageSpot => Boolean(s));
-    if (pts.length < 2) return "";
-    return pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.mapX} ${p.mapY}`).join(" ");
-  }, [activeRoute]);
+  const handleCopyCoords = async () => {
+    try {
+      await navigator.clipboard.writeText(`${activeSpot.lat}, ${activeSpot.lng}`);
+      setCopiedCoord(true);
+      setTimeout(() => setCopiedCoord(false), 1800);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleExportKml = () => {
+    const kml = buildKml(
+      filtered,
+      activeRoute ? activeRoute.title.zh : "BanG Dream! 东京圣地巡礼地图"
+    );
+    const blob = new Blob([kml], { type: "application/vnd.google-earth.kml+xml" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `bangdream-tokyo-pilgrimage.kml`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <div className="museum-page pilgrimage-page relative min-h-screen pb-24">
@@ -90,17 +137,17 @@ export function PilgrimagePageView() {
       <section className="page-section relative pt-28 pb-10 sm:pt-32">
         <div className="relative page-container">
           <SectionHeading
-            title={locale === "en" ? "Tokyo Pilgrimage Handbook" : locale === "ja" ? "聖地巡礼ガイド＆マップ" : "BanG Dream! 东京圣地巡礼图文指南"}
+            title={locale === "en" ? "Tokyo Pilgrimage Handbook" : locale === "ja" ? "聖地巡礼ガイド＆マップ" : "BanG Dream! 东京圣地巡礼图文地图"}
             subtitle={
               locale === "en"
-                ? "10 iconic real-life Tokyo spots with photography, train transit, curated routes, and personal check-in progress."
+                ? "Real interactive Tokyo street & satellite map with photo pins, Google Maps embed, curated routes, and KML export."
                 : locale === "ja"
-                  ? "池袋・早稲田・下北沢・日本武道館の実景写真・アクセス・おすすめコース・訪問チェックリストを完全収録。"
-                  : "精选池袋（MyGO!!!!!）、早稻田（Poppin'Party）、下北沢（Afterglow）与日本武道馆 10 大实景地标，附高清实拍、电车交通、推荐一日路线与本地打卡进度。"
+                  ? "写真ピン付き実測マップ・航空写真・Googleマップ埋め込み・おすすめコース・KML書き出し対応。"
+                  : "参考 Anitabi 交互架构：真实可缩放东京街道 / 卫星地图 + 实景照片气泡标点 + Google Maps 实时嵌入 + KML 路线导出与本地打卡进度。"
             }
           />
 
-          {/* Check-in Progress Banner */}
+          {/* Check-in Progress + KML Export Banner */}
           <div className="museum-card-panel mt-6 mb-5 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
@@ -111,17 +158,20 @@ export function PilgrimagePageView() {
                   {visitedIds.length} / {PILGRIMAGE_SPOTS.length} ({progressPct}%)
                 </span>
               </div>
-              <p className="text-xs text-[var(--text-muted)]">
-                {locale === "en"
-                  ? "Tap “Check In” on any landmark to record your Tokyo trip locally."
-                  : "点击任意地标上的「打卡」按钮即可在本地记录你的东京圣地巡礼足迹。"}
-              </p>
+              <div className="mt-1 h-2 w-60 max-w-full overflow-hidden rounded-full bg-[var(--museum-bg)]">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-sky-500 to-pink-500 transition-all duration-300"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
             </div>
-            <div className="h-2.5 w-full max-w-xs overflow-hidden rounded-full bg-[var(--museum-bg)]">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-sky-500 to-pink-500 transition-all duration-300"
-                style={{ width: `${progressPct}%` }}
-              />
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={handleExportKml} className="museum-pill-btn">
+                ⬇ {locale === "en" ? "Export KML (Google My Maps)" : "导出 KML 路线（可导入 Google / 奥维地图）"}
+              </button>
+              <a href="https://anitabi.cn/map" target="_blank" rel="noreferrer" className="museum-pill-btn">
+                Anitabi 原站 ↗
+              </a>
             </div>
           </div>
 
@@ -129,7 +179,7 @@ export function PilgrimagePageView() {
           <div className="events-filter-bar mb-6">
             <div className="flex flex-col gap-2">
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
-                {locale === "en" ? "Curated Tokyo Routes" : locale === "ja" ? "おすすめ巡礼コース" : "推荐实操路线（点击在地图连线）"}
+                {locale === "en" ? "Curated Tokyo Routes" : locale === "ja" ? "おすすめ巡礼コース" : "推荐实操路线（在真实地图绘制轨迹）"}
               </span>
               <div className="events-filter-bar__bands" role="group">
                 <button
@@ -197,108 +247,16 @@ export function PilgrimagePageView() {
             )}
           </div>
 
-          {/* Interactive Map + Rich Featured Photo Detail Card */}
-          <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_1fr]">
-            <div className="relations-canvas-shell flex flex-col justify-between p-4">
-              <div className="mb-2 flex items-center justify-between text-xs font-bold text-[var(--text-muted)]">
-                <span>🗺️ {locale === "en" ? "Tokyo Schematic Rail Map (Click any pin)" : "东京圣地轨道示意图（点击标点切换实景详情）"}</span>
-                <span>{filtered.length} {locale === "en" ? "spots" : "处地标"}</span>
-              </div>
-              <svg viewBox="0 0 720 390" className="relations-svg" role="img" aria-label="Tokyo BanG Dream Pilgrimage Map">
-                {/* Yamanote Loop */}
-                <ellipse
-                  cx="420"
-                  cy="218"
-                  rx="172"
-                  ry="124"
-                  fill="none"
-                  stroke="rgba(16, 185, 129, 0.34)"
-                  strokeWidth="6"
-                  strokeDasharray="10 6"
-                />
-                {/* Toden Arakawa Line */}
-                <path
-                  d="M 385 210 Q 420 145 530 62"
-                  fill="none"
-                  stroke="rgba(255, 90, 122, 0.55)"
-                  strokeWidth="4"
-                />
-                {/* Inokashira / Odakyu Line */}
-                <path
-                  d="M 190 326 Q 255 322 320 318"
-                  fill="none"
-                  stroke="rgba(230, 57, 70, 0.45)"
-                  strokeWidth="4"
-                />
-
-                {/* Active Route Connector */}
-                {routePathD && activeRoute && (
-                  <path
-                    d={routePathD}
-                    fill="none"
-                    stroke={activeRoute.color}
-                    strokeWidth="4.5"
-                    strokeDasharray="8 5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                )}
-
-                <text x="572" y="128" fill="var(--text-muted)" fontSize="11" fontWeight="700">
-                  JR 山手线
-                </text>
-                <text x="480" y="146" fill="var(--brand-pink-ink)" fontSize="11" fontWeight="700">
-                  都电荒川线
-                </text>
-
-                {filtered.map((spot, idx) => {
-                  const color = PILGRIMAGE_AREAS[spot.area].color;
-                  const active = spot.id === activeSpot.id;
-                  const visited = visitedSet.has(spot.id);
-                  return (
-                    <g
-                      key={spot.id}
-                      transform={`translate(${spot.mapX}, ${spot.mapY})`}
-                      className="cursor-pointer"
-                      onClick={() => setSelectedId(spot.id)}
-                    >
-                      {active && <circle r="22" fill={color} fillOpacity="0.22" />}
-                      <circle
-                        r={active ? 13 : 9.5}
-                        fill={visited ? "#10b981" : color}
-                        stroke="#ffffff"
-                        strokeWidth={active ? 3 : 2}
-                      />
-                      {activeRoute ? (
-                        <text
-                          textAnchor="middle"
-                          dy="0.35em"
-                          fill="#ffffff"
-                          fontSize="10"
-                          fontWeight="800"
-                        >
-                          {idx + 1}
-                        </text>
-                      ) : visited ? (
-                        <text textAnchor="middle" dy="0.35em" fill="#ffffff" fontSize="10" fontWeight="800">
-                          ✓
-                        </text>
-                      ) : null}
-                      <text
-                        x="0"
-                        y={active ? -19 : -15}
-                        textAnchor="middle"
-                        fill="var(--text-primary)"
-                        fontSize={active ? 11.5 : 10}
-                        fontWeight={active ? 800 : 700}
-                      >
-                        {spot.name[locale].split("（")[0].split(" &")[0]}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-            </div>
+          {/* Real Interactive Tokyo Map + Rich Featured Photo Detail Card */}
+          <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_1fr]">
+            <TokyoPilgrimageMap
+              spots={filtered}
+              activeSpot={activeSpot}
+              activeRoute={activeRoute}
+              visitedIds={visitedIds}
+              locale={locale}
+              onSelectSpot={setSelectedId}
+            />
 
             {/* Featured Rich Photo Card */}
             <div className="museum-card-panel flex flex-col gap-3.5 !p-0 overflow-hidden">
@@ -369,9 +327,18 @@ export function PilgrimagePageView() {
                     <strong className="text-[var(--text-primary)]">🕒 {locale === "en" ? "Best Time" : "推荐时段"}：</strong>
                     {activeSpot.bestTime[locale]}
                   </div>
-                  <div>
-                    <strong className="text-[var(--text-primary)]">📍 {locale === "en" ? "Address" : "详细地址"}：</strong>
-                    {activeSpot.address}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate">
+                      <strong className="text-[var(--text-primary)]">📍 {locale === "en" ? "Coords" : "精确坐标"}：</strong>
+                      {activeSpot.lat.toFixed(4)}, {activeSpot.lng.toFixed(4)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCopyCoords}
+                      className="shrink-0 rounded-full border border-[var(--glass-border)] px-2 py-0.5 text-[10.5px] font-bold text-[var(--brand-pink-ink)]"
+                    >
+                      {copiedCoord ? "✓ 已复制" : "复制坐标"}
+                    </button>
                   </div>
                 </div>
 
@@ -414,9 +381,6 @@ export function PilgrimagePageView() {
                     className="museum-pill-btn"
                   >
                     Apple Maps ↗
-                  </a>
-                  <a href="https://anitabi.cn/map" target="_blank" rel="noreferrer" className="museum-pill-btn">
-                    Anitabi 对照 ↗
                   </a>
                 </div>
               </div>
@@ -517,7 +481,9 @@ export function PilgrimagePageView() {
             <div className="flex items-center justify-between gap-3">
               <div>
                 <h4 className="text-base font-extrabold text-[var(--text-primary)]">{lightboxSpot.name[locale]}</h4>
-                <p className="text-xs text-[var(--text-muted)]">{lightboxSpot.photoCaption[locale]} · {lightboxSpot.address}</p>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {lightboxSpot.photoCaption[locale]} · {lightboxSpot.address}
+                </p>
               </div>
               <button type="button" className="museum-pill-btn" onClick={() => setLightboxSpot(null)}>
                 ✕
@@ -527,7 +493,7 @@ export function PilgrimagePageView() {
             <img
               src={assetUrl(lightboxSpot.image)}
               alt={lightboxSpot.name[locale]}
-              className="max-h-[70vh] w-full rounded-2xl object-contain bg-black/80"
+              className="max-h-[70vh] w-full rounded-2xl bg-black/80 object-contain"
             />
             <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{lightboxSpot.scene[locale]}</p>
           </div>

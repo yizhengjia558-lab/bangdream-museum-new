@@ -377,3 +377,94 @@ button[aria-label*="top" i] {
   transform: translateY(-2px);
   box-shadow: var(--glass-shadow);
 }
+
+/* Real Leaflet Tokyo Map & Anitabi-style Photo Pin Markers */
+.bd-pilgrimage-leaflet-map {
+  width: 100%;
+  height: 520px;
+  z-index: 1;
+}
+
+@media (max-width: 767px) {
+  .bd-pilgrimage-leaflet-map {
+    height: 360px;
+  }
+}
+
+.bd-map-pin-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+.bd-map-pin {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+
+.bd-map-pin:hover,
+.bd-map-pin.is-selected {
+  transform: scale(1.18);
+}
+
+.bd-map-pin__thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--pin-color, #ff5a7a);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+  background: #1a1424;
+}
+
+.bd-map-pin.is-selected .bd-map-pin__thumb {
+  border-width: 3.5px;
+  box-shadow: 0 0 0 5px rgba(255, 90, 122, 0.35), 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+.bd-map-pin__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bd-map-pin__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.bd-map-pin__label {
+  position: absolute;
+  left: 50%;
+  top: 52px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(18, 14, 28, 0.86);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.bd-map-pin.is-selected .bd-map-pin__label {
+  background: var(--pin-color, #ff5a7a);
+}
